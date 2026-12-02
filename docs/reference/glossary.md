@@ -28,7 +28,7 @@ Every term zen uses, in the order the Learn path teaches them. The page in the l
 | plan step | One line of the plan. It names its doer, its playbook, the files it changes and its check, and it is ticked once its check ran. | [Learn 5](../learn/5-the-plan-as-a-task-graph.md) |
 | blocking edge | A step that must be ticked before another step can start. | [Learn 5](../learn/5-the-plan-as-a-task-graph.md) |
 | frontier | The open steps whose blockers are all ticked. They can start now, in parallel. | [Learn 5](../learn/5-the-plan-as-a-task-graph.md) |
-| AFK | Away from keyboard: a step a delegate builds with no human involved. | [Learn 5](../learn/5-the-plan-as-a-task-graph.md) |
+| AFK | Away from keyboard: a step an agent builds with no human involved. A delegate builds it, or the lead when the step names the lead as its doer. | [Learn 5](../learn/5-the-plan-as-a-task-graph.md) |
 | HITL | Human in the loop: a step only a person can do, such as a login. It stays open while the other steps go on. | [Learn 5](../learn/5-the-plan-as-a-task-graph.md) |
 | delegate | A fresh agent that builds one plan step in its own worktree, commits, and reports back to the lead. | [Learn 6](../learn/6-delegates-and-reviews.md) |
 | worktree | A second checkout of the same repository on its own branch, so parallel delegates don't touch each other's files. | [Learn 6](../learn/6-delegates-and-reviews.md) |

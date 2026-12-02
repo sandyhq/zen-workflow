@@ -8,8 +8,10 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 f="$tmp/in.txt"; printf 'to be or not to be\n' > "$f"
 want=$(node tally.mjs "$f")
 [ "$want" = "$(printf '2 be\n2 to\n1 not\n1 or\ntotal 6')" ] || fail "text output changed"
-for args in "--json $f" "$f --json"; do
-  out=$(node tally.mjs $args 2>/dev/null) || fail "node tally.mjs $args failed"
+run_json() { if [ "$1" = first ]; then node tally.mjs --json "$f"; else node tally.mjs "$f" --json; fi; }
+for pos in first last; do
+  args="--json <file>"; [ "$pos" = last ] && args="<file> --json"
+  out=$(run_json "$pos" 2>/dev/null) || fail "node tally.mjs $args failed"
   OUT="$out" node -e '
     const j = JSON.parse(process.env.OUT);
     const w = j.words;

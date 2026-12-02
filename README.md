@@ -6,21 +6,21 @@ Agent skills for Claude Code and Pi that change what "done" means and who decide
 2. **You say yes twice per goal: to the proposal and to the result.** The work in between runs without you. Its state is committed in git, so any session picks it up where it stopped.
 3. **Another model family reviews the work.** A model from a different family than the author's, such as GPT reviewing Claude, reads the whole change. New instructions also face a cold trial: a fresh agent must answer a key of questions from them alone.
 
-Docs: **https://sandyhq.github.io/zen/**, from a quick start through the Learn path to a ladder of exercises.
+Docs: **https://sandyhq.github.io/zen-workflow/**, from a quick start through the Learn path to a ladder of exercises.
 
 ## Install
 
-Claude Code ([quick start](https://sandyhq.github.io/zen/quickstart/claude-code)):
+Claude Code ([quick start](https://sandyhq.github.io/zen-workflow/quickstart/claude-code)):
 
 ```sh
-claude plugin marketplace add sandyhq/zen
+claude plugin marketplace add sandyhq/zen-workflow
 claude plugin install zen@zen
 ```
 
-Pi ([quick start](https://sandyhq.github.io/zen/quickstart/pi)):
+Pi ([quick start](https://sandyhq.github.io/zen-workflow/quickstart/pi)):
 
 ```sh
-pi install git:github.com/sandyhq/zen
+pi install git:github.com/sandyhq/zen-workflow
 ```
 
 Then ask for something with `/zen:zen` on Claude Code or `/skill:zen` on Pi.

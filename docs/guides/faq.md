@@ -45,7 +45,7 @@ In `.work/goal.md`, committed on the branch, plus [backlog notes](/learn/4-where
 Not what was committed. Start a new session and run `/zen`; it resumes from the `next:` line of `generation.mjs status`. See [Fix a run that went wrong](/guides/fix-a-run-that-went-wrong).
 
 **Can I hand work from Claude Code to Pi?**
-Yes. Commit, then start the other runtime in the same checkout and run zen; it reads the goal file. To carry the live thread too, ask for a handoff (`/handoff`), which writes a file the next session reads. See [Pause safely](/reference/playbooks#pause-safely).
+Yes. Commit, then start the other runtime in the same checkout and run zen; it reads the goal file. To carry the live thread too, ask zen for a handoff, which writes a file the next session reads. See [Pause safely](/reference/playbooks#pause-safely).
 
 **Does zen push or merge?**
 It pushes the generation's own branch and opens a pull request. It never pushes the default branch and never merges; the merge is yours. See [What zen never does without asking](/guides/what-zen-never-does-without-asking).

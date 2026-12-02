@@ -101,7 +101,7 @@ Every skill that is not a principle, in the phase where you reach for it. The as
 
 ### Routes from zen-help
 
-Drawn from the headings and list items of [`plugins/zen/skills/zen-help/references/flows.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen-help/references/flows.md). That file is prose, not data, so the chart shows its sections and the lead words of each entry, and the table links each entry to its page. Where the chart and the file differ, the file is right.
+Drawn from the headings and list items of [`plugins/zen/skills/zen-help/references/flows.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen-help/references/flows.md). That file is prose, not data, so the chart shows its sections and the lead words of each entry, and the table links each entry to its page. Where the chart and the file differ, the file is right.
 
 ```mermaid
 flowchart TD

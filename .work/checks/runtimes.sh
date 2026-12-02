@@ -13,8 +13,11 @@ for f in plugins/zen/skills/zen/references/*-tools.md; do
 done
 node -e 'const p=require("./package.json"); const bad=[]; if (p.pi?.extensions) bad.push("pi.extensions"); if (p.peerDependencies) bad.push("peerDependencies"); if (bad.length){console.log("FAIL: package.json has "+bad.join(", ")); process.exit(1)}' || fail=1
 # Runtime names. "openai-codex" and "GPT" are a model family, not a runtime. Attribution lives in NOTICE*.md, outside the scan.
-P='\bCodex\b|Copilot|cursor-skill|Cursor'"'"'s|Cursor driver|Antigravity|\bagy\b|MiniMax|\bMuse\b|\bGrok\b|\bKimi\b|DeepSeek Harness|\bdsh\b|\bomp\b|Oh My Pi|OpenCode|Pi extension|schedule_wakeup|list_agents|stop_agent|ask_user_question|models\.json|session-start-context'
-hits=$(git grep -nIE "$P" -- plugins README.md AGENTS.md package.json docs ':!plugins/zen/skills/zen/references/mattpocock/upstream' ':!plugins/zen/skills/zen/references/licenses' ':!plugins/zen/skills/zen/references/mattpocock/exceptions' ':!docs/node_modules' 2>/dev/null | grep -v 'openai-codex' )
+P='\bCodex\b|Copilot|cursor-skill|Cursor'"'"'s|Cursor driver|Antigravity|\bagy\b|MiniMax|\bMuse\b|\bGrok\b|\bKimi\b|DeepSeek Harness|\bdsh\b|\bomp\b|Oh My Pi|OpenCode|Gemini CLI|Windsurf|Bugbot|\bZend\b|Pi extension|schedule_wakeup|list_agents|stop_agent|ask_user_question|models\.json|session-start-context'
+hits=$(git grep -nIE "$P" -- plugins README.md AGENTS.md package.json docs ':!plugins/zen/skills/zen/references/licenses' ':!plugins/zen/skills/zen/references/mattpocock/exceptions' ':!docs/node_modules' 2>/dev/null | grep -v 'openai-codex' )
 if [ -n "$hits" ]; then echo "$hits" | cut -c1-200; echo "FAIL: $(echo "$hits" | wc -l) lines name another runtime or the Pi extension"; fail=1; fi
+# Tracked file names: runtime metadata (agents/openai.yaml is Codex's) or a runtime in the name. LICENSE files keep attribution.
+names=$(git ls-files | grep -iE 'codex|copilot|cursor|gemini|bugbot|windsurf|zend|(^|/)agents/openai[.]yaml$' | grep -vE '(^|/)LICENSE')
+if [ -n "$names" ]; then echo "$names"; echo "FAIL: $(echo "$names" | wc -l) tracked files name another runtime or carry its metadata"; fail=1; fi
 node .work/checks/pi-load.mjs || fail=1
 exit $fail

@@ -9,4 +9,4 @@ generated: true
 Find failing PR checks, inspect logs or external check links, and apply focused fixes
 :::
 
-Source: [`plugins/zen/skills/fix-ci/SKILL.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/fix-ci/SKILL.md)
+Source: [`plugins/zen/skills/fix-ci/SKILL.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/fix-ci/SKILL.md)

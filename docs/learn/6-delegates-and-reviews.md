@@ -34,7 +34,7 @@ A delegate that needs a change outside its files puts it in its report for the l
 
 On Claude Code: the lead starts each delegate as a background `zen:zen-agent` subagent, from the zen plugin.
 
-On Pi: zen ships skills only. The lead delegates through the harness's own tool where there is one, such as Zend's `create_chats`, and otherwise builds the steps one after another.
+On Pi: zen ships skills only. The lead delegates through the harness's own delegation tool, if it has one, and otherwise builds the steps one after another. A required independent review does not degrade that way: with no delegation tool it stays blocked.
 
 When a step's check still fails after the first try, the lead climbs a ladder: first a check the delegate runs on its own work, then more reasoning effort, then a model of another family (below).
 

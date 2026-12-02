@@ -4,7 +4,7 @@ title: "Case study: the Matt Pocock fold"
 
 # Case study: the Matt Pocock fold
 
-On 2026-12-02, zen folded Matt Pocock's skill set (`mattpocock/skills` at `fe3b143`, MIT) into its own skills in one [generation](/learn/3-the-generation). Its record is [`lineage/2026-12-02-feat-mattpocock-fold.md`](https://github.com/sandyhq/zen/blob/main/lineage/2026-12-02-feat-mattpocock-fold.md). This page quotes short passages from that record and from the branch's commits, and says what each one shows.
+On 2026-12-02, zen folded Matt Pocock's skill set (`mattpocock/skills` at `fe3b143`, MIT) into its own skills in one [generation](/learn/3-the-generation). Its record is [`lineage/2026-12-02-feat-mattpocock-fold.md`](https://github.com/sandyhq/zen-workflow/blob/main/lineage/2026-12-02-feat-mattpocock-fold.md). This page quotes short passages from that record and from the branch's commits, and says what each one shows.
 
 Quotes are exact. Where this page infers something the record doesn't say, it says "inferred".
 

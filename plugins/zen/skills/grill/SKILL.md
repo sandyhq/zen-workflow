@@ -56,7 +56,7 @@ The word the owner types after `/grill` picks the mode; Matt's names in the last
 | batch-grill-me | `/grill` | nothing | the old name of round-based grilling, now the default | `/batch-grill-me` |
 | grill-with-docs | `/grill docs` | the glossary and decision records, through **domain-modeling** | a change in a repo, settled in one session | `/grill-with-docs` |
 
-On Pi, `/skill:grill` forces this skill; say the mode's name in the same message. On Claude Code, type `/grill` and the mode word. zen installs no command under Matt's names; an owner who types one means that mode.
+On Pi, `/skill:grill` forces this skill; say the mode's name in the same message. On Claude Code, type `/zen:grill` and the mode word. zen installs no command under Matt's names; an owner who types one means that mode.
 
 **grilling** is the primitive: the single source of truth for the interview technique, so every skill and playbook that needs an interview reads this file instead of inventing one. [Wayfinding](../zen/playbooks/wayfinding.md) runs it to resolve decision notes, [Triage](../zen/playbooks/triage.md) to grill a vague report into a workable one, and [Refactoring](../zen/playbooks/refactoring.md) to walk the tree once a candidate to deepen is picked.
 

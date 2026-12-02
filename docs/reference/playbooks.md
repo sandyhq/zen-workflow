@@ -13,7 +13,7 @@ A [playbook](/learn/8-the-layers) is the list of steps [`zen`](/reference/skills
 You own the skill's voice.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/authoring-a-skill.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/authoring-a-skill.md)
+Source: [`plugins/zen/skills/zen/playbooks/authoring-a-skill.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/authoring-a-skill.md)
 
 ## Autonomous run {#autonomous-run}
 
@@ -21,7 +21,7 @@ Source: [`plugins/zen/skills/zen/playbooks/authoring-a-skill.md`](https://github
 You own the exit condition. Define done, then drive to it without stopping.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/autonomous-run.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/autonomous-run.md)
+Source: [`plugins/zen/skills/zen/playbooks/autonomous-run.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/autonomous-run.md)
 
 ## Autopilot-full {#autopilot-full}
 
@@ -29,7 +29,7 @@ Source: [`plugins/zen/skills/zen/playbooks/autonomous-run.md`](https://github.co
 You own the verdicts, never the PRs. One owner carries each PR from build to merge-ready, and nothing merges until your swarm, which never wrote the code, has proven the code that lands and the operator has clicked the merge.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/autopilot-full.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/autopilot-full.md)
+Source: [`plugins/zen/skills/zen/playbooks/autopilot-full.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/autopilot-full.md)
 
 ## Autopilot-stack {#autopilot-stack}
 
@@ -37,7 +37,7 @@ Source: [`plugins/zen/skills/zen/playbooks/autopilot-full.md`](https://github.co
 Run the Autopilot-full playbook, but do not merge.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/autopilot-stack.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/autopilot-stack.md)
+Source: [`plugins/zen/skills/zen/playbooks/autopilot-stack.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/autopilot-stack.md)
 
 ## Babysit {#babysit}
 
@@ -45,7 +45,7 @@ Source: [`plugins/zen/skills/zen/playbooks/autopilot-stack.md`](https://github.c
 You own the merge frontier. Declare a mode, clear one PR at a time, stop where the human's call begins.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/babysit.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/babysit.md)
+Source: [`plugins/zen/skills/zen/playbooks/babysit.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/babysit.md)
 
 ## Bug fix {#bug-fix}
 
@@ -53,7 +53,7 @@ Source: [`plugins/zen/skills/zen/playbooks/babysit.md`](https://github.com/sandy
 You own this task. Plan, review, verify.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/bug-fix.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/bug-fix.md)
+Source: [`plugins/zen/skills/zen/playbooks/bug-fix.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/bug-fix.md)
 
 ## Eval {#eval}
 
@@ -61,7 +61,7 @@ Source: [`plugins/zen/skills/zen/playbooks/bug-fix.md`](https://github.com/sandy
 You own the experiment design. Plan, blind, run, synthesize.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/eval.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/eval.md)
+Source: [`plugins/zen/skills/zen/playbooks/eval.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/eval.md)
 
 ## Feature {#feature}
 
@@ -69,7 +69,7 @@ Source: [`plugins/zen/skills/zen/playbooks/eval.md`](https://github.com/sandyhq/
 You own the design. Plan, review, verify.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/feature.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/feature.md)
+Source: [`plugins/zen/skills/zen/playbooks/feature.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/feature.md)
 
 ## Generation {#generation}
 
@@ -77,7 +77,7 @@ Source: [`plugins/zen/skills/zen/playbooks/feature.md`](https://github.com/sandy
 You own one goal from the owner's yes to the merge. Its state lives in `.work/goal.md`, committed on the goal's branch, so any session in any runtime resumes it from git.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/generation.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/generation.md)
+Source: [`plugins/zen/skills/zen/playbooks/generation.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/generation.md)
 
 ## Hillclimb {#hillclimb}
 
@@ -85,7 +85,7 @@ Source: [`plugins/zen/skills/zen/playbooks/generation.md`](https://github.com/sa
 You own the metric and the experiment's integrity. Supervise and review. Delegate the attempts.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/hillclimb.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/hillclimb.md)
+Source: [`plugins/zen/skills/zen/playbooks/hillclimb.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/hillclimb.md)
 
 ## Investigation {#investigation}
 
@@ -93,7 +93,7 @@ Source: [`plugins/zen/skills/zen/playbooks/hillclimb.md`](https://github.com/san
 You own the answer. Plan, route, write.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/investigation.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/investigation.md)
+Source: [`plugins/zen/skills/zen/playbooks/investigation.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/investigation.md)
 
 ## Merge generations {#merge-generations}
 
@@ -101,7 +101,7 @@ Source: [`plugins/zen/skills/zen/playbooks/investigation.md`](https://github.com
 You own one result from two generations that changed the same base in parallel. Settle what must hold before you merge the code, so each conflict follows a rule instead of a guess.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/merge-generations.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/merge-generations.md)
+Source: [`plugins/zen/skills/zen/playbooks/merge-generations.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/merge-generations.md)
 
 ## Multi-phase or multi-PR plan {#multi-phase-plan}
 
@@ -109,7 +109,7 @@ Source: [`plugins/zen/skills/zen/playbooks/merge-generations.md`](https://github
 You own the plan, not the code. The plan is a checklist an owner runs box by box and the operator audits from the evidence.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/multi-phase-plan.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/multi-phase-plan.md)
+Source: [`plugins/zen/skills/zen/playbooks/multi-phase-plan.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/multi-phase-plan.md)
 
 ## Opening a PR {#opening-a-pr}
 
@@ -117,7 +117,7 @@ Source: [`plugins/zen/skills/zen/playbooks/multi-phase-plan.md`](https://github.
 Invoked at the end of every other playbook.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/opening-a-pr.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/opening-a-pr.md)
+Source: [`plugins/zen/skills/zen/playbooks/opening-a-pr.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/opening-a-pr.md)
 
 ## Pause safely {#pause-safely}
 
@@ -125,7 +125,7 @@ Source: [`plugins/zen/skills/zen/playbooks/opening-a-pr.md`](https://github.com/
 You own a clean stop. Leave a checkpoint a cold-start agent can resume from.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/pause-safely.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/pause-safely.md)
+Source: [`plugins/zen/skills/zen/playbooks/pause-safely.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/pause-safely.md)
 
 ## Perf issue {#perf-issue}
 
@@ -133,7 +133,7 @@ Source: [`plugins/zen/skills/zen/playbooks/pause-safely.md`](https://github.com/
 You own the measurement story. Plan, review, verify the numbers.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/perf-issue.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/perf-issue.md)
+Source: [`plugins/zen/skills/zen/playbooks/perf-issue.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/perf-issue.md)
 
 ## Prototype {#prototype}
 
@@ -141,7 +141,7 @@ Source: [`plugins/zen/skills/zen/playbooks/perf-issue.md`](https://github.com/sa
 You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/prototype.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/prototype.md)
+Source: [`plugins/zen/skills/zen/playbooks/prototype.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/prototype.md)
 
 ## Refactoring {#refactoring}
 
@@ -149,7 +149,7 @@ Source: [`plugins/zen/skills/zen/playbooks/prototype.md`](https://github.com/san
 You own the contract. The structure changes. The behavior does not.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/refactoring.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/refactoring.md)
+Source: [`plugins/zen/skills/zen/playbooks/refactoring.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/refactoring.md)
 
 ## Runtime forensics {#runtime-forensics}
 
@@ -157,7 +157,7 @@ Source: [`plugins/zen/skills/zen/playbooks/refactoring.md`](https://github.com/s
 You own the diagnosis. Instrument the live process, don't theorize from source.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/runtime-forensics.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/runtime-forensics.md)
+Source: [`plugins/zen/skills/zen/playbooks/runtime-forensics.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/runtime-forensics.md)
 
 ## Session pickup {#session-pickup}
 
@@ -165,7 +165,7 @@ Source: [`plugins/zen/skills/zen/playbooks/runtime-forensics.md`](https://github
 You own the resume point. Read the prior trail, don't redo it.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/session-pickup.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/session-pickup.md)
+Source: [`plugins/zen/skills/zen/playbooks/session-pickup.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/session-pickup.md)
 
 ## Shipping {#shipping}
 
@@ -173,7 +173,7 @@ Source: [`plugins/zen/skills/zen/playbooks/session-pickup.md`](https://github.co
 You own what lands. Verify each PR independently, land only the verified run from the root, then keep your hands off the stack.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/shipping.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/shipping.md)
+Source: [`plugins/zen/skills/zen/playbooks/shipping.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/shipping.md)
 
 ## Trace forensics {#trace-forensics}
 
@@ -181,7 +181,7 @@ Source: [`plugins/zen/skills/zen/playbooks/shipping.md`](https://github.com/sand
 You own the diagnosis from the artifact.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/trace-forensics.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/trace-forensics.md)
+Source: [`plugins/zen/skills/zen/playbooks/trace-forensics.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/trace-forensics.md)
 
 ## Triage {#triage}
 
@@ -189,7 +189,7 @@ Source: [`plugins/zen/skills/zen/playbooks/trace-forensics.md`](https://github.c
 You own the intake: the verdict, the state and the brief. Plan, verify, write.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/triage.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/triage.md)
+Source: [`plugins/zen/skills/zen/playbooks/triage.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/triage.md)
 
 ## Visual parity {#visual-parity}
 
@@ -197,7 +197,7 @@ Source: [`plugins/zen/skills/zen/playbooks/triage.md`](https://github.com/sandyh
 You own pixel-exact equivalence. The baseline is the spec. You do not touch it.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/visual-parity.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/visual-parity.md)
+Source: [`plugins/zen/skills/zen/playbooks/visual-parity.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/visual-parity.md)
 
 ## Wayfinding {#wayfinding}
 
@@ -205,7 +205,7 @@ Source: [`plugins/zen/skills/zen/playbooks/visual-parity.md`](https://github.com
 You own the map, not the build. Plan, don't do.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/wayfinding.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/wayfinding.md)
+Source: [`plugins/zen/skills/zen/playbooks/wayfinding.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/wayfinding.md)
 
 ## Worktree and simulator cleanup {#worktree-cleanup}
 
@@ -213,4 +213,4 @@ Source: [`plugins/zen/skills/zen/playbooks/wayfinding.md`](https://github.com/sa
 No opening statement. The playbook starts with a numbered list of steps.
 :::
 
-Source: [`plugins/zen/skills/zen/playbooks/worktree-cleanup.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/playbooks/worktree-cleanup.md)
+Source: [`plugins/zen/skills/zen/playbooks/worktree-cleanup.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/worktree-cleanup.md)

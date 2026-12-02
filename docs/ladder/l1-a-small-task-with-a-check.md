@@ -14,17 +14,17 @@ title: "L1 A small task with a check"
 
 ## Setup
 
-Copy the sample out of the zen checkout into a folder of its own, so the exercise never touches zen:
+Copy the sample out of the zen checkout into a new, empty folder of its own, so the exercise never touches zen. Each step runs only if the one before it worked:
 
-```bash
-ZEN=~/path/to/zen    # your clone of https://github.com/sandyhq/zen
-mkdir /tmp/tally && cd /tmp/tally
-cp "$ZEN"/docs/sample/{package.json,tally.mjs,tally.test.mjs} .
-git init -q && git add -A && git commit -qm "tally as handed out"
+```bash setup
+ZEN=~/path/to/zen    # your clone of https://github.com/sandyhq/zen-workflow
+cd "$(mktemp -d)" && pwd &&
+cp "$ZEN"/docs/sample/{package.json,tally.mjs,tally.test.mjs} . &&
+git init -q && git add -A && git commit -qm "tally as handed out" &&
 node --test          # 6 tests pass
 ```
 
-Start your agent in `/tmp/tally`: `claude` or `pi`. The exercise folder (`exercises/`) stays in the zen checkout, so the agent can't read the solution.
+Start your agent in the folder the setup printed: `claude` or `pi`. The exercise folder (`exercises/`) stays in the zen checkout, so the agent can't read the solution.
 
 ## Try it
 

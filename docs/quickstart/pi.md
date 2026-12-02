@@ -17,7 +17,7 @@ You install zen as a Pi package, confirm it loaded, and finish one small task wi
 Pi installs a git repository as a package. It reads the `pi` field in zen's `package.json`, which points at the skills folder:
 
 ```bash install
-pi install git:github.com/sandyhq/zen
+pi install git:github.com/sandyhq/zen-workflow
 ```
 
 Pi records the package in `~/.pi/agent/settings.json`. zen ships skills only: it adds no tool or hook to Pi.
@@ -28,7 +28,7 @@ Pi records the package in `~/.pi/agent/settings.json`. zen ships skills only: it
 pi list
 ```
 
-The output lists `git:github.com/sandyhq/zen` under `User packages`.
+The output lists `git:github.com/sandyhq/zen-workflow` under `User packages`.
 
 Then start `pi` in any folder and type `/skill:`. The menu lists the zen skills, for example `/skill:zen` and `/skill:how`. Pi puts 53 of the skills in the model's own list. The 25 `principle-` skills are hidden from the model, and zen reads them by path.
 
@@ -36,13 +36,13 @@ Then start `pi` in any folder and type `/skill:`. The menu lists the zen skills,
 
 The task: a small Node program, **tally**, prints a stack trace when you give it a file that does not exist. You make it fail politely. You decide what it prints, and a check proves it does.
 
-Copy tally out of a zen clone into a folder of its own:
+Copy tally out of a zen clone into a new, empty folder of its own. Each step runs only if the one before it worked:
 
-```bash
-git clone https://github.com/sandyhq/zen ~/zen
-mkdir /tmp/tally && cd /tmp/tally
-cp ~/zen/docs/sample/{package.json,tally.mjs,tally.test.mjs} .
-git init -q && git add -A && git commit -qm "tally as handed out"
+```bash setup
+{ [ -d ~/zen ] || git clone https://github.com/sandyhq/zen-workflow ~/zen; } &&
+cd "$(mktemp -d)" && pwd &&
+cp ~/zen/docs/sample/{package.json,tally.mjs,tally.test.mjs} . &&
+git init -q && git add -A && git commit -qm "tally as handed out" &&
 node --test
 ```
 
@@ -56,7 +56,7 @@ It fails with `FAIL: missing file: stderr lacks 'tally: cannot read <file>'`. Th
 
 ## Try it
 
-Start `pi` in `/tmp/tally` and type:
+Start `pi` in the folder the setup printed and type:
 
 ```text
 /skill:zen tally prints a stack trace when the file does not exist. Make it fail politely.
@@ -68,7 +68,7 @@ The entry point is [`zen`](/reference/skills/zen). The agent restates the goal a
 Yes. Print "tally: cannot read <file>" to stderr, exit 1, and add a test.
 ```
 
-The agent commits the change on a branch and shows you the result. Run the check again in `/tmp/tally`:
+The agent commits the change on a branch and shows you the result. Run the check again in that folder:
 
 ```bash
 bash ~/zen/docs/sample/exercises/l1/check.sh

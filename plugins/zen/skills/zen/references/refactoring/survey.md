@@ -57,7 +57,7 @@ For each one, it proposes the deepening that fixes it. Each candidate is a card 
 
 Read the project's domain glossary and any decision records in the area you're touching first.
 
-Then spawn a sub-agent with a fresh context window to walk the codebase: a read-only `zen:zen-agent` per zen's [Subagents](../../SKILL.md#subagents) section (on Pi, an `agent` call with `readonly: true`). Don't follow rigid heuristics; explore organically and note where you experience friction:
+Then spawn a sub-agent with a fresh context window to walk the codebase: a read-only `zen:zen-agent` per zen's [Subagents](../../SKILL.md#subagents) section (on Pi, the harness's delegation tool if it has one, otherwise do the walk yourself, per [pi-tools](../pi-tools.md)). Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, with an interface nearly as complex as the implementation?

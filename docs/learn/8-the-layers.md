@@ -42,7 +42,7 @@ A repository can add its own under `.agents/playbooks/`, each extending a bundle
 
 A **principle** is a short rule that skills and playbooks cite by path. The model never invokes a principle on its own: each `principle-*` skill sets `disable-model-invocation: true`. 25 of the 79 skills are principles, such as Prove It Works, Fix Root Causes and One Home per Fact.
 
-On Claude Code: principles are hidden from the slash menu, and `/zen` reads them by path.
+On Claude Code: the setting only stops the model from loading a principle on its own. The slash menu still lists each one as `/zen:principle-…`, and `/zen` reads them by path.
 
 On Pi: principles are left out of the skill list the model sees, and `/zen` reads them by path.
 

@@ -22,7 +22,7 @@ Each default lives in the Models section of the skill that uses it. [`zen-setup`
 | arena runners | `opus`, `fable`, `sonnet`, `haiku` | [`arena`](/reference/skills/arena): one candidate per entry |
 | arena cross-judge pool | `opus`, `fable`, `sonnet`, `haiku` | arena's one judge: the first entry, in list order, of another family than your session's |
 | interrogate reviewers | `opus`, `fable`, `sonnet`, `haiku` | [`interrogate`](/reference/skills/interrogate): one adversary per entry |
-| thermos reviewers | `opus`, unless a Claude model wrote the diff | [`thermos`](/reference/skills/thermos): two subagents, one per axis |
+| thermos reviewers | `opus`, unless a Claude model wrote the diff | [`thermos`](/reference/skills/thermos): two Standards reviewers, plus a Spec reviewer when the goal has a spec |
 | no-comments reviewer | `opus` | [`no-comments`](/reference/skills/no-comments) |
 
 A value of `inherit-parent` or `auto` runs the role on your session's model.
@@ -47,7 +47,7 @@ The repository gives no prices. It gives counts, and the count of subagents driv
 |---|---|
 | `arena` | 4 runners and 1 judge |
 | `interrogate` | 4 reviewers |
-| `thermos` | 2 reviewers, one per axis |
+| `thermos` | 2 Standards reviewers, plus 1 Spec reviewer when a spec exists |
 | `swarm` | one worker per slice you ask for |
 | A generation's build | one [delegate](/learn/6-delegates-and-reviews) per [AFK](/learn/5-the-plan-as-a-task-graph) step on the [frontier](/learn/5-the-plan-as-a-task-graph) |
 

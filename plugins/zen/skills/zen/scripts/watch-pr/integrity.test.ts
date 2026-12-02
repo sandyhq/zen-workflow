@@ -742,8 +742,6 @@ describe("blocker producers", () => {
   const thread = {
     id: "t1",
     firstComment: null,
-    isBugbot: false,
-    bugbotReviewPasses: 0,
   };
   const rungs: readonly (readonly [MergeBlocker["kind"], FakeReaderOptions])[] =
     [

@@ -120,7 +120,6 @@ async function noChecksCi(
     : { ...none, kind: "ci-unreported" };
 }
 const AUTOMATION_TOKENS = [
-  "bugbot",
   "security review",
   "pr review automation",
   "review automation",

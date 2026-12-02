@@ -4,9 +4,10 @@
 //   gen          write docs/reference/skills/<name>.md and its index from the skills' frontmatter, plus
 //                reference/playbooks.md, reference/principles.md and the gen:map block of guides/choose-the-right-skill.md
 //   selftest     break a copy of the docs once per rule and confirm check fails
-//   built <dist> every map entry has its HTML in dist
-//   exercises    each ladder check fails on docs/sample as handed out and passes with its solution.patch
-//   quickstart   each quick start's install block runs in a fresh HOME against this checkout; the runtime must report zen loaded
+//   built <dist> every map entry has its HTML in dist, and every internal href and #anchor in dist resolves
+//   exercises    l0..l5 each have a check that fails on docs/sample as handed out and passes with its solution.patch
+//   quickstart   each quick start's install block runs in a fresh HOME against this checkout; the runtime must report zen loaded;
+//                its setup block runs from a folder holding a canary file, and that folder must stay unchanged
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -16,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const SKILLS = 'plugins/zen/skills'
 const GEN_DIR = 'docs/reference/skills'
-const SOURCE_URL = 'https://github.com/sandyhq/zen/blob/main/'
+const SOURCE_URL = 'https://github.com/sandyhq/zen-workflow/blob/main/'
 
 // ---------- files ----------
 
@@ -554,6 +555,16 @@ function readGlossary(root) {
 
 const escapeRe = (s) => s.replace(/[.*+?^$(){}|[\]\\/]/g, '\\$&')
 
+function checkGlossaryHomes(root, failures) {
+  if (!existsSync(join(root, GLOSSARY))) return
+  const seen = new Map()
+  for (const g of readGlossary(root)) {
+    const key = g.term.toLowerCase()
+    if (seen.has(key)) failures.push({ rule: 'glossary', where: GLOSSARY, msg: '"' + g.term + '" has two rows (' + seen.get(key) + ' and ' + g.home + '): a term has one home' })
+    else seen.set(key, g.home)
+  }
+}
+
 function checkOrder(root, failures) {
   if (!existsSync(join(root, GLOSSARY))) return // the map rule reports the missing page
   const fail = (where, msg) => failures.push({ rule: 'order', where, msg })
@@ -582,7 +593,7 @@ function checkOrder(root, failures) {
     const previews = listKey(keys.previews)
     for (const t of [...introduces, ...uses, ...previews]) if (!homeOf.has(t)) fail(page, 'unknown term "' + t + '" (not in the glossary)')
 
-    const want = glossary.filter((g) => g.home === page).map((g) => g.term).sort()
+    const want = [...new Set(glossary.filter((g) => g.home === page).map((g) => g.term))].sort()
     const got = [...introduces].sort()
     if (want.join('|') !== got.join('|')) fail(page, 'introduces [' + got.join(', ') + '] but the glossary homes [' + want.join(', ') + '] here')
 
@@ -621,6 +632,7 @@ function checkDocs(root) {
   }
 
   checkLinks(root, failures)
+  checkGlossaryHomes(root, failures)
   checkOrder(root, failures)
 
   const expected = expectedGenerated(root)
@@ -660,6 +672,68 @@ function builtMissing(root, dist) {
   return loadMap(root).filter((e) => !existsSync(join(dist, htmlFile(e.path)))).map((e) => ({ rule: 'built', where: htmlFile(e.path), msg: e.title + ' has no HTML' }))
 }
 
+function siteBase(root) {
+  const config = join(root, 'docs/.vitepress/config.mts')
+  const m = existsSync(config) ? /base:\s*['"]([^'"]+)['"]/.exec(readFileSync(config, 'utf8')) : null
+  return m ? m[1].replace(/\/?$/, '/') : '/'
+}
+
+function walkAll(dir, out = []) {
+  for (const name of readdirSync(dir).sort()) {
+    const p = join(dir, name)
+    if (statSync(p).isDirectory()) walkAll(p, out)
+    else out.push(p)
+  }
+  return out
+}
+
+const htmlIds = (html) => new Set([...html.matchAll(/\sid=(?:"([^"]*)"|'([^']*)')/g)].map((m) => m[1] ?? m[2]))
+const htmlHrefs = (html) => [...html.matchAll(/<a\s[^>]*?\bhref=(?:"([^"]*)"|'([^']*)')/g)].map((m) => m[1] ?? m[2])
+const unescapeHtml = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+
+// Every internal href in the rendered pages must name a file in dist, and its #anchor an id on that page.
+// This covers links written in any markdown form and heading ids from explicit {#id} anchors, because it reads the HTML.
+function builtLinks(dist, base = '/') {
+  const failures = []
+  const pages = walkAll(dist).filter((f) => f.endsWith('.html'))
+  const ids = new Map()
+  const idsOf = (file) => {
+    if (!ids.has(file)) ids.set(file, htmlIds(readFileSync(file, 'utf8')))
+    return ids.get(file)
+  }
+  for (const page of pages) {
+    const here = relative(dist, page).split(sep).join('/')
+    for (const raw of htmlHrefs(readFileSync(page, 'utf8'))) {
+      const href = unescapeHtml(raw).trim()
+      if (!href || href === '#') continue
+      if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')) continue
+      const [beforeHash, ...hashParts] = href.split('#')
+      const anchor = hashParts.join('#')
+      const pathPart = beforeHash.split('?')[0]
+      let dest
+      if (pathPart === '') dest = page
+      else {
+        let target
+        if (pathPart.startsWith('/')) {
+          if (!pathPart.startsWith(base)) { failures.push({ rule: 'built-link', where: here, msg: href + ' is outside the site base ' + base }); continue }
+          target = join(dist, pathPart.slice(base.length))
+        } else target = resolve(dirname(page), pathPart)
+        const decoded = decodeURI(target)
+        dest = [decoded, decoded + '.html', join(decoded, 'index.html')].find((c) => existsSync(c) && statSync(c).isFile())
+        if (!dest) { failures.push({ rule: 'built-link', where: here, msg: 'no file in dist for ' + href }); continue }
+      }
+      if (anchor && dest.endsWith('.html') && !idsOf(dest).has(decodeURIComponent(anchor))) {
+        failures.push({ rule: 'built-anchor', where: here, msg: 'no element with id for ' + href })
+      }
+    }
+  }
+  return failures
+}
+
+function built(root, dist) {
+  return [...builtMissing(root, dist), ...builtLinks(dist, siteBase(root))]
+}
+
 // ---------- selftest ----------
 
 function copyRepo(dest) {
@@ -695,6 +769,12 @@ function selftest() {
     const breaks = {
       link: (root) => writeFileSync(join(root, 'docs/index.md'), readFileSync(join(root, 'docs/index.md'), 'utf8') + '\n[broken](./no-such-page.md)\n'),
       anchor: (root) => writeFileSync(join(root, 'docs/index.md'), readFileSync(join(root, 'docs/index.md'), 'utf8') + '\n[broken](./index.md#no-such-heading)\n'),
+      glossary: (root) => {
+        const f = join(root, GLOSSARY)
+        const text = readFileSync(f, 'utf8')
+        const row = text.split('\n').find((l) => l.startsWith('| skill |'))
+        writeFileSync(f, text.replace(row, row + '\n' + row))
+      },
       map: (root) => rmSync(join(root, pageFile(loadMap(root).at(-1).path))),
       order: (root) => {
         const f = join(root, 'docs/learn/1-tasks-and-checks.md')
@@ -749,6 +829,50 @@ function selftest() {
     expect(builtMissing(clean, dist).length === 0, 'built passes with every map entry in dist')
     rmSync(join(dist, htmlFile(loadMap(clean)[0].path)))
     expect(builtMissing(clean, dist).length === 1, 'built fails when an entry is missing from dist')
+
+    const site = (name, pages) => {
+      const d = join(tmp, name)
+      for (const [file, html] of Object.entries(pages)) {
+        mkdirSync(dirname(join(d, file)), { recursive: true })
+        writeFileSync(join(d, file), html)
+      }
+      return d
+    }
+    const goodPages = {
+      'index.html': '<a href="/zen/a.html#sec">a</a> <a href="/zen/a#sec">b</a> <a href="/zen/">home</a> <a href="#here" id="here">c</a> <a href="https://example.com/x">d</a>',
+      'a.html': '<h2 id="sec">Sec</h2> <a href="./index.html">up</a>',
+    }
+    const linkProblems = (pages) => builtLinks(site('dist-' + Math.random().toString(36).slice(2), pages), '/zen/').map((f) => f.rule)
+    expect(linkProblems(goodPages).length === 0, 'built links: a dist whose hrefs and anchors resolve passes')
+    const hrefBreaks = {
+      'a file that is not in dist': [{ 'index.html': goodPages['index.html'] + '<a href="/zen/gone.html">x</a>' }, 'built-link'],
+      'an anchor with no id on its page': [{ 'index.html': goodPages['index.html'] + '<a href="/zen/a.html#nope">x</a>' }, 'built-anchor'],
+      'an anchor with no id on the same page': [{ 'index.html': goodPages['index.html'] + '<a href="#nope">x</a>' }, 'built-anchor'],
+      'an href outside the site base': [{ 'index.html': goodPages['index.html'] + '<a href="/other/a.html">x</a>' }, 'built-link'],
+    }
+    for (const [what, [override, rule]] of Object.entries(hrefBreaks)) {
+      const got = linkProblems({ ...goodPages, ...override })
+      expect(got.length === 1 && got[0] === rule, 'built links: ' + what + ' fails with exactly [' + rule + '] (got [' + got.join(', ') + '])')
+    }
+
+    const sampleCopy = join(tmp, 'sample')
+    cpSync(join(REPO, 'docs/sample'), sampleCopy, { recursive: true })
+    expect(missingLevels(sampleCopy).length === 0, 'exercises: the sample has l0..l5')
+    rmSync(join(sampleCopy, 'exercises', 'l5'), { recursive: true })
+    expect(missingLevels(sampleCopy).join() === 'l5', 'exercises: a missing level fails (l5 removed)')
+    rmSync(join(sampleCopy, 'exercises', 'l2', 'solution.patch'))
+    expect(missingLevels(sampleCopy).join() === 'l2,l5', 'exercises: a level without solution.patch fails (l2)')
+
+    const setupText = readFileSync(join(REPO, 'docs/quickstart/pi.md'), 'utf8')
+    const setupScript = fencedScript(setupText, 'setup')
+    const runSetupCase = (name, script) => runSetup(newBox(tmp, name), script)
+    const asWritten = runSetupCase('setup-ok', setupScript)
+    expect(asWritten === null, 'quickstart setup: runs as written without touching its start folder (' + (asWritten || 'ok') + ')')
+    const cdLine = 'cd "$(mktemp -d)" && pwd &&\n'
+    const noCd = runSetupCase('setup-nocd', setupScript.replace(cdLine, ''))
+    expect(setupScript.includes(cdLine) && /changed the folder/.test(noCd || ''), 'quickstart setup: a setup that does not leave the start folder fails the canary (' + (noCd || 'passed') + ')')
+    const brokenCd = runSetupCase('setup-brokencd', setupScript.replace(cdLine, 'cd /nonexistent-zen-folder && pwd &&\n'))
+    expect(brokenCd !== null && !/changed the folder/.test(brokenCd), 'quickstart setup: when a step fails the later steps do not run (' + (brokenCd || 'passed') + ')')
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
@@ -760,9 +884,14 @@ function selftest() {
 
 // Each ladder level has docs/sample/exercises/<level>/{check.sh,solution.patch}. The check must
 // fail on the sample as handed out and pass once the patch is applied.
-function exercises() {
-  const sample = join(REPO, 'docs/sample')
-  const levels = readdirSync(join(sample, 'exercises')).filter((n) => statSync(join(sample, 'exercises', n)).isDirectory()).sort()
+const LEVELS = ['l0', 'l1', 'l2', 'l3', 'l4', 'l5']
+
+function missingLevels(sample) {
+  return LEVELS.filter((l) => !['check.sh', 'solution.patch'].every((f) => existsSync(join(sample, 'exercises', l, f))))
+}
+
+function exercises(sample = join(REPO, 'docs/sample')) {
+  const levels = [...new Set([...LEVELS, ...readdirSync(join(sample, 'exercises')).filter((n) => statSync(join(sample, 'exercises', n)).isDirectory())])].sort()
   const tmp = mkdtempSync(join(tmpdir(), 'zen-exercises-'))
   const run = (cmd, args, cwd) => spawnSync(cmd, args, { cwd, encoding: 'utf8', timeout: 180000 })
   const lastLine = (r) => {
@@ -779,7 +908,13 @@ function exercises() {
     const base = run('node', ['--test'], fresh('base'))
     console.log((base.status === 0 ? 'ok   ' : 'FAIL ') + 'sample: node --test passes as handed out' + (base.status === 0 ? '' : ' (' + lastLine(base) + ')'))
     if (base.status !== 0) bad++
+    const absent = missingLevels(sample)
     for (const level of levels) {
+      if (absent.includes(level)) {
+        bad++
+        console.log('FAIL ' + level + ': exercises/' + level + ' must hold check.sh and solution.patch')
+        continue
+      }
       const dir = fresh(level)
       const check = join(sample, 'exercises', level, 'check.sh')
       const before = run('bash', [check], dir)
@@ -827,8 +962,68 @@ function modelInvocableSkills(root) {
     .sort()
 }
 
+// A fresh HOME with git pointed at this checkout instead of GitHub; its work/ folder is where commands start.
+function newBox(tmp, name) {
+  const home = join(tmp, name)
+  if (home === process.env.HOME || !home.startsWith(tmpdir())) throw new Error('refusing to use ' + home + ' as HOME')
+  mkdirSync(join(home, 'work'), { recursive: true })
+  const src = JSON.stringify(REPO)
+  writeFileSync(join(home, '.gitconfig'), [
+    '[user]',
+    '\tname = zen docs check',
+    '\temail = docs-check@example.invalid',
+    '[url ' + src + ']',
+    '\tinsteadOf = https://github.com/sandyhq/zen-workflow.git',
+    '\tinsteadOf = https://github.com/sandyhq/zen-workflow',
+    '\tinsteadOf = git@github.com:sandyhq/zen-workflow.git',
+    '\tinsteadOf = git@github.com:sandyhq/zen-workflow',
+    '',
+  ].join('\n'))
+  writeFileSync(join(home, '.claude.json'), JSON.stringify({ hasCompletedOnboarding: true }))
+  const env = {}
+  for (const [k, v] of Object.entries(process.env)) if (!/^(CLAUDE|ANTHROPIC|ZEND_|PI_|GIT_)/.test(k)) env[k] = v
+  Object.assign(env, { HOME: home, GIT_TERMINAL_PROMPT: '0' })
+  return { home, env, cwd: join(home, 'work') }
+}
+
+const shIn = (box, cmd) => spawnSync('bash', ['-c', cmd], { cwd: box.cwd, env: box.env, encoding: 'utf8', timeout: 240000 })
+const tailOf = (r) => ((r.stdout || '') + (r.stderr || '')).trim().split('\n').filter(Boolean).pop() || '(no output)'
+
+// The text of a page's `bash <kind>` fences, as one script: its lines depend on each other (a cd carries on).
+function fencedScript(text, kind) {
+  const re = new RegExp('^```bash ' + kind + '[^\\n]*\\n([\\s\\S]*?)^```', 'gm')
+  return [...text.matchAll(re)].map((m) => m[1]).join('')
+}
+
+function folderState(dir) {
+  return readdirSync(dir, { recursive: true }).map(String).sort().map((n) => {
+    const p = join(dir, n)
+    return n + (statSync(p).isFile() ? '\0' + readFileSync(p, 'utf8') : '/')
+  }).join('\n')
+}
+
+// Runs a page's setup script as a reader would paste it, from a folder that holds a canary file.
+// Returns a failure message or null. The start folder must come out unchanged, and the script must finish
+// in a new folder that holds tally.
+function runSetup(box, script) {
+  if (!script.trim()) return 'no `bash setup` block'
+  writeFileSync(join(box.cwd, 'canary.txt'), 'do not touch\n')
+  const before = folderState(box.cwd)
+  const r = shIn(box, script)
+  const changed = folderState(box.cwd) !== before
+  const made = (r.stdout || '').split('\n').find((l) => l.startsWith('/'))
+  if (made && made.startsWith(tmpdir() + sep)) {
+    const ok = existsSync(join(made, 'tally.mjs'))
+    rmSync(made, { recursive: true, force: true })
+    if (!ok && r.status === 0) return 'setup finished without tally.mjs in ' + made
+  }
+  if (changed) return 'setup changed the folder it started in (the canary folder)'
+  if (r.status !== 0) return 'setup exited ' + r.status + ': ' + tailOf(r)
+  if (!made) return 'setup printed no new folder path'
+  return null
+}
+
 function quickstart() {
-  const real = process.env.HOME
   const tmp = mkdtempSync(join(tmpdir(), 'zen-quickstart-'))
   const sha = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: REPO, encoding: 'utf8' }).stdout.trim()
   const dirty = spawnSync('git', ['status', '--porcelain', '--', 'plugins', '.claude-plugin', 'package.json'], { cwd: REPO, encoding: 'utf8' }).stdout.trim()
@@ -837,27 +1032,9 @@ function quickstart() {
   const lines = []
   let bad = 0
 
-  const fresh = (name) => {
-    const home = join(tmp, name)
-    if (home === real || !home.startsWith(tmpdir())) throw new Error('refusing to use ' + home + ' as HOME')
-    mkdirSync(join(home, 'work'), { recursive: true })
-    const src = JSON.stringify(REPO)
-    writeFileSync(join(home, '.gitconfig'), [
-      '[url ' + src + ']',
-      '\tinsteadOf = https://github.com/sandyhq/zen.git',
-      '\tinsteadOf = https://github.com/sandyhq/zen',
-      '\tinsteadOf = git@github.com:sandyhq/zen.git',
-      '\tinsteadOf = git@github.com:sandyhq/zen',
-      '',
-    ].join('\n'))
-    writeFileSync(join(home, '.claude.json'), JSON.stringify({ hasCompletedOnboarding: true }))
-    const env = {}
-    for (const [k, v] of Object.entries(process.env)) if (!/^(CLAUDE|ANTHROPIC|ZEND_|PI_|GIT_)/.test(k)) env[k] = v
-    Object.assign(env, { HOME: home, GIT_TERMINAL_PROMPT: '0' })
-    return { home, env, cwd: join(home, 'work') }
-  }
-  const sh = (box, cmd) => spawnSync('bash', ['-c', cmd], { cwd: box.cwd, env: box.env, encoding: 'utf8', timeout: 240000 })
-  const tail = (r) => ((r.stdout || '') + (r.stderr || '')).trim().split('\n').filter(Boolean).pop() || '(no output)'
+  const fresh = (name) => newBox(tmp, name)
+  const sh = shIn
+  const tail = tailOf
 
   // Runs the page's blocks; returns a failure message or null.
   const runPage = (box, page) => {
@@ -870,7 +1047,7 @@ function quickstart() {
       const r = sh(box, cmd)
       if (r.status !== 0) return '`' + cmd + '` exited ' + r.status + ': ' + tail(r)
     }
-    return null
+    return runSetup(box, fencedScript(text, 'setup'))
   }
 
   const runtimes = [
@@ -906,7 +1083,7 @@ function quickstart() {
         const block = sys.message.sections?.skills || ''
         const listed = [...block.matchAll(/<name>([^<]+)<\/name>/g)].map((m) => m[1])
         const where = [...block.matchAll(/<location>([^<]+)<\/location>/g)].map((m) => m[1])
-        const pkg = join(box.home, '.pi/agent/git/github.com/sandyhq/zen')
+        const pkg = join(box.home, '.pi/agent/git/github.com/sandyhq/zen-workflow')
         const missing = want.filter((n) => !listed.includes(n))
         const extra = listed.filter((n) => !want.includes(n))
         if (missing.length || extra.length) return 'Pi lists ' + listed.length + ', expected ' + want.length + ' (missing ' + missing.slice(0, 3).join(', ') + '; extra ' + extra.slice(0, 3).join(', ') + ')'
@@ -925,7 +1102,7 @@ function quickstart() {
         const err = runPage(box, rt.page)
         const res = err ? null : rt.check(box)
         msg = err || (typeof res === 'string' ? res : null)
-        if (!msg) { lines.push('ok   ' + rt.name + ': page blocks ran in a fresh HOME; ' + res.ok); continue }
+        if (!msg) { lines.push('ok   ' + rt.name + ': page blocks and setup ran in a fresh HOME (the start folder stayed unchanged); ' + res.ok); continue }
       } catch (e) { msg = String(e.message || e) }
       bad++
       lines.push('FAIL ' + rt.name + ': ' + msg)
@@ -954,9 +1131,9 @@ switch (cmd) {
     process.exit(selftest() ? 0 : 1)
   case 'built': {
     if (!arg) { console.error('usage: docs.mjs built <dist>'); process.exit(2) }
-    const missing = builtMissing(REPO, resolve(arg))
-    for (const f of missing) console.log('FAIL [built] ' + f.where + ': ' + f.msg)
-    console.log(missing.length ? 'built: ' + missing.length + ' page(s) missing' : 'built: ok')
+    const missing = built(REPO, resolve(arg))
+    for (const f of missing) console.log('FAIL [' + f.rule + '] ' + f.where + ': ' + f.msg)
+    console.log(missing.length ? 'built: ' + missing.length + ' problem(s)' : 'built: ok')
     process.exit(missing.length ? 1 : 0)
   }
   case 'quickstart':

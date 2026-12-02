@@ -15,12 +15,12 @@ zen skills are written in Claude Code tool language (the `Skill` tool, the `Agen
 | Fetch a URL | `bash` with `curl` / `wget` |
 | Search the web | Pi has no web search tool. Use an MCP server that provides one. |
 | Invoke a skill (the `Skill` tool, `/command`) | Skills load natively. The model reads a skill when its description matches; `/skill:<name>` forces one. |
-| Dispatch a subagent (the `Agent`/`Task` tool) | The delegation tool the harness offers, if any, for example Zend's `create_chats`. Without one, do the piece yourself (see Subagent policy). |
-| Dispatch N parallel subagents in one turn | One batch call with one request per piece, such as `create_chats` with N requests, so they all start together. Without a delegation tool, run the pieces one after another. |
-| Wait for a subagent result | Follow the harness: Zend sends a `[Zend event: …]` message when each child settles, so end your turn after launching and do not poll. |
-| Continue or steer a subagent (`SendMessage`) | The harness's message tool, such as Zend's `send_message` or `send_messages`. |
-| List or stop subagents | The harness's tools, such as Zend's `list_chats` with `parent` set to your chat, and `interrupt_chat`. |
-| Track tasks (the todolist; `TaskCreate` / `TaskUpdate`, or `TodoWrite` on Claude Code) | A todo tool the harness offers, such as Zend's `todos__todo`. Without one, keep the `todo.md` checklist zen describes for that case. |
+| Dispatch a subagent (the `Agent`/`Task` tool) | The delegation tool the harness offers, if any. Without one, do the piece yourself (see Subagent policy). |
+| Dispatch N parallel subagents in one turn | One batch call with one request per piece, if the harness's delegation tool has one, so they all start together. Without a delegation tool, run the pieces one after another. |
+| Wait for a subagent result | Follow the harness: where it reports each child's result as a message, end your turn after launching and do not poll. |
+| Continue or steer a subagent (`SendMessage`) | The harness's message tool, if it has one. |
+| List or stop subagents | The harness's tools for listing and interrupting the children you started, if it has them. |
+| Track tasks (the todolist; `TaskCreate` / `TaskUpdate`, or `TodoWrite` on Claude Code) | A todo tool the harness offers. Without one, keep the `todo.md` checklist zen describes for that case. |
 | Ask the human a fixed-choice question (`AskUserQuestion`) | Pi has no ask tool of its own. Use the harness's form tool where it has one; otherwise ask in plain text, with your recommended answer and short labelled options. |
 | Schedule a self-paced re-invocation (`ScheduleWakeup`) | Pi has no wakeup tool. Use a scheduler the harness offers; otherwise finish this pass, name the next check and when it is due, and end the turn. |
 | Read this workspace's session transcripts (Claude Code's `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<encoded-cwd>/`) | Pi sessions live in `~/.pi/agent/sessions/--<cwd>--/` (under `$PI_CODING_AGENT_DIR` when set), where `<cwd>` is the working directory without its leading `/` and with each `/` as `-`. Each file opens with a `session` header line; every later line is an entry with an `id` and a `parentId`, and a message entry is `type: "message"` with `message.role` `user`, `assistant`, or `toolResult`. A session keeps abandoned branches in the same file, so follow `parentId` back from the last entry for the conversation that happened. The same privacy rule applies: read only this workspace's directory, never a glob across `sessions/`. |

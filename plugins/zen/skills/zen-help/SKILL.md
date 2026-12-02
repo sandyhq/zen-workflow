@@ -9,7 +9,7 @@ Answer the user's question about zen, hand them a prompt they can send, and link
 
 A message that asks for work, such as "use zen to fix this bug", is not a help question. Read [`zen`](../zen/SKILL.md) and do the work under it.
 
-This file maps questions to the installed skills, playbooks, and the Pi mapping that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which describes Cursor and may differ from this port. The local links point into the installed plugin, so give the user the file's public copy: `https://github.com/sandyhq/zen/blob/main/plugins/zen/` followed by its path relative to the plugin root.
+This file maps questions to the installed skills, playbooks, and the Pi mapping that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which may differ from this port. The local links point into the installed plugin, so give the user the file's public copy: `https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/` followed by its path relative to the plugin root.
 
 ## Find out what they need
 
@@ -34,7 +34,7 @@ When the model sheet is missing and it matters, ask whether the user wants to pi
 
 ## Get set up
 
-1. Identify the user's runtime and whether they want a native plugin/package or skills-only installation. For Pi, give the install step in the [README](https://github.com/sandyhq/zen/blob/main/README.md#install-in-pi). For any other runtime, point its skills setting at `plugins/zen/skills`.
+1. Identify the user's runtime and whether they want a native plugin/package or skills-only installation. For Claude Code, give the quick start <https://sandyhq.github.io/zen-workflow/quickstart/claude-code>; for Pi, <https://sandyhq.github.io/zen-workflow/quickstart/pi>.
 2. Read [`/zen-setup`](../zen-setup/SKILL.md), including its [Pi setup](../zen-setup/references/runtimes.md) table, before explaining model choices, effort, or sheet loading. After the model sheet, it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Offer a first task prompt with a goal and a check that can pass or fail, per [`references/prompting.md`](references/prompting.md). Use the current runtime's invocation syntax, `/skill:<name>` on Pi.
 

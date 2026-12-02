@@ -15,7 +15,7 @@ No PR, no babysit, no `architect` unless the investigation precedes a code chang
 
 When the question's answer lies outside the working directory (a third-party API, a spec, a version claim), run this step in place of tracing the code. Investigation stays read-only: research writes no code, and the one file it writes is the cited note below. The kickoff brief of the research agent opens with the first line `Read <path>/worker.md before anything else.` (per zen's Non-negotiables), and says that the agent is already the subagent: it does the reading itself and starts no other agent.
 
-Spin up a **background agent** (an `agent` call with `run_in_background: true`, per [Subagents](../SKILL.md#subagents)) to do the research, so you keep working while it reads. Start it with a fresh context window.
+Spin up a **background agent** (per [Subagents](../SKILL.md#subagents); on Pi, the harness's delegation tool if it has one, per [pi-tools](../references/pi-tools.md)) to do the research, so you keep working while it reads. Start it with a fresh context window. Without a delegation tool, do the research yourself in sequence.
 
 Its job:
 

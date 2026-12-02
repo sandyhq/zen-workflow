@@ -338,8 +338,6 @@ describe("mergeability", () => {
     const thread = {
       id: "thread",
       firstComment: null,
-      isBugbot: false,
-      bugbotReviewPasses: 0,
     };
     const cases = [
       [{ threads: [thread] }, { kind: "review-threads" }],
@@ -703,8 +701,6 @@ describe("a PR with no checks configured", () => {
     const thread = {
       id: "thread",
       firstComment: null,
-      isBugbot: false,
-      bugbotReviewPasses: 0,
     };
     const cases = [
       [{ facts: { mergeable: "CONFLICTING" } }, { kind: "merge-conflicts" }],

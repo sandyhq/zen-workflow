@@ -8,8 +8,9 @@
 //   node worktree-audit.mjs [repo-path] [transcripts-path ...]
 //
 // Without a transcripts path it scans each transcripts directory that exists:
-// Claude Code's projects under $CLAUDE_CONFIG_DIR and Pi's sessions under
-// $PI_CODING_AGENT_DIR (defaults: ~/.claude, ~/.pi/agent).
+// Claude Code's projects under $CLAUDE_CONFIG_DIR and Pi's sessions, and the
+// zen subagent sessions an earlier Pi install kept, under $PI_CODING_AGENT_DIR
+// (defaults: ~/.claude, ~/.pi/agent).
 //
 // Every probe yields a Fact, { known: true, value } or { known: false }. A hold
 // bucket needs only its own fact; `safe` needs every fact known.
@@ -91,7 +92,7 @@ export function defaultTranscriptRoots({
 } = {}) {
   const claude = join(claudeConfigDir || join(home, ".claude"), "projects");
   const piAgent = piAgentDir || join(home, ".pi", "agent");
-  const found = [claude, join(piAgent, "sessions")].filter((root) => {
+  const found = [claude, join(piAgent, "sessions"), join(piAgent, "zen")].filter((root) => {
       try {
         return stat(root, { throwIfNoEntry: false }) !== undefined;
       } catch (error) {

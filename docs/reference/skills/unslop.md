@@ -9,4 +9,4 @@ generated: true
 Cut AI tells from any writing.
 :::
 
-Source: [`plugins/zen/skills/unslop/SKILL.md`](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/unslop/SKILL.md)
+Source: [`plugins/zen/skills/unslop/SKILL.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/unslop/SKILL.md)

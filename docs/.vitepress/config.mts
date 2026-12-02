@@ -30,13 +30,13 @@ export default withMermaid(
   defineConfig({
     title: 'zen',
     description: 'Agent skills for Claude Code and Pi: done means a check passed.',
-    base: '/zen/',
+    base: '/zen-workflow/',
     lastUpdated: false,
     themeConfig: {
       nav,
       sidebar,
       search: { provider: 'local' },
-      socialLinks: [{ icon: 'github', link: 'https://github.com/sandyhq/zen' }],
+      socialLinks: [{ icon: 'github', link: 'https://github.com/sandyhq/zen-workflow' }],
     },
   }),
 )

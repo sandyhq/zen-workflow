@@ -6,3 +6,4 @@ This repo holds zen's agent skills for Claude Code and Pi, and their docs site i
 - `principle-*` skills set `disable-model-invocation: true`: zen reads them by path, the model never invokes them on its own.
 - Pi loads the skills through the `pi` field in `package.json`.
 - Folding an upstream skill set in: loss checks (every file has a home, every sentence found) don't show that imported instructions obey zen's rules. Have a reviewer of another model family read the fold against `zen/references/layout.md` and `zen/playbooks/generation.md`, and give parallel delegates one rule per recurring pattern (for example, upstream links) in the brief. Record: `lineage/2026-12-02-feat-mattpocock-fold.md`.
+- After changing a skill's frontmatter or zen-help's flows, run `node docs/tools/docs.mjs gen` then `check`.

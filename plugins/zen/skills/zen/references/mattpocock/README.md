@@ -4,6 +4,6 @@ zen folds [mattpocock/skills](https://github.com/mattpocock/skills) at fe3b143 (
 
 - [manifest/](manifest/): one row per Matt file (the 205 files at the pin and the 29 files of the 17 skills Matt removed): where its text lives in zen, and whether it was folded, copied verbatim or dropped.
 - [exceptions/](exceptions/): the few Matt sentences that do not hold in zen, each with the zen rule that replaces it.
-- [upstream/](upstream/): Matt's repository records, byte-identical: decision records (`.agents/adr`), invocation and writing rules, out-of-scope records, changesets, README, glossary, scope, contributing guide, changelog, issue templates, workflows and scripts. Files a tool would act on are renamed, bytes unchanged: `.gitignore` is `gitignore`, a removed skill's `SKILL.md` is `<name>-SKILL.md`. Links inside these files point into Matt's repository layout.
+- Matt's repository records (decision records, invocation and writing rules, changesets, README, glossary, workflows and scripts) are not copied into zen. Read them upstream at the pin, https://github.com/mattpocock/skills/tree/fe3b143, and a removed skill's files at the commit its manifest row names.
 
 To compare a later Matt release, diff it against the pin and look up each changed file in the manifest.

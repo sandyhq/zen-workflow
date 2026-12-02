@@ -14,17 +14,17 @@ title: "L5 Your own skill"
 
 ## Setup
 
-Copy the sample out of the zen checkout into a folder of its own, so the exercise never touches zen:
+Copy the sample out of the zen checkout into a new, empty folder of its own, so the exercise never touches zen. Each step runs only if the one before it worked:
 
-```bash
-ZEN=~/path/to/zen    # your clone of https://github.com/sandyhq/zen
-mkdir /tmp/tally && cd /tmp/tally
-cp "$ZEN"/docs/sample/{package.json,tally.mjs,tally.test.mjs} .
-git init -q && git add -A && git commit -qm "tally as handed out"
+```bash setup
+ZEN=~/path/to/zen    # your clone of https://github.com/sandyhq/zen-workflow
+cd "$(mktemp -d)" && pwd &&
+cp "$ZEN"/docs/sample/{package.json,tally.mjs,tally.test.mjs} . &&
+git init -q && git add -A && git commit -qm "tally as handed out" &&
 node --test          # 6 tests pass
 ```
 
-Start your agent in `/tmp/tally`: `claude` or `pi`. The exercise folder (`exercises/`) stays in the zen checkout, so the agent can't read the solution.
+Start your agent in the folder the setup printed: `claude` or `pi`. The exercise folder (`exercises/`) stays in the zen checkout, so the agent can't read the solution.
 
 ## Try it
 
@@ -58,6 +58,11 @@ For a principle, name the folder `skills/principle-<slug>/` and set `disable-mod
 bash "$ZEN"/docs/sample/exercises/l5/check.sh
 ```
 
-The check runs `pi -p --mode json -ne -ns --skill skills` and reads which skills Pi lists. It passes when every `skills/<name>/SKILL.md` has a `name` equal to its folder and a `description` of at least 20 characters, and Pi lists it (or, for a principle, does not). It needs `pi` on your PATH even if you work in Claude Code, and a Pi login that may use `anthropic/claude-haiku-5-5`; change the model in `check.sh` if yours may not. It fails on the sample as handed out, because there is no `skills/` folder.
+The check runs `pi -p --mode json -ne -ns --skill skills` and reads which skills Pi lists. It passes when every `skills/<name>/SKILL.md` has a `name` equal to its folder and a `description` of at least 20 characters, and Pi lists it (or, for a principle, does not). The Pi listing needs `pi` on your PATH, even if you work in Claude Code, and a Pi login that may use `anthropic/claude-haiku-5-5`; change the model in `check.sh` if yours may not. Without `pi`, the check tests the frontmatter only and prints that it skipped the Pi listing. It fails if Pi prints no system message. It fails on the sample as handed out, because there is no `skills/` folder.
 
-It cannot judge whether the rules are good. Test that the way [Learn 6](/learn/6-delegates-and-reviews) describes a [cold trial](/learn/6-delegates-and-reviews): ask a fresh agent to change tally, and see whether it follows the skill. To publish a skill in zen itself, read [contribute a skill](/guides/contribute-a-skill).
+It cannot judge whether the rules are good. Test that the way [Learn 6](/learn/6-delegates-and-reviews) describes a [cold trial](/learn/6-delegates-and-reviews): ask a fresh agent to change tally, and see whether it follows the skill. A fresh agent does not find `skills/` by itself, so load it first, in the tally folder:
+
+- Pi: `pi --skill skills`.
+- Claude Code: it reads project skills from `.claude/skills`, so link the folder once with `mkdir -p .claude && ln -s ../skills .claude/skills`, then start `claude`.
+
+To publish a skill in zen itself, read [contribute a skill](/guides/contribute-a-skill).

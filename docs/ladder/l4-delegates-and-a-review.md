@@ -14,17 +14,17 @@ title: "L4 Delegates and a review"
 
 ## Setup
 
-Copy the sample out of the zen checkout into a folder of its own, so the exercise never touches zen:
+Copy the sample out of the zen checkout into a new, empty folder of its own, so the exercise never touches zen. Each step runs only if the one before it worked:
 
-```bash
-ZEN=~/path/to/zen    # your clone of https://github.com/sandyhq/zen
-mkdir /tmp/tally && cd /tmp/tally
-cp "$ZEN"/docs/sample/{package.json,tally.mjs,tally.test.mjs} .
-git init -q && git add -A && git commit -qm "tally as handed out"
+```bash setup
+ZEN=~/path/to/zen    # your clone of https://github.com/sandyhq/zen-workflow
+cd "$(mktemp -d)" && pwd &&
+cp "$ZEN"/docs/sample/{package.json,tally.mjs,tally.test.mjs} . &&
+git init -q && git add -A && git commit -qm "tally as handed out" &&
 node --test          # 6 tests pass
 ```
 
-Start your agent in `/tmp/tally`: `claude` or `pi`. The exercise folder (`exercises/`) stays in the zen checkout, so the agent can't read the solution.
+Start your agent in the folder the setup printed: `claude` or `pi`. The exercise folder (`exercises/`) stays in the zen checkout, so the agent can't read the solution.
 
 ## Try it
 
@@ -49,7 +49,7 @@ On Pi: put `skill:` after the slash, for example `/skill:zen`.
 5. **A result** as in [L3](/ladder/l3-a-full-generation).
 
 On Claude Code: the lead starts each delegate as a `zen:zen-agent` in its own worktree, and the reviewer as another subagent on a model of the other family.
-On Pi: zen delegates through the harness's own tool where there is one (for example Zend), and otherwise runs the pieces in sequence. Then you see no parallel worktrees, but the same plan, merges, check and result.
+On Pi: zen delegates through the harness's own delegation tool, if it has one, and otherwise builds the pieces one after another. Then you see no parallel worktrees, but the same plan, merges and check. The review does not degrade: with no delegation tool it stays blocked, and the result says `BLOCKED: independent review`.
 
 If no model of another family is connected, the review stays blocked. The result says `BLOCKED: independent review` and does not pretend. See [models and cost](/guides/models-and-cost).
 
