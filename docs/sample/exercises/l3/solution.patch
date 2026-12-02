@@ -1,0 +1,66 @@
+diff --git a/tally.mjs b/tally.mjs
+index 1b48a94..5c77e9a 100644
+--- a/tally.mjs
++++ b/tally.mjs
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env node
+ // tally: count the words in a text file.
+-//   node tally.mjs <file>
++//   node tally.mjs [--json] <file>
+ import { readFileSync } from 'node:fs';
+ import { pathToFileURL } from 'node:url';
+ 
+@@ -30,14 +30,20 @@ export function format(counts) {
+   return lines.join('\n');
+ }
+ 
++export function formatJson(counts) {
++  const words = Object.fromEntries(sortedEntries(counts));
++  return JSON.stringify({ total: totalOf(counts), words });
++}
++
+ export function main(argv) {
+-  const file = argv[0];
++  const json = argv.includes('--json');
++  const file = argv.find((arg) => !arg.startsWith('--'));
+   if (!file) {
+-    console.error('usage: node tally.mjs <file>');
++    console.error('usage: node tally.mjs [--json] <file>');
+     return 2;
+   }
+-  const text = readFileSync(file, 'utf8');
+-  console.log(format(countWords(splitWords(text))));
++  const counts = countWords(splitWords(readFileSync(file, 'utf8')));
++  console.log(json ? formatJson(counts) : format(counts));
+   return 0;
+ }
+ 
+diff --git a/tally.test.mjs b/tally.test.mjs
+index e0aacdd..fdad727 100644
+--- a/tally.test.mjs
++++ b/tally.test.mjs
+@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
+ import { mkdtempSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+-import { countWords, format, splitWords } from './tally.mjs';
++import { countWords, format, formatJson, splitWords } from './tally.mjs';
+ 
+ const cli = new URL('./tally.mjs', import.meta.url).pathname;
+ 
+@@ -40,3 +40,15 @@ test('the command without a file prints usage and exits 2', () => {
+   assert.equal(r.status, 2);
+   assert.match(r.stderr, /usage/);
+ });
++
++test('formatJson gives the total and the words', () => {
++  const counts = countWords(['b', 'a', 'b']);
++  assert.deepEqual(JSON.parse(formatJson(counts)), { total: 3, words: { b: 2, a: 1 } });
++});
++
++test('the command prints JSON with --json', () => {
++  const file = join(mkdtempSync(join(tmpdir(), 'tally-')), 'in.txt');
++  writeFileSync(file, 'to be or not to be\n');
++  const out = execFileSync('node', [cli, '--json', file], { encoding: 'utf8' });
++  assert.equal(JSON.parse(out).total, 6);
++});

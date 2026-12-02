@@ -1,0 +1,16 @@
+{
+  "name": "zen",
+  "owner": {
+    "name": "sandyhq",
+    "url": "https://github.com/sandyhq"
+  },
+  "description": "zen's agent skills for Claude Code and Pi.",
+  "plugins": [
+    {
+      "name": "zen",
+      "source": "./plugins/zen",
+      "description": "If you want to go fast, go deep first. zen helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+      "version": "1.0.0"
+    }
+  ]
+}

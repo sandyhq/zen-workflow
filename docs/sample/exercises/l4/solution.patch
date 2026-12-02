@@ -1,0 +1,68 @@
+diff --git a/tally.mjs b/tally.mjs
+index 1b48a94..7096570 100644
+--- a/tally.mjs
++++ b/tally.mjs
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env node
+ // tally: count the words in a text file.
+-//   node tally.mjs <file>
++//   node tally.mjs [--top N] [--ignore-case] <file>
+ import { readFileSync } from 'node:fs';
+ import { pathToFileURL } from 'node:url';
+ 
+@@ -24,20 +24,23 @@ export function totalOf(counts) {
+   return total;
+ }
+ 
+-export function format(counts) {
+-  const lines = sortedEntries(counts).map(([word, n]) => `${n} ${word}`);
++export function format(counts, { top = Infinity } = {}) {
++  const lines = sortedEntries(counts).slice(0, top).map(([word, n]) => `${n} ${word}`);
+   lines.push(`total ${totalOf(counts)}`);
+   return lines.join('\n');
+ }
+ 
+ export function main(argv) {
+-  const file = argv[0];
+-  if (!file) {
+-    console.error('usage: node tally.mjs <file>');
++  const ignoreCase = argv.includes('--ignore-case');
++  const topAt = argv.indexOf('--top');
++  const top = topAt >= 0 ? Number(argv[topAt + 1]) : Infinity;
++  const file = argv.find((arg, i) => !arg.startsWith('--') && !(topAt >= 0 && i === topAt + 1));
++  if (!file || Number.isNaN(top)) {
++    console.error('usage: node tally.mjs [--top N] [--ignore-case] <file>');
+     return 2;
+   }
+-  const text = readFileSync(file, 'utf8');
+-  console.log(format(countWords(splitWords(text))));
++  const words = splitWords(readFileSync(file, 'utf8'));
++  console.log(format(countWords(ignoreCase ? words.map((w) => w.toLowerCase()) : words), { top }));
+   return 0;
+ }
+ 
+diff --git a/tally.test.mjs b/tally.test.mjs
+index e0aacdd..e062936 100644
+--- a/tally.test.mjs
++++ b/tally.test.mjs
+@@ -40,3 +40,20 @@ test('the command without a file prints usage and exits 2', () => {
+   assert.equal(r.status, 2);
+   assert.match(r.stderr, /usage/);
+ });
++
++test('format with top keeps the first N lines and the full total', () => {
++  const counts = countWords(['b', 'b', 'b', 'a', 'a', 'c']);
++  assert.equal(format(counts, { top: 2 }), '3 b\n2 a\ntotal 6');
++});
++
++test('--ignore-case counts The and the as one word', () => {
++  const file = join(mkdtempSync(join(tmpdir(), 'tally-')), 'in.txt');
++  writeFileSync(file, 'The the THE cat\n');
++  const out = execFileSync('node', [cli, '--ignore-case', file], { encoding: 'utf8' });
++  assert.equal(out, '3 the\n1 cat\ntotal 4\n');
++});
++
++test('--top without a number exits 2', () => {
++  const r = spawnSync('node', [cli, '--top', 'x', cli], { encoding: 'utf8' });
++  assert.equal(r.status, 2);
++});

@@ -1,0 +1,13 @@
+docs/engineering/diagnosing-bugs.md	zen/references/bug-fix/diagnosis-guide.md;zen/playbooks/bug-fix.md	folded	guide page; when-to-use in the playbook
+docs/engineering/prototype.md	zen/references/prototype/guide.md;zen/playbooks/prototype.md	folded	guide page
+docs/engineering/resolving-merge-conflicts.md	fix-merge-conflicts/SKILL.md	folded	docs page folded into the skill
+docs/engineering/tdd.md	tdd/references/guide.md;tdd/SKILL.md	folded	guide page; routing table in the skill
+skills/engineering/diagnosing-bugs/SKILL.md	zen/references/bug-fix/diagnosis-loop.md;zen/playbooks/bug-fix.md	folded	six phases in the reference, linked from bug-fix steps
+skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh	zen/references/bug-fix/hitl-loop.template.sh	verbatim	linked from diagnosis-loop.md
+skills/engineering/prototype/LOGIC.md	zen/references/prototype/LOGIC.md	folded	copied; only the [SKILL](SKILL.md) link now points at the playbook
+skills/engineering/prototype/SKILL.md	zen/playbooks/prototype.md	folded	pick a branch and rules for both
+skills/engineering/prototype/UI.md	zen/references/prototype/UI.md	folded	copied; only the [SKILL](SKILL.md) link now points at the playbook
+skills/engineering/tdd/SKILL.md	tdd/SKILL.md	folded	union with the bug-fix cadence
+skills/engineering/tdd/mocking.md	tdd/references/mocking.md	verbatim	
+skills/engineering/tdd/tests.md	tdd/references/tests.md	verbatim	
+git:daa01d8^:skills/engineering/resolving-merge-conflicts/SKILL.md	fix-merge-conflicts/SKILL.md	folded	removed skill, steps merged into the workflow

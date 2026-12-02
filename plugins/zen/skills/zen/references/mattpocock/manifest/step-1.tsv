@@ -1,0 +1,109 @@
+# source	dest	mode	note
+.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md	zen/references/mattpocock/upstream/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md	verbatim	upstream repo record
+.agents/adr/0002-ship-as-a-claude-code-plugin.md	zen/references/mattpocock/upstream/.agents/adr/0002-ship-as-a-claude-code-plugin.md	verbatim	upstream repo record
+.agents/install-block.md	zen/references/mattpocock/upstream/.agents/install-block.md	verbatim	upstream repo record
+.agents/invocation.md	zen/references/mattpocock/upstream/.agents/invocation.md	verbatim	upstream repo record
+.agents/writing-docs.md	zen/references/mattpocock/upstream/.agents/writing-docs.md	verbatim	upstream repo record
+.changeset/README.md	zen/references/mattpocock/upstream/.changeset/README.md	verbatim	upstream repo record
+.changeset/adr-when-a-decision-changes.md	zen/references/mattpocock/upstream/.changeset/adr-when-a-decision-changes.md	verbatim	upstream repo record
+.changeset/chief-of-staff-delegate-remember.md	zen/references/mattpocock/upstream/.changeset/chief-of-staff-delegate-remember.md	verbatim	upstream repo record
+.changeset/chief-of-staff-shared-wiki-procedures.md	zen/references/mattpocock/upstream/.changeset/chief-of-staff-shared-wiki-procedures.md	verbatim	upstream repo record
+.changeset/chief-of-staff-soften.md	zen/references/mattpocock/upstream/.changeset/chief-of-staff-soften.md	verbatim	upstream repo record
+.changeset/config.json	zen/references/mattpocock/upstream/.changeset/config.json	verbatim	upstream repo record
+.changeset/glossary-bold-terms.md	zen/references/mattpocock/upstream/.changeset/glossary-bold-terms.md	verbatim	upstream repo record
+.changeset/implement-commit-before-review.md	zen/references/mattpocock/upstream/.changeset/implement-commit-before-review.md	verbatim	upstream repo record
+.changeset/implementer-fresh-per-ticket.md	zen/references/mattpocock/upstream/.changeset/implementer-fresh-per-ticket.md	verbatim	upstream repo record
+.changeset/perfect-docs-quick-start.md	zen/references/mattpocock/upstream/.changeset/perfect-docs-quick-start.md	verbatim	upstream repo record
+.changeset/perfect-docs-skill.md	zen/references/mattpocock/upstream/.changeset/perfect-docs-skill.md	verbatim	upstream repo record
+.changeset/software-factory-frontmatter.md	zen/references/mattpocock/upstream/.changeset/software-factory-frontmatter.md	verbatim	upstream repo record
+.changeset/software-factory-skill.md	zen/references/mattpocock/upstream/.changeset/software-factory-skill.md	verbatim	upstream repo record
+.changeset/to-tickets-optional-parent.md	zen/references/mattpocock/upstream/.changeset/to-tickets-optional-parent.md	verbatim	upstream repo record
+.changeset/to-tickets-parent-title.md	zen/references/mattpocock/upstream/.changeset/to-tickets-parent-title.md	verbatim	upstream repo record
+.changeset/wayfinder-frontier-sub-issues.md	zen/references/mattpocock/upstream/.changeset/wayfinder-frontier-sub-issues.md	verbatim	upstream repo record
+.claude-plugin/marketplace.json	zen/references/mattpocock/upstream/.claude-plugin/marketplace.json	verbatim	upstream repo record
+.claude-plugin/plugin.json	zen/references/mattpocock/upstream/.claude-plugin/plugin.json	verbatim	upstream repo record
+.github/ISSUE_TEMPLATE/bug.yml	zen/references/mattpocock/upstream/.github/ISSUE_TEMPLATE/bug.yml	verbatim	upstream repo record
+.github/ISSUE_TEMPLATE/config.yml	zen/references/mattpocock/upstream/.github/ISSUE_TEMPLATE/config.yml	verbatim	upstream repo record
+.github/ISSUE_TEMPLATE/idea.yml	zen/references/mattpocock/upstream/.github/ISSUE_TEMPLATE/idea.yml	verbatim	upstream repo record
+.github/workflows/check.yml	zen/references/mattpocock/upstream/.github/workflows/check.yml	verbatim	upstream repo record
+.github/workflows/needs-info.yml	zen/references/mattpocock/upstream/.github/workflows/needs-info.yml	verbatim	upstream repo record
+.github/workflows/release.yml	zen/references/mattpocock/upstream/.github/workflows/release.yml	verbatim	upstream repo record
+.github/workflows/triage-label.yml	zen/references/mattpocock/upstream/.github/workflows/triage-label.yml	verbatim	upstream repo record
+.gitignore	zen/references/mattpocock/upstream/gitignore	verbatim	upstream repo record
+.out-of-scope/frozen-misc-skills.md	zen/references/mattpocock/upstream/.out-of-scope/frozen-misc-skills.md	verbatim	upstream repo record
+.out-of-scope/harness-name-collisions.md	zen/references/mattpocock/upstream/.out-of-scope/harness-name-collisions.md	verbatim	upstream repo record
+.out-of-scope/lazy-load-writing-for-agents.md	zen/references/mattpocock/upstream/.out-of-scope/lazy-load-writing-for-agents.md	verbatim	upstream repo record
+.out-of-scope/mainstream-issue-trackers-only.md	zen/references/mattpocock/upstream/.out-of-scope/mainstream-issue-trackers-only.md	verbatim	upstream repo record
+.out-of-scope/native-question-tool.md	zen/references/mattpocock/upstream/.out-of-scope/native-question-tool.md	verbatim	upstream repo record
+.out-of-scope/new-skills.md	zen/references/mattpocock/upstream/.out-of-scope/new-skills.md	verbatim	upstream repo record
+.out-of-scope/question-limits.md	zen/references/mattpocock/upstream/.out-of-scope/question-limits.md	verbatim	upstream repo record
+.out-of-scope/setup-skill-verify-mode.md	zen/references/mattpocock/upstream/.out-of-scope/setup-skill-verify-mode.md	verbatim	upstream repo record
+.out-of-scope/subagent-recursion.md	zen/references/mattpocock/upstream/.out-of-scope/subagent-recursion.md	verbatim	upstream repo record
+AGENTS.md	zen/references/mattpocock/upstream/AGENTS.md	verbatim	upstream repo record
+CHANGELOG.md	zen/references/mattpocock/upstream/CHANGELOG.md	verbatim	upstream repo record
+CLAUDE.md	zen/references/mattpocock/upstream/CLAUDE.md	verbatim	upstream repo record
+CONTRIBUTING.md	zen/references/mattpocock/upstream/CONTRIBUTING.md	verbatim	upstream repo record
+GLOSSARY.md	zen/references/mattpocock/upstream/GLOSSARY.md	verbatim	upstream repo record
+LICENSE	zen/references/licenses/LICENSE-mattpocock	verbatim	MIT licence, shipped with the notice
+README.md	zen/references/mattpocock/upstream/README.md	verbatim	upstream repo record
+SCOPE.md	zen/references/mattpocock/upstream/SCOPE.md	verbatim	upstream repo record
+package-lock.json		dropped	generated npm lockfile; package.json is archived verbatim and regenerates it
+package.json	zen/references/mattpocock/upstream/package.json	verbatim	upstream repo record
+scripts/check-frontmatter.mjs	zen/references/mattpocock/upstream/scripts/check-frontmatter.mjs	verbatim	upstream repo record
+scripts/link-skills.sh	zen/references/mattpocock/upstream/scripts/link-skills.sh	verbatim	upstream repo record
+scripts/list-skills.sh	zen/references/mattpocock/upstream/scripts/list-skills.sh	verbatim	upstream repo record
+scripts/sync-plugin-version.mjs	zen/references/mattpocock/upstream/scripts/sync-plugin-version.mjs	verbatim	upstream repo record
+skills/deprecated/README.md	zen/references/mattpocock/upstream/skills/deprecated/README.md	verbatim	upstream repo record
+skills/engineering/README.md	zen/references/mattpocock/upstream/skills/engineering/README.md	verbatim	upstream repo record
+skills/engineering/ask-matt/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/code-review/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/codebase-design/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/diagnosing-bugs/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/domain-modeling/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/grill-with-docs/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/implement-spec/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/implement/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/improve-codebase-architecture/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/pr/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/prototype/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/research/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/retro/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/setup-matt-pocock-skills/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/tdd/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/to-spec/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/to-tickets/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/triage/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/wayfinder/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/engineering/wizard/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/README.md	zen/references/mattpocock/upstream/skills/in-progress/README.md	verbatim	upstream repo record
+skills/in-progress/chief-of-staff/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/claude-handoff/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/loop-me/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/perfect-docs/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/setup-ts-deep-modules/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/writing-beats/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/writing-fragments/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/in-progress/writing-shape/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/misc/README.md	zen/references/mattpocock/upstream/skills/misc/README.md	verbatim	upstream repo record
+skills/misc/git-guardrails-claude-code/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/misc/migrate-to-shoehorn/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/misc/scaffold-exercises/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/misc/setup-pre-commit/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/README.md	zen/references/mattpocock/upstream/skills/productivity/README.md	verbatim	upstream repo record
+skills/productivity/grill-me/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/grilling/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/handoff/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/teach/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/to-questionnaire/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/wait-what/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+skills/productivity/writing-for-agents/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/deprecated/design-an-interface/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/deprecated/qa/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/deprecated/request-refactor-plan/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/deprecated/ubiquitous-language/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:daa01d8^:skills/engineering/resolving-merge-conflicts/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:a4b2009^:skills/in-progress/batch-grill-me/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/personal/edit-article/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/personal/obsidian-vault/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi
+git:c66bdee^:skills/personal/obsidian-vault/SKILL.md	zen/references/mattpocock/upstream/removed/skills/personal/obsidian-vault-SKILL.md	verbatim	removed upstream; kept as record
+git:1fc6573^:skills/productivity/writing-great-skills/agents/openai.yaml		dropped	owner 2026-12-02, only Claude Code and Pi

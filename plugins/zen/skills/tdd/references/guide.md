@@ -1,0 +1,86 @@
+# TDD guide
+
+What the [tdd](../SKILL.md) skill does and why, for people. The rules themselves live in the skill; the examples are in [tests.md](tests.md) and [mocking.md](mocking.md).
+
+## What it does
+
+`tdd` builds a feature or fixes a bug test-first: one failing test, then just enough code to pass it, then the next behaviour. It carries the standards that make that loop produce tests worth keeping: what a good test is, where tests go, what mocks are for, and the three anti-patterns that make a suite worthless.
+
+It writes no test at a seam you have not agreed to first. Before any test exists, it names the public boundaries it intends to test at. In zen those seams are named in the proposal, so the owner confirms them with the plan and the build never stops to ask. Testing effort is finite, and this step spends it on the critical paths instead of on every edge case. `tdd` is also a **reference**, not a driver. It contains the rules of the loop, and something else (you, or the [Feature playbook](../../zen/playbooks/feature.md)) runs the session that applies them.
+
+## When to reach for it
+
+The routing table is in the [skill](../SKILL.md#when-to-use-it). Its last row is a real gap. The skill decides *where* the seams go, but nothing in it decides *whether* a change is worth the loop at all. If you run it on a change with no independent source of truth to assert against, you get a test that restates the implementation. That is the tautological anti-pattern the skill warns about, reached from the other direction. It is [issue #746](https://github.com/mattpocock/skills/issues/746) of Matt Pocock's skills repository, and it is open. Until it closes, you make that call yourself, or write the rule into your `AGENTS.md`.
+
+## Prerequisites
+
+The **architect** skill needs to be installed (it holds what Matt's skill calls codebase-design). `tdd` used to carry its own deep-module and interface-design notes; v1.0 deleted them in favour of the shared skill, and `tdd` now uses its interface-design vocabulary. Nothing else; the skill is [stateless](https://www.aihero.dev/ai-coding-dictionary/stateless) and writes no files of its own.
+
+## The loop, and the seam it runs at
+
+The skill rests on three terms.
+
+**Red-green.** Write the failing test, then only enough code to pass it. Do not write code for the test after next. There is no refactor phase. Agents almost never performed it, and review and implementation work better as separate sessions. Refactoring belongs to review: Generation step 6 and the **thermos** skill.
+
+**Vertical slice.** Write one test at one seam, then the minimal implementation, then repeat. The first cycle is a **tracer bullet** that proves a single path end to end. The opposite is horizontal slicing: all the tests first, then all the code. Tests written in bulk verify *imagined* behaviour. They check the shape of things rather than what a user does, and they commit you to a test structure before you understand the implementation.
+
+**Pre-agreed seam.** A seam is the public boundary you observe behaviour at without reaching inside. The rule has no exceptions. No test goes at an unconfirmed seam. In the full chain the seams are agreed earlier, in the proposal: the build only works at pre-agreed test seams, and the review checks that only agreed-upon test seams were used. Invoked on its own, `tdd` names them in its first message.
+
+The three anti-patterns it is written to prevent:
+
+| Anti-pattern | The tell |
+| --- | --- |
+| Implementation-coupled | The test breaks when you rename an internal function, though behaviour did not change. Mocked internal collaborators, asserted call counts, database queries used to verify instead of the interface. |
+| Tautological | The expected value is computed the way the code computes it, so the test passes by construction. Expected values have to come from somewhere else: a known-good literal, a worked example, the spec. |
+| Horizontal slicing | A batch of tests landed before any implementation. |
+
+Mocks are for system boundaries only: external APIs, time, randomness, sometimes the filesystem or the database. Never mock your own modules.
+
+## Common questions
+
+**Why doesn't it refactor? The description says "red-green-refactor".**
+
+Because the refactor step was removed and the phrase was kept as a trigger. The removal was deliberate. Agents almost never did the step, and keeping implementation and review in separate sessions works better. Whether the result still counts as TDD by the book matters less than whether the loop produces better code. The mismatch between the trigger phrase and the body is filed as [issue #589](https://github.com/mattpocock/skills/issues/589) and is still open, so "red-green-refactor" continues to work as a phrase that fires the skill. What you get is red-green, with refactoring in review.
+
+**It asked me to choose a test seam and I had no idea which to pick.**
+
+This is the most-reported friction with the skill ([issue #607](https://github.com/mattpocock/skills/issues/607)). The prompt lists candidate seams by name only, with nothing about what each one catches or misses, so you are choosing between labels. There is no fix shipped yet in Matt's skill. Here each proposed seam carries a one-line note on what it catches and what it misses. If a note is not enough, ask the agent for the trade-offs before answering: what does the component-level seam miss that the integration seam catches, and how much slower is it. It is also why the chain agrees seams up front, in the proposal, where you have the whole feature in view rather than one prompt.
+
+**It wrote the implementation before the test, even though the skill says red first.**
+
+It happens. One user pushed the [model](https://www.aihero.dev/ai-coding-dictionary/model) on it and got an unusually honest answer: "I knew the skill said 'one test at a time, watch it fail for the right reason'. I read it. I just defaulted to my normal habit." The skill accepts this. No instruction makes an agent comply 100% of the time, and stricter wording restricts the agent's creativity for little gain. The loop is worth running even when the agent does not follow it strictly, because the results are still better overall. If strict adherence matters for a particular slice, watch the run rather than trusting the skill to enforce it.
+
+**Should it write browser or end-to-end tests first?**
+
+Usually not, and the skill will not stop it. A user reported the agent writing a Playwright test first, then spending a long loop re-running it and concluding the *test* was broken for a feature that did not exist yet. Browser tests are slow enough that the red-green feedback loop stops paying for itself. State in your repo's `AGENTS.md` that browser tests come after the behaviour works.
+
+**Does `/tdd` replace the Feature playbook's build step?**
+
+No. `/tdd` documents the methodology; the build step is a simple work→feedback→commit loop, and it applies `/tdd` per step. The course's single `/do-work` step is now split across the build step, `/tdd` and review. If you are asking which one to run against a plan step, the answer is almost always the Feature playbook.
+
+**Where did the deep-modules and interface-design guidance go?**
+
+Into [architect](../../architect/SKILL.md) (Matt's codebase-design) in v1.0, generalised so several skills share one vocabulary. `refactoring.md` left at the same time; refactoring is now review's job (the **thermos** skill), and that skill carries the Fowler smell baseline.
+
+**Does it know about my other tickets?**
+
+No. Run against one ticket, it can propose work that belongs to a sibling ticket, because it has no view of the rest of the issue graph ([issue #129](https://github.com/mattpocock/skills/issues/129)). This is not `tdd`'s job. Passing the spec alongside the ticket helps; right-sizing the tickets in the first place helps more.
+
+## It's working if
+
+- It names the seams it intends to test at, in the proposal or in its first message, before any test file exists.
+- One test appears, goes red, gets just enough code to pass, and only then does the next test appear, not a batch of tests followed by a batch of code.
+- Test names read as capabilities ("user can checkout with valid cart"), not as internals ("checkout calls paymentService.process").
+- Expected values in assertions are literals you can trace to the spec, not values recomputed the way the code computes them.
+- Renaming an internal function breaks nothing in the suite.
+- Mocks appear only at external boundaries (the payment API, the clock) and never around your own modules.
+
+## Where it fits
+
+`tdd` runs inside the build step of the main chain; it is not a step of its own:
+
+```txt
+Frame (grill) → proposal → build → review → result
+```
+
+The proposal agrees the test seams up front, the build applies `tdd` per step, and review checks afterwards that only the agreed seams were used, and owns the refactoring `tdd` no longer does. Its other neighbour is [architect](../../architect/SKILL.md), the shared source of the seam and deep-module vocabulary that `tdd` uses. You can also reach for it on its own, whenever there is a concrete behaviour to build and no full spec in play. When you are unsure which skill fits your situation, [zen-help](../../zen-help/SKILL.md) routes you.

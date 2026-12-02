@@ -1,0 +1,13 @@
+# step 6: design (architect, refactoring, arena, typescript-best-practices)
+docs/engineering/codebase-design.md	architect/SKILL.md;architect/references/questions.md	folded	When to use and It's working if in architect; what it does, common questions and where it fits in references/questions.md
+docs/engineering/improve-codebase-architecture.md	zen/references/refactoring/survey.md	folded	the survey page of the Refactoring playbook holds the docs page beside the process
+skills/engineering/codebase-design/DEEPENING.md	architect/references/DEEPENING.md	folded	byte-identical except the [SKILL.md] link, fixed to ../SKILL.md so it resolves from references/
+skills/engineering/codebase-design/DESIGN-IT-TWICE.md	architect/references/DESIGN-IT-TWICE.md	folded	Matt's text plus fixed SKILL.md links and three zen connections: Subagents dispatch, glossary home, proposal
+skills/engineering/codebase-design/SKILL.md	architect/SKILL.md	folded	architect's Vocabulary section; Going deeper links the references
+skills/engineering/improve-codebase-architecture/HTML-REPORT.md	zen/references/refactoring/HTML-REPORT.md	verbatim	linked from survey.md
+skills/engineering/improve-codebase-architecture/SKILL.md	zen/references/refactoring/survey.md;zen/playbooks/refactoring.md	folded	survey step of the Refactoring playbook (No target yet); grilling via grill, glossary and decision records per layout.md
+skills/in-progress/setup-ts-deep-modules/SKILL.md	typescript-best-practices/references/deep-modules.md;typescript-best-practices/SKILL.md	folded	opt-in setup, run only when the owner asks (Matt: disable-model-invocation)
+skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs	typescript-best-practices/references/dependency-cruiser.config.cjs	verbatim	linked from deep-modules.md and SKILL.md
+skills/misc/migrate-to-shoehorn/SKILL.md	typescript-best-practices/references/shoehorn.md;typescript-best-practices/SKILL.md	folded	opt-in setup; test files only, the one exception to No as casts
+git:c66bdee^:skills/deprecated/design-an-interface/SKILL.md	architect/SKILL.md;arena/SKILL.md	folded	architect's Design it twice section; arena links the parallel variant
+git:c66bdee^:skills/deprecated/request-refactor-plan/SKILL.md	zen/references/refactoring/plan.md;zen/playbooks/refactoring.md	folded	refactor plan written into .work/goal.md; tracker issue is an optional mirror

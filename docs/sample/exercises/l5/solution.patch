@@ -1,0 +1,17 @@
+diff --git a/skills/tally-rules/SKILL.md b/skills/tally-rules/SKILL.md
+new file mode 100644
+index 0000000..ca81456
+--- /dev/null
++++ b/skills/tally-rules/SKILL.md
+@@ -0,0 +1,11 @@
++---
++name: tally-rules
++description: "Rules for changing tally, the word-count CLI in this repo. Use when you edit tally.mjs, its tests, or the format of its output."
++---
++
++# tally rules
++
++- Keep tally free of dependencies. Node's standard library only.
++- Run `node --test` before you say a change is done, and quote its last lines.
++- The text output (`<count> <word>` lines, then `total <N>`) is read by scripts. Change it only when the owner asks, and say so in the proposal.
++- A new flag gets a test that runs the real command, not only the function behind it.

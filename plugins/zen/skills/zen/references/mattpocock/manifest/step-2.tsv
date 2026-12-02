@@ -1,0 +1,13 @@
+# step 2: frame skills (grill, domain-modeling)
+docs/engineering/domain-modeling.md	domain-modeling/references/guide.md;domain-modeling/SKILL.md	folded	docs page -> the skill's guide
+docs/engineering/grill-with-docs.md	grill/references/guide.md;grill/SKILL.md	folded	docs page -> grill guide, grill-with-docs mode
+docs/productivity/grill-me.md	grill/references/guide.md;grill/SKILL.md	folded	docs page -> grill guide, grill-me mode
+docs/productivity/grilling.md	grill/references/guide.md;grill/SKILL.md	folded	docs page -> grill guide, the primitive
+skills/engineering/domain-modeling/ADR-FORMAT.md	domain-modeling/references/ADR-FORMAT.md	verbatim	support file; zen's supersede rule overrides its delete rule in domain-modeling/SKILL.md
+skills/engineering/domain-modeling/GLOSSARY-FORMAT.md	domain-modeling/references/GLOSSARY-FORMAT.md	verbatim	support file
+skills/engineering/domain-modeling/SKILL.md	domain-modeling/SKILL.md	folded	the skill's body, homes per layout.md
+skills/engineering/grill-with-docs/SKILL.md	grill/SKILL.md	folded	grill-with-docs mode; reads domain-modeling by path
+skills/productivity/grill-me/SKILL.md	grill/SKILL.md	folded	grill-me mode
+skills/productivity/grilling/SKILL.md	grill/SKILL.md	folded	the core of grill (model-invoked)
+git:c66bdee^:skills/deprecated/ubiquitous-language/SKILL.md	domain-modeling/references/ubiquitous-language.md;domain-modeling/SKILL.md	folded	extract mode of domain-modeling
+git:a4b2009^:skills/in-progress/batch-grill-me/SKILL.md	grill/SKILL.md;grill/references/guide.md	folded	rounds are grill's default; batch-grill-me is a mode name

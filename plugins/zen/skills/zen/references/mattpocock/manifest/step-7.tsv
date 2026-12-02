@@ -1,0 +1,16 @@
+docs/engineering/code-review.md	thermos/references/code-review-guide.md;thermos/SKILL.md	folded	docs page: when to use, axes, FAQ
+docs/engineering/pr.md	zen/references/opening-a-pr/pr-body-guide.md;zen/playbooks/opening-a-pr.md	folded	docs page: PR body format and FAQ
+docs/engineering/retro.md	reflect/references/retro-guide.md;reflect/SKILL.md	folded	docs page: retro candidates and FAQ
+docs/productivity/writing-for-agents.md	zen/references/authoring-a-skill/writing-for-agents-guide.md;zen/references/authoring-a-skill/writing-for-agents.md	folded	docs page: writing for agents
+skills/engineering/code-review/SKILL.md	thermos/SKILL.md;thermos/references/code-review-guide.md	folded	two axes Standards and Spec in thermos; spec = goal.md promises; no recursion
+skills/engineering/pr/CREDITS.md	zen/references/opening-a-pr/CREDITS.md	verbatim	byte-identical attribution
+skills/engineering/pr/SKILL.md	zen/playbooks/opening-a-pr.md;zen/references/opening-a-pr/summary-views.md	folded	template mapped onto zen PR headings; view menu in summary-views.md
+skills/engineering/retro/SKILL.md	reflect/SKILL.md;reflect/references/retro-guide.md	folded	retro categories folded into reflect
+skills/misc/git-guardrails-claude-code/SKILL.md	correct/references/git-guardrails.md;correct/SKILL.md	folded	opt-in guard with limits (git -C, jq, push)
+skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh	correct/references/block-dangerous-git.sh	verbatim	byte-identical hook script
+skills/misc/setup-pre-commit/SKILL.md	correct/references/setup-pre-commit.md;correct/SKILL.md	folded	opt-in guard
+skills/productivity/writing-for-agents/SKILL-MECHANICS.md	zen/references/authoring-a-skill/SKILL-MECHANICS.md	folded	link to SKILL.md fixed to writing-for-agents.md (no SKILL.md may sit in references/)
+skills/productivity/writing-for-agents/SKILL.md	zen/references/authoring-a-skill/writing-for-agents.md;zen/playbooks/authoring-a-skill.md	folded	body of the skill as a reference; frontmatter dropped
+git:bc4cf90^:skills/productivity/write-a-skill/SKILL.md	zen/references/authoring-a-skill/skill-checklist.md;zen/playbooks/authoring-a-skill.md	folded	removed skill kept as checklist
+git:1fc6573^:skills/productivity/writing-great-skills/GLOSSARY.md	zen/references/authoring-a-skill/GLOSSARY.md	folded	one link to SKILL.md fixed to writing-for-agents.md; otherwise byte-identical
+git:1fc6573^:skills/productivity/writing-great-skills/SKILL.md	zen/references/authoring-a-skill/writing-for-agents.md;zen/references/authoring-a-skill/GLOSSARY.md;zen/references/authoring-a-skill/SKILL-MECHANICS.md	folded	removed earlier version of writing-for-agents

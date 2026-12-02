@@ -1,0 +1,26 @@
+{
+  "name": "zen",
+  "displayName": "Zen",
+  "version": "1.0.0",
+  "description": "zen's agent skills for Claude Code: done means a check passed, you say yes to the proposal and to the result, and another model family reviews the work.",
+  "author": {
+    "name": "sandyhq",
+    "url": "https://github.com/sandyhq"
+  },
+  "homepage": "https://github.com/sandyhq/zen",
+  "repository": "https://github.com/sandyhq/zen",
+  "license": "MIT",
+  "keywords": [
+    "zen",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop",
+    "claude-code",
+    "skills",
+    "tdd",
+    "code-review",
+    "parallel-agents"
+  ]
+}

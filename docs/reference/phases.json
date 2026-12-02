@@ -1,0 +1,218 @@
+{
+  "architect": {
+    "phase": "design",
+    "job": "Settle types and module shape before code"
+  },
+  "arena": {
+    "phase": "design",
+    "job": "Get several attempts at one brief, merged into the best"
+  },
+  "automate-me": {
+    "phase": "ship",
+    "job": "Turn your working habits into a personal mode skill"
+  },
+  "babysit": {
+    "phase": "ship",
+    "job": "Watch an open PR and drive it to mergeable"
+  },
+  "benchmark-checklist": {
+    "phase": "verify",
+    "job": "Vet a performance number before you report it"
+  },
+  "blast-radius": {
+    "phase": "verify",
+    "job": "Find what a change could break outside the diff"
+  },
+  "bro": {
+    "phase": "understand",
+    "job": "Restate the last reply in plain words"
+  },
+  "correct": {
+    "phase": "verify",
+    "job": "Turn a repeated mistake into a check that fails"
+  },
+  "create-formal-verification-skill": {
+    "phase": "verify",
+    "job": "Generate a skill that formally verifies a race or invariant"
+  },
+  "create-verification-skill": {
+    "phase": "verify",
+    "job": "Generate a skill that drives your app the way a user does"
+  },
+  "deslop": {
+    "phase": "build",
+    "job": "Remove AI slop from code"
+  },
+  "domain-modeling": {
+    "phase": "design",
+    "job": "Sharpen the domain glossary and record decisions"
+  },
+  "figure-it-out": {
+    "phase": "design",
+    "job": "Design an auditable run for a large or cross-cutting change"
+  },
+  "fix-ci": {
+    "phase": "ship",
+    "job": "Find failing PR checks and fix them"
+  },
+  "fix-merge-conflicts": {
+    "phase": "ship",
+    "job": "Resolve a merge or rebase conflict and validate it"
+  },
+  "get-pr-comments": {
+    "phase": "review",
+    "job": "Fetch the review comments of the active PR"
+  },
+  "grill": {
+    "phase": "design",
+    "job": "Be interviewed until the idea is sharp"
+  },
+  "how": {
+    "phase": "understand",
+    "job": "Explain how code works now, or where new code should live"
+  },
+  "in-your-own-words": {
+    "phase": "understand",
+    "job": "Check that the agent understood your goal"
+  },
+  "interrogate": {
+    "phase": "review",
+    "job": "Have several models try to break the change"
+  },
+  "ketchup": {
+    "phase": "understand",
+    "job": "Catch up on this chat since your last message"
+  },
+  "ketchup-video": {
+    "phase": "understand",
+    "job": "Catch up on this chat as a short video"
+  },
+  "maintain-formal-verification-skill": {
+    "phase": "verify",
+    "job": "Bring a formal verification back in line with the code"
+  },
+  "maintain-verification-skill": {
+    "phase": "verify",
+    "job": "Bring a verification skill back in line with the app"
+  },
+  "make-pr-easy-to-review": {
+    "phase": "ship",
+    "job": "Clean up PR history and description for reviewers"
+  },
+  "no-comments": {
+    "phase": "review",
+    "job": "Strip comments using a reviewer that did not write them"
+  },
+  "note": {
+    "phase": "build",
+    "job": "File a finding outside the goal as a backlog note"
+  },
+  "okf": {
+    "phase": "understand",
+    "job": "Write or read an Open Knowledge Format bundle"
+  },
+  "okf-backfill": {
+    "phase": "understand",
+    "job": "Rebuild an OKF bundle from repository history"
+  },
+  "okf-validate": {
+    "phase": "verify",
+    "job": "Check an OKF bundle against the spec"
+  },
+  "okf-visualize": {
+    "phase": "understand",
+    "job": "Render an OKF bundle as an interactive graph"
+  },
+  "recall": {
+    "phase": "understand",
+    "job": "Rebuild your recent context from your chat history"
+  },
+  "reflect": {
+    "phase": "ship",
+    "job": "Turn what a finished task taught into skill edits"
+  },
+  "reframe": {
+    "phase": "understand",
+    "job": "Learn the expert words for what you are building"
+  },
+  "scaffold-exercises": {
+    "phase": "build",
+    "job": "Scaffold course exercise directories"
+  },
+  "sharpen": {
+    "phase": "design",
+    "job": "Rewrite a prompt deeper, not bigger"
+  },
+  "show-me-your-work": {
+    "phase": "build",
+    "job": "Keep a decision log during a long or unattended run"
+  },
+  "statechart": {
+    "phase": "verify",
+    "job": "Check a TLA+ model of a flow and draw its states"
+  },
+  "swarm": {
+    "phase": "verify",
+    "job": "Fan out parallel workers and return one report"
+  },
+  "tdd": {
+    "phase": "build",
+    "job": "Build or fix in red-green slices, test first"
+  },
+  "teach": {
+    "phase": "understand",
+    "job": "Explain a change or subsystem plainly, or run a course"
+  },
+  "technical-writing": {
+    "phase": "build",
+    "job": "Write docs, RFCs and commit messages to a standard"
+  },
+  "thermo-nuclear-code-quality-review": {
+    "phase": "review",
+    "job": "Review a branch for abstraction quality and file size"
+  },
+  "thermo-nuclear-review": {
+    "phase": "review",
+    "job": "Audit a branch for bugs, security and breaking changes"
+  },
+  "thermos": {
+    "phase": "review",
+    "job": "Run both thermo-nuclear reviews and merge their findings"
+  },
+  "to-questionnaire": {
+    "phase": "understand",
+    "job": "Write a questionnaire for someone else who holds the answer"
+  },
+  "typescript-best-practices": {
+    "phase": "build",
+    "job": "Apply TypeScript rules while editing .ts and .tsx"
+  },
+  "unslop": {
+    "phase": "build",
+    "job": "Cut AI tells from prose"
+  },
+  "what-did-i-get-done": {
+    "phase": "ship",
+    "job": "Summarize your commits over a period"
+  },
+  "why": {
+    "phase": "understand",
+    "job": "Explain why code is shaped this way"
+  },
+  "wizard": {
+    "phase": "build",
+    "job": "Walk a human through steps only they can do"
+  },
+  "zen": {
+    "phase": "build",
+    "job": "Run a task end to end under a playbook"
+  },
+  "zen-help": {
+    "phase": "understand",
+    "job": "Find the skill or playbook for a situation"
+  },
+  "zen-setup": {
+    "phase": "build",
+    "job": "Pick a model for each role and set up the tracker mirror"
+  }
+}

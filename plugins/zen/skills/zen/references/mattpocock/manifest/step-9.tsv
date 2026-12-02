@@ -1,0 +1,29 @@
+docs/productivity/teach.md	teach/references/course-guide.md;teach/SKILL.md	folded	docs page folded into the course guide
+docs/productivity/wait-what.md	bro/references/when-to-use.md;bro/SKILL.md	folded	docs page folded into when-to-use
+skills/in-progress/chief-of-staff/SKILL.md	zen/references/autopilot-full/chief-of-staff.md;zen/playbooks/autopilot-full.md	folded	wiki and delegation rules, linked from Autopilot-full steps 1, 2, 8
+skills/in-progress/loop-me/SKILL.md	zen/references/autonomous-run/loop-me.md;zen/playbooks/autonomous-run.md	folded	grilling that specs a loop, linked from Autonomous run
+skills/in-progress/perfect-docs/SKILL.md	technical-writing/references/perfect-docs/index.md;technical-writing/SKILL.md	folded	main page of the docs target; named index.md so no SKILL.md sits in references
+skills/in-progress/perfect-docs/examples.md	technical-writing/references/perfect-docs/examples.md	verbatim	
+skills/in-progress/perfect-docs/guides.md	technical-writing/references/perfect-docs/guides.md	verbatim	
+skills/in-progress/perfect-docs/learn.md	technical-writing/references/perfect-docs/learn.md	verbatim	
+skills/in-progress/perfect-docs/links.md	technical-writing/references/perfect-docs/links.md	verbatim	
+skills/in-progress/perfect-docs/reference.md	technical-writing/references/perfect-docs/reference.md	verbatim	
+skills/in-progress/perfect-docs/style.md	technical-writing/references/perfect-docs/style.md	folded	one link changed from SKILL.md to index.md; text otherwise identical
+skills/in-progress/software-factory/EXAMPLE-TASKS.md	zen/references/autopilot-full/software-factory/EXAMPLE-TASKS.md	verbatim	
+skills/in-progress/software-factory/GIT-HOSTS.md	zen/references/autopilot-full/software-factory/GIT-HOSTS.md	folded	one link changed from SKILL.md to index.md; text otherwise identical
+skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md	zen/references/autopilot-full/software-factory/OBSERVABILITY-PLATFORMS.md	verbatim	
+skills/in-progress/software-factory/RUNNERS.md	zen/references/autopilot-full/software-factory/RUNNERS.md	verbatim	
+skills/in-progress/software-factory/SKILL.md	zen/references/autopilot-full/software-factory/index.md;zen/playbooks/autopilot-full.md	folded	shared language for a standing factory; named index.md
+skills/in-progress/software-factory/TICKET-TRACKERS.md	zen/references/autopilot-full/software-factory/TICKET-TRACKERS.md	verbatim	
+skills/in-progress/writing-beats/SKILL.md	technical-writing/references/writing-beats.md;technical-writing/SKILL.md	folded	exploit by beats
+skills/in-progress/writing-fragments/SKILL.md	technical-writing/references/writing-fragments.md;technical-writing/SKILL.md	folded	explore: fragments
+skills/in-progress/writing-shape/SKILL.md	technical-writing/references/writing-shape.md;technical-writing/SKILL.md	folded	exploit by paragraphs
+skills/productivity/teach/GLOSSARY-FORMAT.md	teach/references/GLOSSARY-FORMAT.md	verbatim	
+skills/productivity/teach/LEARNING-RECORD-FORMAT.md	teach/references/LEARNING-RECORD-FORMAT.md	verbatim	
+skills/productivity/teach/MISSION-FORMAT.md	teach/references/MISSION-FORMAT.md	verbatim	
+skills/productivity/teach/RESOURCES-FORMAT.md	teach/references/RESOURCES-FORMAT.md	folded	one link changed from ./SKILL.md to ../SKILL.md; text otherwise identical
+skills/productivity/teach/SKILL.md	teach/SKILL.md	folded	course mode of teach; one-shot stays default
+skills/productivity/wait-what/SKILL.md	bro/SKILL.md	folded	re-pitch section of bro
+git:e112a6b^:skills/engineering/zoom-out/SKILL.md	how/SKILL.md	folded	Zoom out section of how
+git:c66bdee^:skills/personal/edit-article/SKILL.md	technical-writing/references/edit-article.md;technical-writing/SKILL.md	folded	removed skill kept as the edit step
+git:7d3ada9^:skills/productivity/caveman/SKILL.md	bro/SKILL.md	folded	terse mode of bro with its Auto-Clarity Exception

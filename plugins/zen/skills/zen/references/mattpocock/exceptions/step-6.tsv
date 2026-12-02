@@ -1,0 +1,7 @@
+# step 6 exceptions: source	unit	reason
+docs/engineering/codebase-design.md	| Term | What it means | Don't say |	header of the docs vocabulary table; its rows merged into architect's Vocabulary glossary (one home per fact), which carries each term's _Avoid_ words
+git:c66bdee^:skills/deprecated/design-an-interface/SKILL.md	Spawn 3+ sub-agents simultaneously using Task tool.	Claude Code packaging: the Task tool is replaced by zen's Subagents dispatch, written in architect's Design it twice step 2
+docs/engineering/codebase-design.md	| **Depth** | Leverage at the interface: how much behaviour a caller or a test can exercise per unit of interface they have to learn.	docs vocabulary table row; the same definition lives once in architect's Vocabulary (Terms), from the codebase-design SKILL glossary
+docs/engineering/codebase-design.md	| **Locality** | What maintainers get from depth: changes, bugs and verification stay in one place, so one fix covers every caller. | none |	docs vocabulary table row; the same definition lives once in architect's Vocabulary (Terms), from the codebase-design SKILL glossary
+docs/engineering/codebase-design.md	Callers just don't see them.	restates architect's Deep vs shallow line "they just aren't part of the interface" (one home per fact)
+docs/engineering/codebase-design.md	If complexity disappears, the module was a pass-through.	same as architect's deletion test line "If complexity vanishes, it was a pass-through" (kept as written in the SKILL)

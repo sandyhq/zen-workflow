@@ -1,0 +1,6 @@
+docs/engineering/ask-matt.md	zen-help/references/flows.md;zen-help/SKILL.md	folded	router docs page folded into zen-help routing
+docs/productivity/handoff.md	zen/playbooks/pause-safely.md;zen/playbooks/session-pickup.md	folded	handoff docs page folded into Pause safely and Session pickup
+skills/engineering/ask-matt/PHASE-BOUNDARIES.md	zen-help/references/PHASE-BOUNDARIES.md	folded	support file, byte-identical except the harness-swap example, now Claude Code → Pi (owner 2026-12-02, only Claude Code and Pi)
+skills/engineering/ask-matt/SKILL.md	zen-help/references/flows.md;zen-help/SKILL.md	folded	router folded into zen-help
+skills/in-progress/claude-handoff/SKILL.md	zen/playbooks/pause-safely.md;zen/playbooks/session-pickup.md	folded	claude --bg launch folded into Handoff
+skills/productivity/handoff/SKILL.md	zen/playbooks/pause-safely.md;zen/playbooks/session-pickup.md	folded	handoff folded into Pause safely

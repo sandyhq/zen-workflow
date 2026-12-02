@@ -1,0 +1,14 @@
+docs/agents/triage-labels.md	zen/references/triage/labels.md	folded	label table kept; scope page and label creation connected to zen layout
+docs/engineering/research.md	zen/playbooks/investigation.md	folded	research folds into Investigation
+skills/engineering/research/SKILL.md	zen/playbooks/investigation.md	folded	research job becomes Investigation research step
+docs/engineering/triage.md	zen/playbooks/triage.md;zen/references/triage/common-questions.md	folded	page folded into the triage playbook and its FAQ
+docs/engineering/wayfinder.md	zen/playbooks/wayfinding.md;zen/references/wayfinding/guide.md	folded	page folded into the wayfinding playbook and guide
+skills/engineering/triage/AGENT-BRIEF.md	zen/references/triage/AGENT-BRIEF.md	verbatim	support file
+skills/engineering/triage/OUT-OF-SCOPE.md	zen/references/triage/OUT-OF-SCOPE.md	verbatim	support file
+skills/engineering/triage/SKILL.md	zen/playbooks/triage.md	folded	triage skill becomes the Triage playbook
+skills/engineering/wayfinder/SKILL.md	zen/playbooks/wayfinding.md	folded	wayfinder skill becomes the Wayfinding playbook
+git:c66bdee^:skills/deprecated/qa/SKILL.md	zen/references/triage/qa-intake.md;zen/playbooks/triage.md	folded	removed qa skill: conversational intake
+git:a32ebfb^:skills/deprecated/triage-issue/SKILL.md	zen/references/triage/fix-plan.md;zen/playbooks/triage.md	folded	removed triage-issue skill: fix plan
+git:7afa86d^:skills/engineering/github-triage/SKILL.md	zen/playbooks/triage.md;zen/references/triage/github.md;zen/references/triage/labels.md	folded	removed github-triage skill
+git:7afa86d^:skills/engineering/github-triage/AGENT-BRIEF.md	zen/references/triage/AGENT-BRIEF.md	folded	older version of the brief guide; the pinned version is the verbatim file
+git:7afa86d^:skills/engineering/github-triage/OUT-OF-SCOPE.md	zen/references/triage/OUT-OF-SCOPE.md	folded	older version of the out-of-scope guide; the pinned version is the verbatim file

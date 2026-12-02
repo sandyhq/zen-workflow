@@ -1,0 +1,33 @@
+diff --git a/tally.mjs b/tally.mjs
+index 1b48a94..b3552be 100644
+--- a/tally.mjs
++++ b/tally.mjs
+@@ -36,7 +36,13 @@ export function main(argv) {
+     console.error('usage: node tally.mjs <file>');
+     return 2;
+   }
+-  const text = readFileSync(file, 'utf8');
++  let text;
++  try {
++    text = readFileSync(file, 'utf8');
++  } catch {
++    console.error(`tally: cannot read ${file}`);
++    return 1;
++  }
+   console.log(format(countWords(splitWords(text))));
+   return 0;
+ }
+diff --git a/tally.test.mjs b/tally.test.mjs
+index e0aacdd..d81cd48 100644
+--- a/tally.test.mjs
++++ b/tally.test.mjs
+@@ -40,3 +40,9 @@ test('the command without a file prints usage and exits 2', () => {
+   assert.equal(r.status, 2);
+   assert.match(r.stderr, /usage/);
+ });
++
++test('a missing file prints one line and exits 1', () => {
++  const r = spawnSync('node', [cli, '/no/such/file.txt'], { encoding: 'utf8' });
++  assert.equal(r.status, 1);
++  assert.equal(r.stderr, 'tally: cannot read /no/such/file.txt\n');
++});

@@ -1,0 +1,15 @@
+diff --git a/ANSWER.md b/ANSWER.md
+new file mode 100644
+index 0000000..b9566c5
+--- /dev/null
++++ b/ANSWER.md
+@@ -0,0 +1,9 @@
++# Which function splits the text into words?
++
++`splitWords` in `tally.mjs`. It takes the text and returns every run of letters, digits and apostrophes as one word:
++
++```js
++return text.match(/[A-Za-z0-9']+/g) ?? [];
++```
++
++`main` calls it first, then passes the words to `countWords`.

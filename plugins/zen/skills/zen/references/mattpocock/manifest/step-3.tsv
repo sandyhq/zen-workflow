@@ -1,0 +1,19 @@
+# source	dest	mode	note
+docs/engineering/implement-spec.md	zen/playbooks/feature.md;zen/playbooks/generation.md	folded	implement-spec docs -> feature.md The frontier + questions
+docs/engineering/implement.md	zen/playbooks/feature.md;zen/playbooks/generation.md	folded	implement docs -> feature.md Building one ticket + questions
+docs/engineering/setup-matt-pocock-skills.md	zen-setup/references/tracker-setup.md;zen/references/layout.md;zen-setup/SKILL.md	folded	setup docs -> tracker-setup.md sections
+docs/engineering/to-spec.md	zen/references/goal-template.md;zen/playbooks/generation.md	folded	to-spec docs -> goal-template.md The spec
+docs/engineering/to-tickets.md	zen/playbooks/multi-phase-plan.md;zen/references/goal-template.md	folded	to-tickets docs -> multi-phase-plan.md sections
+skills/engineering/implement-spec/SKILL.md	zen/playbooks/feature.md;zen/playbooks/generation.md	folded	frontier run; integration branch = generation branch
+skills/engineering/implement/SKILL.md	zen/playbooks/feature.md;zen/playbooks/generation.md	folded	one ticket per fresh delegate; commit before review
+skills/engineering/setup-matt-pocock-skills/SKILL.md	zen-setup/references/tracker-setup.md;zen-setup/SKILL.md;zen/references/layout.md	folded	zen-setup step 11 offers it; .work/ stays home
+skills/engineering/setup-matt-pocock-skills/domain.md	zen/references/tracker/domain.md	verbatim	support file, linked from tracker-setup.md
+skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md	zen/references/tracker/issue-tracker-github.md	verbatim	support file, linked from tracker-setup.md
+skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md	zen/references/tracker/issue-tracker-gitlab.md	verbatim	support file, linked from tracker-setup.md
+skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md	zen/references/tracker/issue-tracker-local.md	verbatim	support file, linked from tracker-setup.md
+skills/engineering/setup-matt-pocock-skills/triage-labels.md	zen/references/tracker/triage-labels.md	verbatim	support file, linked from tracker-setup.md
+skills/engineering/to-spec/SKILL.md	zen/references/goal-template.md;zen/playbooks/generation.md	folded	spec = goal.md first sections
+skills/engineering/to-tickets/SKILL.md	zen/playbooks/multi-phase-plan.md;zen/references/goal-template.md	folded	tickets = plan steps with blocked-by
+git:a77fa6e^:prd-to-plan/SKILL.md	zen/playbooks/multi-phase-plan.md;zen/references/goal-template.md	folded	sequential plan template + durable decisions
+git:386d4ff^:skills/engineering/to-issues/SKILL.md	zen/playbooks/multi-phase-plan.md;zen/references/goal-template.md	folded	parallel AFK tickets + publishing
+git:386d4ff^:skills/engineering/to-plan/SKILL.md	zen/playbooks/multi-phase-plan.md;zen/references/goal-template.md	folded	sequential HITL plan

@@ -1,0 +1,30 @@
+diff --git a/tally.mjs b/tally.mjs
+index 1b48a94..2f6ca87 100644
+--- a/tally.mjs
++++ b/tally.mjs
+@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
+ import { pathToFileURL } from 'node:url';
+ 
+ export function splitWords(text) {
+-  return text.match(/[A-Za-z0-9']+/g) ?? [];
++  return text.match(/[A-Za-z0-9']+(?:-[A-Za-z0-9']+)*/g) ?? [];
+ }
+ 
+ export function countWords(words) {
+diff --git a/tally.test.mjs b/tally.test.mjs
+index e0aacdd..82289e1 100644
+--- a/tally.test.mjs
++++ b/tally.test.mjs
+@@ -40,3 +40,12 @@ test('the command without a file prints usage and exits 2', () => {
+   assert.equal(r.status, 2);
+   assert.match(r.stderr, /usage/);
+ });
++
++test('a hyphenated word counts as one word', () => {
++  assert.deepEqual(splitWords('a well-known fact'), ['a', 'well-known', 'fact']);
++  assert.equal(run('a well-known fact\n'), '1 a\n1 fact\n1 well-known\ntotal 3\n');
++});
++
++test('a lone hyphen or dash is not a word', () => {
++  assert.deepEqual(splitWords('a - b -- c'), ['a', 'b', 'c']);
++});

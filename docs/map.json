@@ -1,0 +1,152 @@
+[
+  {
+    "section": "Home",
+    "title": "Home",
+    "path": "/"
+  },
+  {
+    "section": "Quick starts",
+    "title": "Pi",
+    "path": "/quickstart/pi"
+  },
+  {
+    "section": "Quick starts",
+    "title": "Claude Code",
+    "path": "/quickstart/claude-code"
+  },
+  {
+    "section": "Learn",
+    "title": "1. Tasks and checks",
+    "path": "/learn/1-tasks-and-checks"
+  },
+  {
+    "section": "Learn",
+    "title": "2. Promises and the proposal",
+    "path": "/learn/2-promises-and-the-proposal"
+  },
+  {
+    "section": "Learn",
+    "title": "3. The generation, top to bottom",
+    "path": "/learn/3-the-generation"
+  },
+  {
+    "section": "Learn",
+    "title": "4. Where state lives",
+    "path": "/learn/4-where-state-lives"
+  },
+  {
+    "section": "Learn",
+    "title": "5. The plan as a task graph",
+    "path": "/learn/5-the-plan-as-a-task-graph"
+  },
+  {
+    "section": "Learn",
+    "title": "6. Delegates and reviews",
+    "path": "/learn/6-delegates-and-reviews"
+  },
+  {
+    "section": "Learn",
+    "title": "7. Result and close",
+    "path": "/learn/7-result-and-close"
+  },
+  {
+    "section": "Learn",
+    "title": "8. The layers",
+    "path": "/learn/8-the-layers"
+  },
+  {
+    "section": "Learn",
+    "title": "9. The map",
+    "path": "/learn/9-the-map"
+  },
+  {
+    "section": "Fluency ladder",
+    "title": "L0 Ask a question",
+    "path": "/ladder/l0-ask-a-question"
+  },
+  {
+    "section": "Fluency ladder",
+    "title": "L1 A small task with a check",
+    "path": "/ladder/l1-a-small-task-with-a-check"
+  },
+  {
+    "section": "Fluency ladder",
+    "title": "L2 A bug fixed test-first",
+    "path": "/ladder/l2-a-bug-fixed-test-first"
+  },
+  {
+    "section": "Fluency ladder",
+    "title": "L3 A full generation",
+    "path": "/ladder/l3-a-full-generation"
+  },
+  {
+    "section": "Fluency ladder",
+    "title": "L4 Delegates and a cross-family review",
+    "path": "/ladder/l4-delegates-and-a-review"
+  },
+  {
+    "section": "Fluency ladder",
+    "title": "L5 Your own skill or principle",
+    "path": "/ladder/l5-your-own-skill"
+  },
+  {
+    "section": "Guides",
+    "title": "Choose the right skill",
+    "path": "/guides/choose-the-right-skill"
+  },
+  {
+    "section": "Guides",
+    "title": "Fix a run that went wrong",
+    "path": "/guides/fix-a-run-that-went-wrong"
+  },
+  {
+    "section": "Guides",
+    "title": "Case study: the Matt Pocock fold",
+    "path": "/guides/case-study-matt-pocock-fold"
+  },
+  {
+    "section": "Guides",
+    "title": "Customize zen",
+    "path": "/guides/customize-zen"
+  },
+  {
+    "section": "Guides",
+    "title": "Models and cost",
+    "path": "/guides/models-and-cost"
+  },
+  {
+    "section": "Guides",
+    "title": "What zen never does without asking",
+    "path": "/guides/what-zen-never-does-without-asking"
+  },
+  {
+    "section": "Guides",
+    "title": "Contribute a skill",
+    "path": "/guides/contribute-a-skill"
+  },
+  {
+    "section": "Guides",
+    "title": "FAQ",
+    "path": "/guides/faq"
+  },
+  {
+    "section": "Reference",
+    "title": "Skills",
+    "path": "/reference/skills/"
+  },
+  {
+    "section": "Reference",
+    "title": "Playbooks",
+    "path": "/reference/playbooks"
+  },
+  {
+    "section": "Reference",
+    "title": "Principles",
+    "path": "/reference/principles"
+  },
+  {
+    "section": "Reference",
+    "title": "Glossary",
+    "path": "/reference/glossary"
+  }
+]
