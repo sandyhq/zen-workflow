@@ -31,7 +31,7 @@ The text below is the upstream's notice, kept as it was apart from the paths: th
 
 ## What changed in the port
 
-The port is editorial, not mechanical. [CHANGES.md](CHANGES.md) records each release's changes, and [`tools/substitutions.json`](tools/substitutions.json) lists the token rewrites with the reason for each.
+The port is editorial, not mechanical. Each release's changes were recorded in `CHANGES.md`, and the token rewrites with the reason for each in `tools/substitutions.json`; those per-release records were not kept when zen kept only the skills.
 
 Summary of structural changes:
 
@@ -45,7 +45,7 @@ Summary of structural changes:
 
 ## Modifications
 
-Per the MIT license, modifications are permitted. Skill bodies have been edited to substitute Cursor-specific primitives with their Claude Code equivalents (the substitution rules are in [`tools/substitutions.json`](tools/substitutions.json)). All upstream copyright notices in source files (where present) are preserved.
+Per the MIT license, modifications are permitted. Skill bodies have been edited to substitute Cursor-specific primitives with their Claude Code equivalents (the substitution rules were in `tools/substitutions.json`, which was not kept). All upstream copyright notices in source files (where present) are preserved.
 
 Port-authored files covered by this notice include:
 

@@ -6,7 +6,7 @@ description: >-
   capturing project knowledge (services, APIs, schemas, metrics, runbooks,
   decisions) into an OKF bundle, when updating one after code or docs change, or
   when a repository contains an `.okf/` (or other OKF) bundle that should inform
-  the task. Triggers on: "document this in OKF", "update the knowledge bundle",
+  the request. Triggers on: "document this in OKF", "update the knowledge bundle",
   "capture this as a concept", or any work in a repo that has an OKF bundle.
 user-invocable: true
 argument-hint: "[produce|maintain|consume] [path]"
@@ -120,7 +120,7 @@ is given. Then extend it:
    `decisions/`). One concept per file.
 4. Write each concept from [templates/concept.md](templates/concept.md): set a
    descriptive `type`, fill recommended fields, record `generated` and the
-   `sources` you actually read, cross-link related concepts.
+   `sources` you actually read, cross-link the concepts it refers to.
 5. Add/refresh `index.md` per directory (and `okf_version: "0.2"` in the root
    index). A new bundle gets a dated **Creation** entry in `log.md`. Extending
    an existing one does not.
@@ -135,13 +135,13 @@ is given. Then extend it:
    assets `status: deprecated` and note the deprecation in `log.md` rather than
    silently deleting context. Facing a whole v0.1 bundle rather than a stray
    field? Do not hand-edit it — run the validator's `--migrate` once.
-3. Update the relevant `index.md` files. Append a dated `log.md` entry only if
+3. Update the `index.md` files of the directories you changed. Append a dated `log.md` entry only if
    the change is a lifecycle event (see *What goes in `log.md`*).
 4. Validate.
 
 ### consume — use a bundle as context
 1. Read the bundle-root `index.md` first for progressive disclosure, then follow
-   links only into the concepts relevant to the task.
+   links only into the concepts the request touches.
 2. Weigh what you read: `status: draft`/`deprecated`, a `stale_after` already
    past, or no `verified` entry all mean "check before relying on this". Treat
    broken links as not-yet-written knowledge, not errors.

@@ -4,7 +4,7 @@ Step 2 of [writing an article](../SKILL.md#writing-an-article), paragraph by par
 
 <what-to-do>
 
-The owner has passed (or will pass) a markdown file of raw material. Treat it as the input pile: anything from a tidy list of fragments to a wall of unstructured prose to a transcript. The format does not matter. Read it end-to-end before doing anything else.
+The owner has passed (or will pass) a markdown file of raw material. Treat it as the input pile: anything from a neat list of fragments to a wall of unstructured prose to a transcript. The format does not matter. Read it end-to-end before doing anything else.
 
 Then run a shaping session that produces a separate article document. This is **exploit**: the exploring is done, the pile is fixed: commit to a structure and mine the pile to fill it. Do not edit the raw material file: it is read-only to this skill.
 

@@ -29,7 +29,7 @@ python3 -m pip install --quiet pyyaml && \
 python3 "${SKILL_DIR}/scripts/okf_validate.py" <arguments>
 ```
 
-`<arguments>` is what the user passed: a bundle directory and flags. `SKILL_DIR` is the
+`<arguments>` is what the owner passed: a bundle directory and flags. `SKILL_DIR` is the
 directory that holds this `SKILL.md` (the path you loaded it from); the checker sits beside it.
 
 Interpret the result:
@@ -67,7 +67,7 @@ that is the migration nudge, and `--migrate` is the door.
 
 `--migrate` **rewrites the bundle in place** before validating — the one mode of
 this skill that is not read-only, so say what it will touch before running it on
-a bundle the user has not asked to migrate. It is textual (comments, key order
+a bundle the owner has not asked to migrate. It is textual (comments, key order
 and quoting survive) and idempotent.
 
 ```bash
@@ -76,7 +76,7 @@ uv run "${SKILL_DIR}/scripts/okf_validate.py" .okf --migrate --strict
 
 It hoists `timestamp` to `generated: { by: process:okf-migrate, at }`, lifts a
 `# Citations` list into `sources`, and bumps `okf_version`. Two limits worth
-repeating to the user: `generated.by` cannot be recovered for pre-v0.2 content
+repeating to the owner: `generated.by` cannot be recovered for pre-v0.2 content
 (hence the `process:` actor — the concept stays correctly `unverified` under
 §5.3), and per-claim `[^id]` attribution was never encoded in v0.1, so only the
 source list moves up.

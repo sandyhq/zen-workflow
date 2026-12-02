@@ -1,6 +1,6 @@
 # Refactor plan
 
-How the [Refactoring](../../playbooks/refactoring.md) playbook plans a refactor that is planned work, from Matt Pocock's `request-refactor-plan`. This page is invoked when the user (the owner) wants to create a refactor request: go through the steps below. Use it when the owner wants to plan a refactor, create a refactoring RFC, or break a refactor into safe incremental steps. The plan is the plan of a generation: it lives in `.work/goal.md` per the [Generation](../../playbooks/generation.md) playbook, and the owner sees it once, in the proposal. You may skip steps if you don't consider them necessary.
+How the [Refactoring](../../playbooks/refactoring.md) playbook plans a refactor that is planned work, from Matt Pocock's `request-refactor-plan`. This page is invoked when the owner wants to create a refactor request: go through the steps below. Use it when the owner wants to plan a refactor, create a refactoring RFC, or break a refactor into safe incremental steps. The plan is the plan of a generation: it lives in `.work/goal.md` per the [Generation](../../playbooks/generation.md) playbook, and the owner sees it once, in the proposal. You may skip steps if you don't consider them necessary.
 
 1. Take the owner's long, detailed description of the problem they want to solve and any potential ideas for solutions. When the request is thin, ask for it in the Frame rounds the **grill** skill runs, not mid-build.
 
@@ -46,7 +46,7 @@ A list of implementation decisions that were made. This can include:
 
 Do NOT include specific file paths or code snippets in the decisions. They may end up being outdated very quickly. Each plan step still names the files it changes, per Generation step 2.
 
-## Testing Decisions → `## Done when`
+## Testing Decisions → `## Stories`
 
 A list of testing decisions that were made. Include:
 

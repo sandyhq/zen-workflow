@@ -9,7 +9,10 @@ Keep the section names and the line shapes below: the script matches them. Write
 
 Branch: <the branch this generation lives on>
 Base: <the branch it merges into>
-Review: <yes, or no: <reason>>
+Scope: <minimal, sensible, or broad>
+Assurance: <quick, standard, or certain>
+Review: <yes, or leave the line out: no review below assurance certain>
+Initiative: <the goal in docs/vision.md this epic serves; leave the line out when there is none>
 
 ## Goal
 
@@ -21,16 +24,20 @@ Review: <yes, or no: <reason>>
 
 ## Solution
 
-## User Stories
-
 ## Implementation Decisions
 
 ## Testing Decisions
 
-## Done when
+## Stories
 
-1. <a result the owner can see> — check: `<a command that exits 0 when the promise holds, run from the top of a clean checkout>`
-2. <a result only the owner can judge> — owner: <what the owner looks at>
+### S1 <the story in a few words>
+
+As <an actor>, I want <a feature>, so that <a benefit>.
+
+1. Given <a state>, when <an action>, then <a result the owner can see> — check: `<a command that exits 0 when the criterion holds, run from the top of a clean checkout>`
+2. Given <a state>, when <an action>, then <a result only the owner can judge> — owner: <what the owner looks at>
+
+### S2 ...
 
 ## Not doing
 
@@ -40,7 +47,8 @@ Review: <yes, or no: <reason>>
 
 ## Plan
 
-- [ ] 1. <step> — <the doer its playbook calls for: a delegate with its model, or the lead> — <the playbook it runs> — blocked by: <step numbers, or none> — <AFK or HITL>
+- [ ] 1. <step> — story: <S1, S2> — <the doer its playbook calls for: a delegate with its model, or the lead> — <the playbook it runs> — files: <path or glob>, … — blocked by: <step numbers, or none> — <AFK or HITL>
+  - [ ] <a subtask: one checklist line under its step>
 - [ ] 2. ...
 
 ## Receipts
@@ -54,13 +62,18 @@ Review: <yes, or no: <reason>>
 
 ## Line shapes
 
-- **Review.** Only the owner sets `Review: no`, which drops the review round. A missing `Review:` line counts as yes. `no` fits a small or low-risk change, or a repository where no reviewer of another family can run. For a change of one file or one flag the proposal recommends it, and the owner's yes to the proposal sets it.
-- **Mine.** Write `(mine)` after the number of a promise or a plan step you added on your own, so the owner sees it in the proposal.
-- **Promise.** A numbered line under `## Done when` that ends in `— check: <command in backticks>` or `— owner: <what the owner looks at>`. A command has no backtick inside it; put a longer check in a script under `.work/checks/` and call the script.
+- **Review.** Only the owner sets `Review: yes`, which adds a review round below assurance certain; certain always reviews. A missing `Review:` line means no review below certain.
+- **Levels.** `Scope:` and `Assurance:` carry the levels the owner set, as [scope.md](scope.md) defines them. Each is one level name.
+- **Mine.** Write `(mine)` after the number of a promise or a plan step you added on your own, so the owner sees it in the proposal (scope: sensible), for what the change breaks only; at broad, also for steps of its own. It needs its own yes, per [scope.md](scope.md#ideas-not-built). At minimal you add none.
+- **Story.** `### S<n> <title>` under `## Stories`, then one `As <actor>, I want <feature>, so that <benefit>.` line, then its acceptance criteria. Write one story per thing the owner asked for, never one they did not.
+- **Promise.** Each acceptance criterion is a promise: a numbered line under its story, `Given …, when …, then …`, that ends in `— check: <command in backticks>` or `— owner: <what the owner looks at>`. Its id is `S<n>.<k>`, the story and the line's place in it; `generation.mjs check` reports each story, and the story fails when one of its criteria fails. A command has no backtick inside it; put a longer check in a script under `.work/checks/` and call the script. A goal.md written before stories, with numbered promises under `## Done when`, still runs as it did.
+- **Story link.** `— story: S<n>, …` names the stories a plan step serves. `generation.mjs status` warns about a step without a story and a story without a step.
+- **Subtask.** An indented `  - [ ] ` line under a plan step. Subtasks are the step's checklist; only the step's own tick counts.
+- **Files.** `— files: <path or glob>, …` lists the files the step may change. A file the branch changes that no step names fails the scope fence.
 - **Plan step.** `- [ ] <n>. ` before the step, `- [x] <n>. ` once its verification passed. Tick inside `## Plan` only, never a promise. Name in the plan each existing test the change affects, so its update is a planned step.
 - **Blocked by.** A plan step that waits on others ends in `— blocked by: <n>, <n>`: its **blocking edges**, the other steps that must complete before it can start. `— blocked by: none` (or no such field) means it can start immediately. The steps are not a list; they are a **task graph**, and the steps whose blockers are all ticked are the **frontier**. For a purely linear chain that means top to bottom. Number the steps in dependency order, blockers first. The rules for slicing steps and drawing edges are in the [Multi-phase plan playbook](../playbooks/multi-phase-plan.md#vertical-slices).
-- **AFK or HITL.** `AFK` (away from keyboard) marks a step a delegate builds with no human in the loop: agent-grabbable by construction, the `ready-for-agent` role when the work is mirrored to a tracker. `HITL` (human in the loop) marks a step a person drives by hand, the `ready-for-human` role: worked **sequentially by hand**, in a fresh context per step, not handed to parallel agents. A HITL step never makes the build wait on the owner for a decision; a decision belongs in the proposal. A step only a human can do (a login, a console, a purchase) gets a guided script from the **wizard** skill.
-- **Doer.** The doer the owner approved with the plan, with its playbook, decides who runs a step; the blocking edges decide only when it is ready. In Build only a delegate-owned `AFK` step fans out to an implementer. A step whose doer is the lead runs in the lead. A `HITL` step stays visible and unticked on the frontier, for the person (the **wizard** skill can drive it), while the independent steps continue.
+- **AFK or HITL.** `AFK` (away from keyboard) marks a step a worker builds with no human in the loop: agent-grabbable by construction, the `ready-for-agent` role when the work is mirrored to a tracker. `HITL` (human in the loop) marks a step a person drives by hand, the `ready-for-human` role: worked **sequentially by hand**, in a fresh context per step, not handed to parallel agents. A HITL step never makes the build wait on the owner for a decision; a decision belongs in the proposal. A step only a human can do (a login, a console, a purchase) gets a guided script from the **wizard** skill.
+- **Doer.** The doer the owner approved with the plan, with its playbook, decides who runs a step; the blocking edges decide only when it is ready. In Build only a worker-owned `AFK` step fans out to an implementer. A step whose doer is the lead runs in the lead. A `HITL` step stays visible and unticked on the frontier, for the owner (the **wizard** skill can drive it), while the independent steps continue.
 - **Receipt.** One line per yes, quoting the owner: `- yes to the proposal at <sha>: owner, <YYYY-MM-DD>: "<their words>"`. The other kinds are `yes to the change at` (scope changed after the proposal) and `yes to the result at`. `<sha>` is the commit the owner answered. Append each receipt below the last one. A receipt ends at its closing quote; notes go in `## Where it stands`.
 - **Lesson.** A `- ` line that ends in `— check: <command in backticks>` or `— no check: <reason>`. `none: <reason>` stands for no lesson.
 
@@ -68,7 +81,7 @@ Review: <yes, or no: <reason>>
 
 When the build is too big for one agent session and must be split across several, the first sections of `goal.md` (Problem Statement to Testing Decisions, Not doing and Further Notes) are its **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)** (folded from Matt Pocock's `to-spec`). Matt's `to-spec` turns the conversation you have just had into a **spec**, and publishes it to your issue tracker as a single issue; zen's Frame only writes it into `goal.md`, and the issue is its mirror, published after the owner's yes to the proposal. When you reach for it, the deciding is already done. The spec takes the current conversation context and codebase understanding and produces a spec in Frame, [Generation step 2](../playbooks/generation.md). Do NOT interview the owner while you write it; just synthesize what you already know. Grilling, when Frame needs it, runs in rounds before you write, and the proposal is the one place the owner answers.
 
-The issue tracker and triage label vocabulary should have been provided to you when the repository mirrors its work to a tracker ([Layout](layout.md#issue-tracker-and-domain-docs)). If not, tell the user to run `/zen-setup` (Matt's `/setup-matt-pocock-skills`) when the owner wants a mirror. Without one, `.work/goal.md` is the whole record.
+The issue tracker and triage label vocabulary should have been provided to you when the repository mirrors its work to a tracker ([Layout](layout.md#issue-tracker-and-domain-docs)). If not, tell the owner to run `/zen-setup` (Matt's `/setup-matt-pocock-skills`) when the owner wants a mirror. Without one, `.work/goal.md` is the whole record.
 
 ### Process
 
@@ -84,7 +97,7 @@ Check with the owner that these seams match their expectations: they stand under
 
 - **Problem Statement.** The problem that the user is facing, from the user's perspective.
 - **Solution.** The solution to the problem, from the user's perspective.
-- **User Stories.** A LONG, numbered list of user stories. Each user story should be in the format of: `1. As an <actor>, I want a <feature>, so that <benefit>`. For example: `1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending`. This list of user stories should be extremely extensive and cover all aspects of the feature.
+- **Stories.** `## Stories` holds the user stories and their acceptance criteria, in the line shapes above. Each story reads `As an <actor>, I want a <feature>, so that <benefit>`. For example: `As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending`. At scope broad, list them extensively, covering all aspects of the feature (scope: broad).
 - **Implementation Decisions.** A list of implementation decisions that were made. This can include:
   - The modules that will be built/modified
   - The interfaces of those modules that will be modified
@@ -96,7 +109,7 @@ Check with the owner that these seams match their expectations: they stand under
 
   Do NOT include specific file paths or code snippets. They may end up being outdated very quickly. (The plan steps name the files they change; the spec does not.)
 
-  Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+  Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the decision it encodes and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 - **Testing Decisions.** A list of testing decisions that were made. Include:
   - A description of what makes a good test (only test external behavior, not implementation details)
   - Which modules will be tested
@@ -153,7 +166,7 @@ Nothing keeps it in sync. In practice it is a snapshot of what you knew at that 
 **My work is a refactor or a module boundary, not a feature. Does the template fit?**
 Less well, and this is a known limitation. The template relies heavily on user stories, which do not fit architectural work. You end up writing stories nobody asked for around decisions that are really about interfaces and invariants. Use the implementation-decisions and testing-decisions sections instead. Record the lasting architectural decisions as ADRs through the **domain-modeling** skill ([grill-with-docs](https://aihero.dev/skills-grill-with-docs)), not in the spec.
 
-**Will it check the tracker for related work, or cite the ADRs it's respecting?**
+**Will it check the tracker for overlapping work, or cite the ADRs it's respecting?**
 No to both, unless you do it. It reads and follows the ADRs for the area it touches, but it does not link them. It also does not search the tracker for overlapping issues before it writes, so a spec can duplicate work that someone already filed, and nothing warns you. If the area is busy, search the tracker and `.work/backlog/` yourself first.
 
 **The plan steps couldn't read the spec: it kept truncating.**

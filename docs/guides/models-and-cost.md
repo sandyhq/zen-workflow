@@ -8,22 +8,22 @@ zen picks a model per role, not per session. Each role has a default; your model
 
 ## Roles and their defaults
 
-Each default lives in the Models section of the skill that uses it. [`zen-setup`](/reference/skills/zen-setup) writes a sheet, `zen-models.md`, whose lines override these.
+Each default lives in the Models section of the skill that uses it. [`zen-setup`](../reference/skills/zen-setup.md) writes a sheet, `zen-models.md`, whose lines override these.
 
 | Role | Default | Used by |
 |---|---|---|
-| feature, refactoring | `sonnet` | Feature and Refactoring [playbooks](/learn/8-the-layers) |
+| feature, refactoring | `sonnet` | Feature and Refactoring [playbooks](../learn/8-the-layers.md) |
 | bug-fix | `opus` | Bug fix |
 | perf-issue | `opus` | Perf issue |
 | hillclimb | `opus` | Hillclimb |
 | judgment and prose | `opus` | prose and judgment calls |
 | strongest judgment | `fable` | only when you named it for the task, or two xhigh runs on the task's own role model failed their check |
-| swarm workers | `opus` | [`swarm`](/reference/skills/swarm) workers, trivial mechanical edits, and every verification run |
-| arena runners | `opus`, `fable`, `sonnet`, `haiku` | [`arena`](/reference/skills/arena): one candidate per entry |
+| swarm workers | `opus` | [`swarm`](../reference/skills/swarm.md) workers, trivial mechanical edits, and every verification run |
+| arena runners | `opus`, `fable`, `sonnet`, `haiku` | [`arena`](../reference/skills/arena.md): one candidate per entry |
 | arena cross-judge pool | `opus`, `fable`, `sonnet`, `haiku` | arena's one judge: the first entry, in list order, of another family than your session's |
-| interrogate reviewers | `opus`, `fable`, `sonnet`, `haiku` | [`interrogate`](/reference/skills/interrogate): one adversary per entry |
-| thermos reviewers | `opus`, unless a Claude model wrote the diff | [`thermos`](/reference/skills/thermos): two Standards reviewers, plus a Spec reviewer when the goal has a spec |
-| no-comments reviewer | `opus` | [`no-comments`](/reference/skills/no-comments) |
+| interrogate reviewers | `opus`, `fable`, `sonnet`, `haiku` | [`interrogate`](../reference/skills/interrogate.md): one adversary per entry |
+| thermos reviewers | `opus`, unless a Claude model wrote the diff | [`thermos`](../reference/skills/thermos.md): two Standards reviewers, plus a Spec reviewer when the goal has a spec |
+| no-comments reviewer | `opus` | [`no-comments`](../reference/skills/no-comments.md) |
 
 A value of `inherit-parent` or `auto` runs the role on your session's model.
 
@@ -35,9 +35,9 @@ zen then adjusts per job: one step up, to at most xhigh, for the hardest work; o
 
 ## Review crosses families
 
-A [review](/learn/6-delegates-and-reviews) is read by a model of another [model family](/learn/6-delegates-and-reviews) than the author's. `thermos` picks each seat by who wrote the diff, so its `opus` default holds only for a diff that a Claude model did not write. For a diff Claude wrote, you need a model of another family, such as GPT. Without one the gate stays closed: zen records `BLOCKED: independent review` and does not call the work merge-ready.
+A [review](../learn/6-delegates-and-reviews.md) is read by a model of another [model family](../learn/6-delegates-and-reviews.md) than the author's. `thermos` picks each seat by who wrote the diff, so its `opus` default holds only for a diff that a Claude model did not write. For a diff Claude wrote, you need a model of another family, such as GPT. Without one the gate stays closed: zen records `BLOCKED: independent review` and does not call the work merge-ready.
 
-So a working setup for [generations](/learn/3-the-generation) has at least two families you can run.
+So a working setup for [generations](../learn/3-the-generation.md) has at least two families you can run.
 
 ## What a run costs
 
@@ -49,13 +49,13 @@ The repository gives no prices. It gives counts, and the count of subagents driv
 | `interrogate` | 4 reviewers |
 | `thermos` | 2 Standards reviewers, plus 1 Spec reviewer when a spec exists |
 | `swarm` | one worker per slice you ask for |
-| A generation's build | one [delegate](/learn/6-delegates-and-reviews) per [AFK](/learn/5-the-plan-as-a-task-graph) step on the [frontier](/learn/5-the-plan-as-a-task-graph) |
+| A generation's build | one [worker](../learn/6-delegates-and-reviews.md) per [AFK](../learn/5-the-plan-as-a-task-graph.md) step on the [frontier](../learn/5-the-plan-as-a-task-graph.md) |
 
 A panel's list length sets its count, aliases included. To spend less:
 
 - Shorten the panel lists with `zen-setup`, for example `interrogate reviewers: opus, sonnet`.
 - Set routine roles to `sonnet` or `haiku`, or lower their effort.
-- Use the [light path](/learn/3-the-generation) for small planned work. It has no review round and no lineage file.
+- Use the [light path](../learn/3-the-generation.md) for small planned work. It has no review round and no lineage file.
 
 The review and the cold trial are where zen catches what tests miss. Cutting them changes what "done" means, not only the bill.
 
@@ -85,4 +85,4 @@ A panel stays diverse only while its aliases resolve to different models. With o
 On Claude Code: type `/zen:zen-setup`. It lists the models the `Agent` tool accepts.
 On Pi: type `/skill:zen-setup`. It lists models with `pi --list-models`.
 
-[Customize zen](/guides/customize-zen) says where the sheet is saved and how it loads.
+[Customize zen](./customize-zen.md) says where the sheet is saved and how it loads.

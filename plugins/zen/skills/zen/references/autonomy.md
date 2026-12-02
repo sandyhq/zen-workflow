@@ -1,0 +1,11 @@
+# Autonomy
+
+**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+
+**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+
+**Planned work asks once.** Whether work is planned depends on its complexity, not on how many files it touches. Planned work leaves open a decision the owner would judge: the shape of a public interface (a flag, command, option, endpoint, schema, or auth, or a dependency added, renamed or removed) that the request does not spell out, a choice between real design alternatives, a promise only the owner can judge, or several steps that each need their own check. Work the owner calls a generation is planned too, and choosing assurance certain is calling it one ([scope.md](scope.md#certain)). A request at a lower assurance that already settles every such decision is not planned work, at any size. Planned work runs the [Generation playbook](../playbooks/generation.md): one proposal before the build and one result after it. The owner's assurance level sets how heavy the path is ([scope.md](scope.md#assurance)). You wait for an answer by ending your turn with the proposal. A session with no owner watching, such as a headless or scripted run, waits the same way; only a session override skips the stop. Between them, ask nothing the owner already answered. Read the code, the log and the docs before you ask the owner, and ask only what they leave open, in one message. A step added while building needs the owner's `yes to the change` before the result ([scope.md](scope.md#ideas-not-built)). What you leave out of the diff ends the reply as "Ideas, not built" ([scope.md](scope.md#ideas-not-built)). A bug fix, an investigation, or a question has no proposal.
+
+**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
+
+**No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.

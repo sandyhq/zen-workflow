@@ -1,20 +1,25 @@
-# Word the prompt
+# Word the request
 
-A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
+A request states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
 
 ## Put in
 
-- The goal. Say what is wrong or what the user wants.
+- The goal. Say what is wrong or what the owner wants.
 - The done check. It can pass or fail. "Make it better" and a duration are not checks.
 - The proof to show. Ask for the real command output, a video of the flow, the stored value, or a before and after number.
-- What the user already knows. A symptom, a repro step, a log, or a link saves the agent a search.
+- What the owner already knows. A symptom, a repro step, a log, or a link saves the agent a search.
 - The real constraints. "repro first", "don't change any code yet", "zero behavior change", and "let me review before proceeding" each change what the agent does.
 
 ## Leave out
 
 - The how. Say what to achieve, and leave the agent room to find a better way.
 - A list of skills or steps. A hand-written order drops or reorders steps the playbook keeps. Name a skill only to override one choice.
-- The user's theory of the cause, until the agent restates the problem. A stated guess narrows the search.
+- The owner's theory of the cause, until the agent restates the problem. A stated guess narrows the search.
+
+## Set the levels
+
+- Say how much to change and how sure to be: `/skill:zen minimal certain: rename the flag in the parser` (on Claude Code `/zen:zen minimal certain: ...`), or the lines `Scope: broad` and `Assurance: quick` in the message.
+- Name one level and the agent asks for the other. Name none and it asks once per session. [scope.md](../../zen/references/scope.md) defines the six levels.
 
 ## Load the context first
 
@@ -32,7 +37,7 @@ A prompt states the intent and the check for done. The playbook supplies the ste
 
 ## Follow up short
 
-- "do it", "continue", and "keep going until done" are whole prompts once the chat holds the task.
+- "do it", "continue", and "keep going until done" are whole messages once the chat holds the request.
 - Start with "new task" when the subject changes. Otherwise the mode treats the message as the next step.
 
 ## Before stepping away

@@ -20,7 +20,7 @@ metadata:
 
 Generate a self-contained HTML graph of the target bundle. The bundle directory
 is required, so pass `.okf` explicitly when no path is given. No backend, no
-install, no bundle content leaves the page. `<arguments>` is what the user passed;
+install, no bundle content leaves the page. `<arguments>` is what the owner passed;
 `SKILL_DIR` is the directory that holds this `SKILL.md` (the path you loaded it from). The viewer does need network
 access: cytoscape, marked and dompurify load from cdn.jsdelivr.net.
 

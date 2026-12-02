@@ -3,23 +3,23 @@
 
 The conversational way into [Triage](../../playbooks/triage.md): the owner reports problems aloud, and each one ends as a backlog note in `.work/backlog/` (shape: the **note** skill, `Kind: task`), mirrored as an issue when the repo uses a tracker.
 
-Run an interactive QA session. The user describes problems they're encountering. You clarify, explore the codebase for context, and file issues (a backlog note each, and a GitHub issue when the repo mirrors its backlog to a tracker) that are durable, user-focused, and use the project's domain language.
+Run an interactive QA session. The owner describes problems he's encountering. You clarify, explore the codebase for context, and file issues (a backlog note each, and a GitHub issue when the repo mirrors its backlog to a tracker) that are durable, user-focused, and use the project's domain language.
 
-## For each issue the user raises
+## For each issue the owner raises
 
 ### 1. Listen and lightly clarify
 
-Let the user describe the problem in their own words. Ask **at most 2-3 short clarifying questions** focused on:
+Let the owner describe the problem in his own words. Ask **at most 2-3 short clarifying questions** focused on:
 
 - What they expected vs what actually happened
-- Steps to reproduce (if not obvious)
+- Steps to reproduce (if the description does not give them)
 - Whether it's consistent or intermittent
 
 Do NOT over-interview. If the description is clear enough to file, move on.
 
 ### 2. Explore the codebase in the background
 
-While talking to the user, kick off a read-only subagent in the background (a `zen-agent`, per zen's Subagents section; no built-in Explore type exists on Pi) to understand the relevant area. The goal is NOT to find a fix — it's to:
+While talking to the owner, kick off a read-only subagent in the background (a `zen-agent`, per zen's Subagents section; no built-in Explore type exists on Pi) to understand the area the problem is in. The goal is NOT to find a fix — it's to:
 
 - Learn the domain language used in that area (check the glossary where [layout](../layout.md) says, or UBIQUITOUS_LANGUAGE.md if the repo has one)
 - Understand what the feature is supposed to do
@@ -35,7 +35,7 @@ Break down when:
 
 - The fix spans multiple independent areas (e.g. "the form validation is wrong AND the success message is missing AND the redirect is broken")
 - There are clearly separable concerns that different people could work on in parallel
-- The user describes something that has multiple distinct failure modes or symptoms
+- The owner describes something that has multiple distinct failure modes or symptoms
 
 Keep as a single issue when:
 
@@ -44,7 +44,7 @@ Keep as a single issue when:
 
 ### 4. File the GitHub issue(s)
 
-Write each issue as a backlog note and commit it, then hand it to Triage's [Mirror](../../playbooks/triage.md#mirror-to-the-tracker) operation, which adds the disclaimer and calls the configured tracker when the repo keeps one. Matt's skill created the issue with `gh issue create`; in zen that command lives only in the mirror's tracker config. Do NOT ask the user to review first — just file and share the paths and URLs.
+Write each issue as a backlog note and commit it, then hand it to Triage's [Mirror](../../playbooks/triage.md#mirror-to-the-tracker) operation, which adds the disclaimer and calls the configured tracker when the repo keeps one. Matt's skill created the issue with `gh issue create`; in zen that command lives only in the mirror's tracker config. Do NOT ask the owner to review first — just file and share the paths and URLs.
 
 Issues must be **durable** — they should still make sense after major refactors. Write from the user's perspective.
 
@@ -118,11 +118,11 @@ When creating a breakdown:
 - **No file paths or line numbers** — these go stale
 - **Use the project's domain language** (check the glossary, or UBIQUITOUS_LANGUAGE.md if it exists)
 - **Describe behaviors, not code** — "the sync service fails to apply the patch" not "applyPatch() throws on line 42"
-- **Reproduction steps are mandatory** — if you can't determine them, ask the user
+- **Reproduction steps are mandatory** — if you can't determine them, ask the owner
 - **Keep it concise** — a developer should be able to read the issue in 30 seconds
 
 After filing, print all issue URLs (with blocking relationships summarized) and ask: "Next issue, or are we done?"
 
 ### 5. Continue the session
 
-Keep going until the user says they're done. Each issue is independent — don't batch them.
+Keep going until the owner says he's done. Each issue is independent — don't batch them.

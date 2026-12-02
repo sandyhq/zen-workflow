@@ -22,7 +22,7 @@ The skill rests on three terms.
 
 **Red-green.** Write the failing test, then only enough code to pass it. Do not write code for the test after next. There is no refactor phase. Agents almost never performed it, and review and implementation work better as separate sessions. Refactoring belongs to review: Generation step 6 and the **thermos** skill.
 
-**Vertical slice.** Write one test at one seam, then the minimal implementation, then repeat. The first cycle is a **tracer bullet** that proves a single path end to end. The opposite is horizontal slicing: all the tests first, then all the code. Tests written in bulk verify *imagined* behaviour. They check the shape of things rather than what a user does, and they commit you to a test structure before you understand the implementation.
+**Vertical slice.** Write one test at one seam, then the minimal implementation, then repeat. The first cycle is a **tracer bullet** that verifies a single path end to end. The opposite is horizontal slicing: all the tests first, then all the code. Tests written in bulk verify *imagined* behaviour. They check the shape of things rather than what a user does, and they commit you to a test structure before you understand the implementation.
 
 **Pre-agreed seam.** A seam is the public boundary you observe behaviour at without reaching inside. The rule has no exceptions. No test goes at an unconfirmed seam. In the full chain the seams are agreed earlier, in the proposal: the build only works at pre-agreed test seams, and the review checks that only agreed-upon test seams were used. Invoked on its own, `tdd` names them in its first message.
 
@@ -44,7 +44,7 @@ Because the refactor step was removed and the phrase was kept as a trigger. The 
 
 **It asked me to choose a test seam and I had no idea which to pick.**
 
-This is the most-reported friction with the skill ([issue #607](https://github.com/mattpocock/skills/issues/607)). The prompt lists candidate seams by name only, with nothing about what each one catches or misses, so you are choosing between labels. There is no fix shipped yet in Matt's skill. Here each proposed seam carries a one-line note on what it catches and what it misses. If a note is not enough, ask the agent for the trade-offs before answering: what does the component-level seam miss that the integration seam catches, and how much slower is it. It is also why the chain agrees seams up front, in the proposal, where you have the whole feature in view rather than one prompt.
+This is the most-reported friction with the skill ([issue #607](https://github.com/mattpocock/skills/issues/607)). The question lists candidate seams by name only, with nothing about what each one catches or misses, so you are choosing between labels. There is no fix shipped yet in Matt's skill. Here each proposed seam carries a one-line note on what it catches and what it misses. If a note is not enough, ask the agent for the trade-offs before answering: what does the component-level seam miss that the integration seam catches, and how much slower is it. It is also why the chain agrees seams up front, in the proposal, where you have the whole feature in view rather than one question.
 
 **It wrote the implementation before the test, even though the skill says red first.**
 

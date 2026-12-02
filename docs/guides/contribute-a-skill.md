@@ -29,8 +29,8 @@ description: "Rules for changing tally, the word-count CLI. Use when you edit ta
 ```
 
 - `name` equals the folder name.
-- `description` says what the skill does and when to load it, with the words a user would type. The model reads only this line to decide.
-- A `principle-*` skill also sets `disable-model-invocation: true`. zen reads principles by path; the model never invokes them. Other skills that only you should start, such as [`to-questionnaire`](/reference/skills/to-questionnaire), set it too.
+- `description` says what the skill does and when to load it, with the words the owner would type. The model reads only this line to decide.
+- A `principle-*` skill also sets `disable-model-invocation: true`. zen reads principles by path; the model never invokes them. Other skills that only you should start, such as [`to-questionnaire`](../reference/skills/to-questionnaire.md), set it too.
 
 Pi lists every skill that does not set `disable-model-invocation`, and only those. Today that is 53 of 79.
 
@@ -38,13 +38,13 @@ An archived upstream `SKILL.md` kept under a skill's `references/` is renamed `<
 
 ## Write it
 
-Follow the [Authoring a skill](/reference/playbooks#authoring-a-skill) playbook. It drafts the skill, validates links and frontmatter, and walks a review checklist. Write the prose with [`technical-writing`](/reference/skills/technical-writing) and [`unslop`](/reference/skills/unslop). Keep only prose that changes a decision. Link to other skills by path; don't restate them.
+Follow the [Authoring a skill](../reference/playbooks.md#authoring-a-skill) playbook. It drafts the skill, validates links and frontmatter, and walks a review checklist. Write the prose with [`technical-writing`](../reference/skills/technical-writing.md) and [`unslop`](../reference/skills/unslop.md). Keep only prose that changes a decision. Link to other skills by path; don't restate them.
 
-When you fold in someone else's skills, loss checks show that nothing was dropped, not that the imported text obeys zen's rules. Have a reviewer of another [model family](/learn/6-delegates-and-reviews) read the fold against `zen/references/layout.md` and `zen/playbooks/generation.md`. The [case study](/guides/case-study-matt-pocock-fold) shows why.
+When you fold in someone else's skills, loss checks show that nothing was dropped, not that the imported text obeys zen's rules. Have a reviewer of another [model family](../learn/6-delegates-and-reviews.md) read the fold against `zen/references/layout.md` and `zen/playbooks/generation.md`. The [case study](./case-study-matt-pocock-fold.md) shows why.
 
 ## Wire it into the docs
 
-1. Give the skill a [phase](/learn/9-the-map) and a one-line job in `docs/reference/phases.json`:
+1. Give the skill a [phase](../learn/9-the-map.md) and a one-line job in `docs/reference/phases.json`:
 
    ```json
    "tally-rules": { "phase": "build", "job": "Apply tally's rules while you change it" }
@@ -57,8 +57,8 @@ When you fold in someone else's skills, loss checks show that nothing was droppe
    node docs/tools/docs.mjs gen
    ```
 
-   Never edit a generated page by hand. The map's block in [Choose the right skill](/guides/choose-the-right-skill) sits between `<!-- gen:map -->` markers.
-3. If the skill adds a route to [`zen-help`](/reference/skills/zen-help), add it to `zen-help/references/flows.md` and run `gen` again.
+   Never edit a generated page by hand. The map's block in [Choose the right skill](./choose-the-right-skill.md) sits between `<!-- gen:map -->` markers.
+3. If the skill adds a route to [`zen-help`](../reference/skills/zen-help.md), add it to `zen-help/references/flows.md` and run `gen` again.
 
 ## Checks before a pull request
 

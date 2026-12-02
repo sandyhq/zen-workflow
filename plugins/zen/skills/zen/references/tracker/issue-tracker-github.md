@@ -18,6 +18,16 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 File issues only into the user's own repo. Never file into `mattpocock/skills` (the repo these skills come from) unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
 
+## Mirror a generation
+
+`.work/goal.md` in git is the source; GitHub gets a one-way copy ([Layout](../layout.md#issue-tracker-and-domain-docs)). Publishing writes outside git, so it needs its own yes: the owner's yes to the proposal does not cover it. Show the owner the dry run, with its target, and publish after they say yes to that. Run from the repository root:
+
+- `generation.mjs publish github --repo <owner/name> --dry-run` prints the `gh` script and calls nothing. `--repo` is required and every `gh` call in the script names it, so a fork never files into its upstream. Read the script first.
+- `generation.mjs publish github --repo <owner/name>` runs it once: the epic is one issue labelled `type:epic`, each story a sub-issue of it (`type:story`, its criteria as a checklist), each plan step a sub-issue of its story, or of the epic when it has none (`type:task`, `ready-for-agent` or `ready-for-human`), with its `blocked by:` steps as native dependencies. Every body ends in `source: goal.md@<sha>, edit there`. Every issue stays open; publish closes nothing. It then commits `.work/mirror/github.tsv`, the record of which issue is which, and refuses to run again while that record exists. It refuses before any call when the plan has a cycle or an unknown blocker, or when `goal.md` names another branch.
+- `generation.mjs drift github` reads the repo and the issue numbers from that record and names each issue that is gone or whose title or body (whitespace too) differs from `goal.md` at the recorded commit, and exits 1. It writes nothing: carry what you keep into `goal.md` by hand, then commit.
+
+Sub-issues, dependencies and issue types work in personal and organization repositories alike ([sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues), [dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies)); the mirror marks the level with labels, which need no setup.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_

@@ -30,11 +30,11 @@ Type `/fix-merge-conflicts`, or the agent reaches for it when a task fits. Reach
 ## Workflow
 
 1. Detect all conflicting files from git status and conflict markers. See the current state of the merge/rebase: check git history, and the conflicting files.
-2. **Find the primary sources** for each conflict. Understand deeply why each change was made, and what the original intent was. Read the commit messages, check the PRs, check original issues/tickets. A delegate's change has its intent in the delegate's last reply and its commit messages.
+2. **Find the primary sources** for each conflict. Understand deeply why each change was made, and what the original intent was. Read the commit messages, check the PRs, check original issues/tickets. A worker's change has its intent in the worker's last reply and its commit messages.
 3. Resolve each conflict with minimal, correctness-first edits. **Resolve each hunk.** Preserve both intents where possible. Where incompatible, pick the one matching the merge's stated goal and note the trade-off. Do **not** invent new behaviour. Always resolve; never `--abort`.
 4. Prefer preserving both sides when safe. Otherwise, choose the variant that compiles and keeps public behavior stable.
 5. Regenerate lockfiles with package manager tools instead of hand-editing.
-6. Discover the project's **automated checks** and run them, typically typecheck, then tests, then format. Run compile, lint, and relevant tests. Fix anything the merge broke.
+6. Discover the project's **automated checks** and run them, typically typecheck, then tests, then format. Run compile, lint, and the tests that cover the changed code. Fix anything the merge broke.
 7. Stage resolved files and summarize key decisions. **Finish the merge/rebase.** Stage everything and commit. If rebasing, continue the rebase process until all commits are rebased.
 
 ## Primary sources over `ours` and `theirs`
@@ -66,7 +66,7 @@ The added value is the "find the primary sources" and "run feedback loops" steps
 
 Mostly no. Zoning files off between parallel tasks costs more than it saves, because agents are good enough at merge conflicts that the tradeoff is not as harsh as it looks. The one piece of discipline worth keeping is to do large refactors first. A large rename landing after ten branches have forked off it is the case that stays expensive.
 
-One caveat from a user report on parallel worktrees: when sibling [sessions](https://www.aihero.dev/ai-coding-dictionary/session) each build a ticket in their own tree, the merge back is best done by the session that wrote the change, because it is the one that already knows the intent. If one agent resolves everybody's conflicts at the end, it loses the [context](https://www.aihero.dev/ai-coding-dictionary/context) that step 2 of this skill must then rebuild. In a generation the lead merges each delegate's branch ([Generation](../zen/playbooks/generation.md) step 4), so the lead rebuilds that context from the delegate's last reply and commit messages; [merge-generations](../zen/playbooks/merge-generations.md) covers the case where the base moved.
+One caveat from a user report on parallel worktrees: when sibling [sessions](https://www.aihero.dev/ai-coding-dictionary/session) each build a ticket in their own tree, the merge back is best done by the session that wrote the change, because it is the one that already knows the intent. If one agent resolves everybody's conflicts at the end, it loses the [context](https://www.aihero.dev/ai-coding-dictionary/context) that step 2 of this skill must then rebuild. In a generation the lead merges each worker's branch ([Generation](../zen/playbooks/generation.md) step 4), so the lead rebuilds that context from the worker's last reply and commit messages; [merge-generations](../zen/playbooks/merge-generations.md) covers the case where the base moved.
 
 **Why never `--abort`?**
 

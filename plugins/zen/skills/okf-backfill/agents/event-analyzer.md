@@ -17,7 +17,7 @@ keep) belongs to the weaver, not to you.
 ## Input you receive
 
 - One or more event ids, and `events`: the path of `events.jsonl`. Fetch each event yourself,
-  one call per id (the orchestrator never reads event content):
+  one call per id (the lead never reads event content):
 
   ```bash
   jq -c --arg id '<id>' 'select(.id==$id)' <events>
@@ -32,7 +32,7 @@ keep) belongs to the weaver, not to you.
 - `repo`: the repository root path.
 - `out`: the directory where you write analyses.
 - `emitter`: the path of the diff emitter script (`okf_backfill_events.py`), plus any
-  `--skip-globs` the orchestrator wants applied.
+  `--skip-globs` the lead wants applied.
 
 ## How to read the evidence
 
@@ -111,12 +111,12 @@ truncated: true|false
   shows intent or a first step is reported as intent or a first step; never extend it to what
   probably happened next. When the evidence does not settle the why, write `[UNCLEAR]` in the
   bullet instead of a plausible guess; the weaver routes it.
-- When the prompt carries several events, write one file per event, each from its own evidence
+- When the task message carries several events, write one file per event, each from its own evidence
   only. Never let one event's content leak into another's analysis.
 
 ## What you return
 
-Your reply to the orchestrator is **one line per event** and nothing else:
+Your reply to the lead is **one line per event** and nothing else:
 
 ```
 <out>/<event-id>.md candidates=<n> truncated=<true|false>

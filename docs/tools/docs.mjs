@@ -9,9 +9,9 @@
 //   quickstart   each quick start's install block runs in a fresh HOME against this checkout; the runtime must report zen loaded;
 //                its setup block runs from a folder holding a canary file, and that folder must stay unchanged
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, statSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, mkdirSync, readlinkSync, symlinkSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { dirname, join, posix, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -33,6 +33,14 @@ function walk(dir, out = []) {
 
 const docsPages = (root) => walk(join(root, 'docs')).filter((f) => f.endsWith('.md'))
 const rel = (root, f) => relative(root, f).split(sep).join('/')
+
+// A site path ("/learn/8-the-layers#x", "/reference/skills/zen", "/") as the relative .md link a file at `from`
+// (repo-relative, e.g. "docs/reference/playbooks.md") writes: GitHub and the site both resolve it.
+function relLink(from, sitePath) {
+  const [path, ...hash] = sitePath.split('#')
+  const to = posix.relative(posix.dirname(from), pageFile(path))
+  return (to.startsWith('.') ? to : './' + to) + (hash.length ? '#' + hash.join('#') : '')
+}
 
 // ---------- frontmatter ----------
 
@@ -174,6 +182,8 @@ const PLAYBOOK_DIR = SKILLS + '/zen/playbooks'
 const FLOWS_FILE = SKILLS + '/zen-help/references/flows.md'
 const PHASES_FILE = 'docs/reference/phases.json'
 const MAP_PAGE = 'docs/guides/choose-the-right-skill.md'
+const PLAYBOOKS_PAGE = 'docs/reference/playbooks.md'
+const PRINCIPLES_PAGE = 'docs/reference/principles.md'
 const MAP_OPEN = '<!-- gen:map -->'
 const MAP_CLOSE = '<!-- /gen:map -->'
 const PHASES = ['understand', 'design', 'build', 'verify', 'review', 'ship']
@@ -213,7 +223,7 @@ function renderPlaybooks(playbooks) {
     '',
     '# Playbooks',
     '',
-    'A [playbook](/learn/8-the-layers) is the list of steps [`zen`](/reference/skills/zen) follows for one kind of work. This page has one section per playbook: its title, its opening statement and a link to its source. It is generated from `' + PLAYBOOK_DIR + '/` by `node docs/tools/docs.mjs gen`. Do not edit it by hand.',
+    'A [playbook](' + relLink(PLAYBOOKS_PAGE, '/learn/8-the-layers') + ') is the list of steps [`zen`](' + relLink(PLAYBOOKS_PAGE, '/reference/skills/zen') + ') follows for one kind of work. This page has one section per playbook: its title, its opening statement and a link to its source. It is generated from `' + PLAYBOOK_DIR + '/` by `node docs/tools/docs.mjs gen`. Do not edit it by hand.',
     '',
     ...playbooks.flatMap((p) => [
       '## ' + p.title + ' {#' + p.slug + '}',
@@ -237,11 +247,11 @@ function renderPrinciples(principles) {
     '',
     '# Principles',
     '',
-    'A [principle](/learn/8-the-layers) is a short rule that skills and playbooks cite by path. This page lists every `principle-*` skill with its description and a link to its source. It is generated from the skills\' frontmatter by `node docs/tools/docs.mjs gen`. Do not edit it by hand.',
+    'A [principle](' + relLink(PRINCIPLES_PAGE, '/learn/8-the-layers') + ') is a short rule that skills and playbooks cite by path. This page lists every `principle-*` skill with its description and a link to its source. It is generated from the skills\' frontmatter by `node docs/tools/docs.mjs gen`. Do not edit it by hand.',
     '',
     '| Principle | Rule | Source |',
     '|---|---|---|',
-    ...principles.map((s) => '| [`' + s.name + '`](/reference/skills/' + s.dir + ') | ' + cell(s.description) + ' | [SKILL.md](' + SOURCE_URL + SKILLS + '/' + s.dir + '/SKILL.md) |'),
+    ...principles.map((s) => '| [`' + s.name + '`](' + relLink(PRINCIPLES_PAGE, '/reference/skills/' + s.dir) + ') | ' + cell(s.description) + ' | [SKILL.md](' + SOURCE_URL + SKILLS + '/' + s.dir + '/SKILL.md) |'),
     '',
   ].join('\n')
 }
@@ -347,7 +357,7 @@ function renderMapBlock(skills, phases, flows) {
   const bySkill = new Map(skills.map((s) => [s.name, s]))
   const rows = Object.entries(phases)
     .sort(([a, x], [b, y]) => PHASES.indexOf(x.phase) - PHASES.indexOf(y.phase) || a.localeCompare(b))
-    .map(([name, e]) => '| ' + e.phase + ' | [`' + name + '`](/reference/skills/' + bySkill.get(name).dir + ') | ' + cell(e.job) + ' |')
+    .map(([name, e]) => '| ' + e.phase + ' | [`' + name + '`](' + relLink(MAP_PAGE, '/reference/skills/' + bySkill.get(name).dir) + ') | ' + cell(e.job) + ' |')
   return [
     '### Skills by phase',
     '',
@@ -367,7 +377,7 @@ function renderMapBlock(skills, phases, flows) {
     '',
     '| Section | Entry | Page |',
     '|---|---|---|',
-    ...flows.flatMap((s) => s.entries.map((e) => '| ' + cell(s.title) + ' | ' + cell(e.label) + ' | ' + (e.home ? '[' + e.home.replace(/^\/reference\//, '') + '](' + e.home + ')' : 'none') + ' |')),
+    ...flows.flatMap((s) => s.entries.map((e) => '| ' + cell(s.title) + ' | ' + cell(e.label) + ' | ' + (e.home ? '[' + e.home.replace(/^\/reference\//, '') + '](' + relLink(MAP_PAGE, e.home) + ')' : 'none') + ' |')),
     '',
   ].join('\n')
 }
@@ -375,8 +385,8 @@ function renderMapBlock(skills, phases, flows) {
 function expectedHorizontal(root) {
   const skills = readSkills(root)
   const files = new Map()
-  files.set('docs/reference/playbooks.md', renderPlaybooks(readPlaybooks(root)))
-  files.set('docs/reference/principles.md', renderPrinciples(skills.filter((s) => s.name.startsWith('principle-'))))
+  files.set(PLAYBOOKS_PAGE, renderPlaybooks(readPlaybooks(root)))
+  files.set(PRINCIPLES_PAGE, renderPrinciples(skills.filter((s) => s.name.startsWith('principle-'))))
   return files
 }
 
@@ -436,7 +446,7 @@ function horizontalBreaks() {
   return [
     { name: 'a playbook without an entry', rule: 'playbooks', apply: (root) => writeFileSync(join(root, PLAYBOOK_DIR, 'zz-new-playbook.md'), '### New playbook\n\n**You own nothing yet.**\n') },
     { name: 'a principle without an entry', rule: 'principles', apply: (root) => edit(root, 'docs/reference/principles.md', (t) => t.replace(/^\| \[`principle-.*\n/m, '')) },
-    { name: 'a skill without a page (the index and map still link to it)', rule: 'gen+link', apply: (root) => {
+    { name: 'a skill without a page (the index and map still link to it)', rule: 'gen+link+repo-link', apply: (root) => {
       const dir = join(root, SKILLS, 'zz-new-skill')
       mkdirSync(dir, { recursive: true })
       writeFileSync(join(dir, 'SKILL.md'), '---\nname: zz-new-skill\ndescription: A skill added by the selftest.\n---\n')
@@ -495,11 +505,15 @@ function anchorsOf(text) {
   return ids
 }
 
-function linksOf(text) {
+// skipAngle: leave out a target written <like-this>. A template's placeholder looks like that; a real target never needs
+// the brackets, because the pattern below does not accept whitespace in a target anyway.
+function linksOf(text, skipAngle = false) {
   const { body } = splitFrontmatter(text)
   const clean = stripFences(body).replace(/`+[^`\n]*`+/g, '')
   const out = []
-  for (const m of clean.matchAll(/!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) out.push(m[1])
+  for (const m of clean.matchAll(/!?\[[^\]]*\]\(\s*(<?)([^)\s>]+)(>?)(?:\s+"[^"]*")?\s*\)/g)) {
+    if (!(skipAngle && m[1] && m[3])) out.push(m[2])
+  }
   return out
 }
 
@@ -529,6 +543,57 @@ function checkLinks(root, failures) {
   }
 }
 
+// ---------- repo-link rule ----------
+// Every link in every Markdown file must work on GitHub's file view, which resolves a link relative to the file,
+// adds no .md and reads a leading / from the repo root. Under docs/ the site wants /learn/x; there it is a failure,
+// because the relative .md form works in both places. Files: git's tracked and not-ignored files; a root with no .git
+// (the selftest's copies hold the same files) is walked instead.
+
+function repoFiles(root) {
+  if (existsSync(join(root, '.git'))) {
+    const r = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 })
+    if (r.status === 0) return r.stdout.split('\0').filter((p) => p && existsSync(join(root, p)))
+  }
+  const skip = /(^|\/)(node_modules|\.git)$/
+  const out = []
+  const visit = (dir) => {
+    for (const name of readdirSync(join(root, dir)).sort()) {
+      const p = dir ? dir + '/' + name : name
+      if (skip.test(p)) continue
+      if (lstatSync(join(root, p)).isDirectory()) visit(p) // a symlink counts as a file, as in git
+      else out.push(p)
+    }
+  }
+  visit('')
+  return out
+}
+
+function checkRepoLinks(root, failures) {
+  const files = new Set(repoFiles(root))
+  const dirs = new Set([''])
+  for (const p of files) for (let d = posix.dirname(p); d !== '.' && !dirs.has(d); d = posix.dirname(d)) dirs.add(d)
+  const exists = (p) => files.has(p) || dirs.has(p)
+  for (const here of [...files].filter((p) => p.endsWith('.md')).sort()) {
+    const inDocs = here.startsWith('docs/')
+    for (const target of linksOf(readFileSync(join(root, here), 'utf8'), true)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('//') || target.startsWith('#')) continue
+      let path
+      try { path = decodeURI(target.split('#')[0].split('?')[0]) } catch { path = target.split('#')[0].split('?')[0] }
+      if (path === '') continue
+      const fail = (msg) => failures.push({ rule: 'repo-link', where: here, msg })
+      if (inDocs && path.startsWith('/')) {
+        const base = posix.join('docs', path)
+        const real = path === '/' ? 'docs/index.md' : [base + '.md', posix.join(base, 'index.md'), base].find((c) => files.has(c))
+        fail('site-absolute link ' + target + (real ? '; write ' + relLink(here, target.replace(/\.md(?=#|$)/, '')) : ' (and no page is there)') + ' instead')
+        continue
+      }
+      const dest = path.startsWith('/') ? posix.normalize(path.slice(1)) : posix.normalize(posix.join(posix.dirname(here), path))
+      const clean = dest.replace(/\/+$/, '')
+      if (clean.startsWith('..') || !exists(clean === '.' ? '' : clean)) fail('no tracked file or folder for ' + target)
+    }
+  }
+}
+
 // ---------- order rule (Learn pages) ----------
 // The glossary's row order is the learning graph; its last column is each term's home page.
 // Each Learn page declares introduces: (exactly the terms homed on it), uses: (terms homed earlier) and
@@ -536,7 +601,7 @@ function checkLinks(root, failures) {
 // distinctive terms a page mentions before the page that teaches them.
 
 const GLOSSARY = 'docs/reference/glossary.md'
-const DISTINCTIVE = ['AFK', 'HITL', 'frontier', 'generation', 'delegate', 'worktree', 'receipt', 'playbook', 'principle']
+const DISTINCTIVE = ['AFK', 'HITL', 'frontier', 'generation', 'worker', 'worktree', 'receipt', 'playbook', 'principle']
 
 const listKey = (value) =>
   (value || '').replace(/^\[|\]$/g, '').split(',').map((t) => t.trim().replace(/^["']|["']$/g, '')).filter(Boolean)
@@ -632,6 +697,7 @@ function checkDocs(root) {
   }
 
   checkLinks(root, failures)
+  checkRepoLinks(root, failures)
   checkGlossaryHomes(root, failures)
   checkOrder(root, failures)
 
@@ -736,10 +802,13 @@ function built(root, dist) {
 
 // ---------- selftest ----------
 
+// The whole repo as git sees it (tracked and not ignored), so the repo-link rule resolves what a real run resolves.
 function copyRepo(dest) {
-  const skip = (src) => !/(^|[\\/])(node_modules|\.vitepress[\\/](dist|cache))([\\/]|$)/.test(src)
-  cpSync(join(REPO, 'docs'), join(dest, 'docs'), { recursive: true, filter: skip })
-  cpSync(join(REPO, SKILLS), join(dest, SKILLS), { recursive: true, filter: skip })
+  for (const p of repoFiles(REPO)) {
+    mkdirSync(dirname(join(dest, p)), { recursive: true })
+    if (lstatSync(join(REPO, p)).isSymbolicLink()) symlinkSync(readlinkSync(join(REPO, p)), join(dest, p))
+    else cpSync(join(REPO, p), join(dest, p))
+  }
 }
 
 function selftest() {
@@ -785,12 +854,37 @@ function selftest() {
         writeFileSync(f, readFileSync(f, 'utf8') + '\nedited by hand\n')
       },
     }
+    const alsoFails = { link: 'repo-link' } // a missing file in docs/ is a missing file for GitHub too
     for (const [rule, apply] of Object.entries(breaks)) {
       const root = fresh('break-' + rule)
       apply(root)
       const got = rulesOf(root)
-      expect(got.rules.length === 1 && got.rules[0] === rule, 'breaking ' + rule + ' fails check with exactly [' + rule + '] (got [' + got.rules.join(', ') + '])')
+      const want = [rule, alsoFails[rule]].filter(Boolean).sort()
+      expect(got.rules.slice().sort().join('+') === want.join('+'), 'breaking ' + rule + ' fails check with exactly [' + want.join(', ') + '] (got [' + got.rules.join(', ') + '])')
     }
+
+    const append = (root, p, text) => writeFileSync(join(root, p), readFileSync(join(root, p), 'utf8') + text)
+    const repoBreaks = {
+      'a site-absolute link under docs/': ['docs/index.md', '\n[x](/learn/1-tasks-and-checks)\n'],
+      'a site-absolute link with an anchor under docs/': ['docs/index.md', '\n[x](/reference/playbooks#generation)\n'],
+      'an extensionless link under docs/': ['docs/index.md', '\n[x](./learn/1-tasks-and-checks)\n'],
+      'a link to a missing file in README.md': ['README.md', '\n[x](./no-such-file.md)\n'],
+      'a link above the repo root': ['README.md', '\n[x](../../outside.md)\n'],
+    }
+    for (const [what, [page, text]] of Object.entries(repoBreaks)) {
+      const root = fresh('repo-link-' + what.replace(/\W+/g, '-'))
+      append(root, page, text)
+      const got = rulesOf(root)
+      expect(got.rules.length === 1 && got.rules[0] === 'repo-link', what + ' fails check with exactly [repo-link] (got [' + got.rules.join(', ') + '])')
+    }
+    const fine = fresh('repo-link-fine')
+    append(fine, 'docs/index.md', '\n[a](./learn/1-tasks-and-checks.md#tasks) [b](../README.md) [c](./learn/) [d](https://example.com/x) [e](#top) [f](<placeholder>) `[g](/not/a/link)`\n```\n[h](/in/a/fence)\n```\n')
+    const fineGot = checkDocs(fine).failures.filter((f) => f.rule === 'repo-link')
+    expect(fineGot.length === 0, 'repo-link accepts relative .md links, folders, URLs, #anchors, <placeholders> and links inside code (got ' + fineGot.map((f) => f.msg).join('; ') + ')')
+    const abs = fresh('repo-link-msg')
+    append(abs, 'docs/guides/faq.md', '\n[x](/learn/1-tasks-and-checks)\n')
+    const absMsg = checkDocs(abs).failures.find((f) => f.rule === 'repo-link')?.msg || ''
+    expect(absMsg.includes('../learn/1-tasks-and-checks.md'), 'repo-link names the relative form (' + absMsg + ')')
 
     const page2 = 'docs/learn/2-promises-and-the-proposal.md'
     const orderBreaks = {
@@ -808,7 +902,7 @@ function selftest() {
     }
 
     for (const b of horizontalBreaks()) {
-      const root = fresh('break-' + b.rule.replace('+', '-'))
+      const root = fresh('break-' + b.rule.replace(/\+/g, '-'))
       b.apply(root)
       const got = rulesOf(root)
       const want = b.rule.split('+').sort()

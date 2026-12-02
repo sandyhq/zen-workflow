@@ -1,7 +1,7 @@
 ---
 title: "4. Where state lives"
 introduces: [goal file, backlog note, memory, evidence, lineage file]
-uses: [task, check, promise, owner, proposal, yes, receipt, generation, lead]
+uses: [request, check, promise, owner, proposal, yes, receipt, generation, lead]
 previews: [/zen]
 ---
 
@@ -39,7 +39,7 @@ When a session dies mid-build, start a new one on the same branch and type `/zen
 
 ## Backlog notes
 
-A **backlog note** is `.work/backlog/SLUG.md`: one finding that was found and not done. When the agent finds a problem outside the goal, it files a note through [`note`](/reference/skills/note) instead of widening the goal. The note outlives the generation; a later goal lands it, and that goal's close removes it.
+A **backlog note** is `.work/backlog/SLUG.md`: one finding that was found and not done. When the agent finds a problem outside the goal, it files a note through [`note`](../reference/skills/note.md) instead of widening the goal. The note outlives the generation; a later goal lands it, and that goal's close removes it.
 
 The final read of zen's Matt Pocock fold turned up one: two skills gave no tie-break between them. It predated the fold, so it became a note, not more scope.
 

@@ -5,7 +5,7 @@ generated: true
 
 # Playbooks
 
-A [playbook](/learn/8-the-layers) is the list of steps [`zen`](/reference/skills/zen) follows for one kind of work. This page has one section per playbook: its title, its opening statement and a link to its source. It is generated from `plugins/zen/skills/zen/playbooks/` by `node docs/tools/docs.mjs gen`. Do not edit it by hand.
+A [playbook](../learn/8-the-layers.md) is the list of steps [`zen`](./skills/zen.md) follows for one kind of work. This page has one section per playbook: its title, its opening statement and a link to its source. It is generated from `plugins/zen/skills/zen/playbooks/` by `node docs/tools/docs.mjs gen`. Do not edit it by hand.
 
 ## Authoring or modifying a skill {#authoring-a-skill}
 
@@ -26,7 +26,7 @@ Source: [`plugins/zen/skills/zen/playbooks/autonomous-run.md`](https://github.co
 ## Autopilot-full {#autopilot-full}
 
 ::: v-pre
-You own the verdicts, never the PRs. One owner carries each PR from build to merge-ready, and nothing merges until your swarm, which never wrote the code, has proven the code that lands and the operator has clicked the merge.
+You own the verdicts, never the PRs. One worker carries each PR from build to merge-ready, and nothing merges until your swarm, which never wrote the code, has verified the code that lands and the owner has clicked the merge.
 :::
 
 Source: [`plugins/zen/skills/zen/playbooks/autopilot-full.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/autopilot-full.md)
@@ -42,7 +42,7 @@ Source: [`plugins/zen/skills/zen/playbooks/autopilot-stack.md`](https://github.c
 ## Babysit {#babysit}
 
 ::: v-pre
-You own the merge frontier. Declare a mode, clear one PR at a time, stop where the human's call begins.
+You own the merge frontier. Declare a mode, clear one PR at a time, stop where the owner's call begins.
 :::
 
 Source: [`plugins/zen/skills/zen/playbooks/babysit.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/babysit.md)
@@ -106,7 +106,7 @@ Source: [`plugins/zen/skills/zen/playbooks/merge-generations.md`](https://github
 ## Multi-phase or multi-PR plan {#multi-phase-plan}
 
 ::: v-pre
-You own the plan, not the code. The plan is a checklist an owner runs box by box and the operator audits from the evidence.
+You own the plan, not the code. The plan is a checklist a worker runs box by box and the owner audits from the evidence.
 :::
 
 Source: [`plugins/zen/skills/zen/playbooks/multi-phase-plan.md`](https://github.com/sandyhq/zen-workflow/blob/main/plugins/zen/skills/zen/playbooks/multi-phase-plan.md)

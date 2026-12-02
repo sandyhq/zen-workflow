@@ -4,7 +4,7 @@ title: "Pi"
 
 # Quick start: Pi
 
-You install zen as a Pi package, confirm it loaded, and finish one small task with a [check](/learn/1-tasks-and-checks). It takes about 15 minutes.
+You install zen as a Pi package, confirm it loaded, and finish one small task with a [check](../learn/1-tasks-and-checks.md). It takes about 15 minutes.
 
 ## What you need
 
@@ -34,7 +34,7 @@ Then start `pi` in any folder and type `/skill:`. The menu lists the zen skills,
 
 ## Your first task
 
-The task: a small Node program, **tally**, prints a stack trace when you give it a file that does not exist. You make it fail politely. You decide what it prints, and a check proves it does.
+The task: a small Node program, **tally**, prints a stack trace when you give it a file that does not exist. You make it fail politely. You decide what it prints, and a check verifies it does.
 
 Copy tally out of a zen clone into a new, empty folder of its own. Each step runs only if the one before it worked:
 
@@ -62,7 +62,7 @@ Start `pi` in the folder the setup printed and type:
 /skill:zen tally prints a stack trace when the file does not exist. Make it fail politely.
 ```
 
-The entry point is [`zen`](/reference/skills/zen). The agent restates the goal and asks what the message and the exit code should be. It edits nothing yet. Answer with:
+The entry point is [`zen`](../reference/skills/zen.md). The agent restates the goal and asks what the message and the exit code should be. It edits nothing yet. Answer with:
 
 ```text
 Yes. Print "tally: cannot read <file>" to stderr, exit 1, and add a test.
@@ -74,10 +74,10 @@ The agent commits the change on a branch and shows you the result. Run the check
 bash ~/zen/docs/sample/exercises/l1/check.sh
 ```
 
-It prints `ok: a missing file gives one line and exit 1; tests pass` and exits 0. The task is done because that check passed, not because the code looks right.
+It prints `ok: a missing file gives one line and exit 1; tests pass` and exits 0. The request is done because that check passed, not because the code looks right.
 
-[L1 A small task with a check](/ladder/l1-a-small-task-with-a-check) explains each step of this run.
+[L1 A small task with a check](../ladder/l1-a-small-task-with-a-check.md) explains each step of this run.
 
 ## Next
 
-Read [Learn 1: Tasks and checks](/learn/1-tasks-and-checks). It starts with what you just did.
+Read [Learn 1: Requests and checks](../learn/1-tasks-and-checks.md). It starts with what you just did.

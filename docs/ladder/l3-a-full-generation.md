@@ -4,14 +4,14 @@ title: "L3 A full generation"
 
 # L3 A full generation
 
-**Needs:** [Learn 1](/learn/1-tasks-and-checks) to [Learn 8](/learn/8-the-layers).
+**Needs:** [Learn 1](../learn/1-tasks-and-checks.md) to [Learn 8](../learn/8-the-layers.md).
 
 ## What you learn
 
-- A feature with an open interface is a [generation](/learn/3-the-generation): one goal on one branch, with two yeses, to the proposal and to the result.
-- The [lead](/learn/3-the-generation) writes `.work/goal.md` (the [goal file](/learn/4-where-state-lives)) with the [promises](/learn/2-promises-and-the-proposal) and a [plan](/learn/5-the-plan-as-a-task-graph), and records your yes as a [receipt](/learn/2-promises-and-the-proposal).
+- A feature with an open interface is a [generation](../learn/3-the-generation.md): one goal on one branch, with two yeses, to the proposal and to the result.
+- The [lead](../learn/3-the-generation.md) writes `.work/goal.md` (the [goal file](../learn/4-where-state-lives.md)) with the [promises](../learn/2-promises-and-the-proposal.md) and a [plan](../learn/5-the-plan-as-a-task-graph.md), and records your yes as a [receipt](../learn/2-promises-and-the-proposal.md).
 - The state lives in git. Between the yeses you can stop the session and resume it in a new one.
-- [Close](/learn/7-result-and-close) writes the [lineage file](/learn/4-where-state-lives) and removes the goal file.
+- [Close](../learn/7-result-and-close.md) writes the [lineage file](../learn/4-where-state-lives.md) and removes the goal file.
 
 ## Setup
 
@@ -52,7 +52,7 @@ On Pi: put `skill:` after the slash, for example `/skill:zen`.
 
 To see the state live in git, close the session after step 3 and start a new one in the same folder. Ask it to pick up the open generation. It reads `.work/goal.md` from git and resumes at the next open step.
 
-A [review](/learn/6-delegates-and-reviews) by another model family may run before the result. [L4](/ladder/l4-delegates-and-a-review) is about that.
+A [review](../learn/6-delegates-and-reviews.md) by another model family may run before the result. [L4](./l4-delegates-and-a-review.md) is about that.
 
 ## Check
 
@@ -65,4 +65,4 @@ ls lineage .work
 
 The check passes when `--json` prints that object for the same input, with the flag before or after the file name, the text output is unchanged, `--json` alone exits 2, `tally.test.mjs` mentions JSON, and `node --test` passes. It fails on the sample as handed out, because tally has no `--json`. The check cannot see the process. `ls` shows it: one lineage file and no `goal.md`.
 
-Next: [L4 Delegates and a review](/ladder/l4-delegates-and-a-review).
+Next: [L4 Workers and a review](./l4-delegates-and-a-review.md).

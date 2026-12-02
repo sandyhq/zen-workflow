@@ -29,7 +29,7 @@ footnote whose label is a `sources[].id`.[^short-key]>
 
 # Schema
 
-<Use for assets with fields/columns; otherwise replace with relevant sections.>
+<Use for assets with fields/columns; otherwise replace with the sections the asset needs.>
 
 | Field | Type | Description |
 |-------|------|-------------|

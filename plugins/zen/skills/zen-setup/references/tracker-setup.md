@@ -8,7 +8,7 @@ Scaffold the per-repo configuration that the engineering skills and playbooks as
 - **Triage labels**: the strings used for the five canonical triage roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
 
-This is a prompt-driven step, not a deterministic script. Explore, present what you found, confirm with the user, then write. It reads your `git remote`, `AGENTS.md` or `CLAUDE.md` and `GLOSSARY.md`, proposes what it found, and waits for you to confirm before it writes anything.
+This is a prompt-driven step, not a deterministic script. Explore, present what you found, confirm with the owner, then write. It reads your `git remote`, `AGENTS.md` or `CLAUDE.md` and `GLOSSARY.md`, proposes what it found, and waits for you to confirm before it writes anything.
 
 ## Process
 
@@ -29,22 +29,22 @@ Look at the current repo to understand its starting state. Read whatever exists;
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when nobody triages and the mirror carries no plan steps, Section C when there's no monorepo).
+Lead each section with the recommended answer so the owner can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when nobody triages and the mirror carries no plan steps, Section C when there's no monorepo).
 
 **Section A: Issue tracker.**
 
 > Explainer: The "issue tracker" is where issues are mirrored for this repo. Skills like `to-tickets`, `triage`, and `to-spec` (zen's Multi-phase plan and Triage playbooks, and the spec in `goal.md`) read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.work/backlog/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
-Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
+Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the owner prefers), offer:
 
 - **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
 - **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
 - **Local markdown**: issues live as files in this repo, under `.work/backlog/` (or `.scratch/<feature>/` where the repo already uses it) (good for solo projects or repos without a remote)
-- **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the step will record it as freeform prose
+- **Other** (Jira, Linear, etc.): ask the owner to describe the workflow in one paragraph; the step will record it as freeform prose
 
-Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
+Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: an owner who wants external PRs in the triage queue can flip the flag in the file later.
 
-A GitHub or GitLab tracker needs a reachable repo. When the user picks one and no `git remote` points at that host, get the repo URL from them and wire it up (`git init` if needed, `git remote add origin <url>`) before going further. Done when `gh repo view` / `glab repo view` prints the project from inside this directory; if it can't, stop and tell the user what's missing.
+A GitHub or GitLab tracker needs a reachable repo. When the owner picks one and no `git remote` points at that host, get the repo URL from them and wire it up (`git init` when there is no repo, `git remote add origin <url>`) before going further. Done when `gh repo view` / `glab repo view` prints the project from inside this directory; if it can't, stop and tell the owner what's missing.
 
 **Section B: Triage label vocabulary.** Matt's skill skips this section entirely if the repo does not triage incoming issues (exploration told you), since an unused playbook needs no labels. In zen, run it whenever the mirror carries plan steps as well, since publishing them labels each `AFK` step `ready-for-agent` and each `HITL` step `ready-for-human` ([Multi-phase plan](../../zen/playbooks/multi-phase-plan.md#publishing)); skip it only when the tracker mirrors neither triage nor plan steps.
 
@@ -52,7 +52,7 @@ If it does, ask exactly one question:
 
 > Do you want to keep the default triage labels? (recommended: **yes**)
 
-The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so triage applies existing labels instead of creating duplicates.
+The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the owner says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so triage applies existing labels instead of creating duplicates.
 
 **Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + the decision records at the repo root, `docs/decisions/` or an existing `docs/adr/`). This fits almost every repo; write it without asking.
 
@@ -60,7 +60,7 @@ Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSS
 
 ### 3. Confirm and edit
 
-Show the user a draft of:
+Show the owner a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
 - The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when Section B ran)
@@ -73,11 +73,11 @@ Let them edit before writing.
 
 - If `CLAUDE.md` exists, edit it.
 - Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which one to create; don't pick for them.
+- If neither exists, ask the owner which one to create; don't pick for them.
 
 Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there. Pi reads either file and Claude Code reads only `CLAUDE.md`, so a repo with only `AGENTS.md` is the known gap below: keep `AGENTS.md` canonical and make `CLAUDE.md` a one-line import of it (`@AGENTS.md`).
 
-If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
+If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite hand edits to the surrounding sections.
 
 The block:
 
@@ -109,11 +109,11 @@ Then write the docs files using the seed templates as a starting point:
 - [triage-labels.md](../../zen/references/tracker/triage-labels.md): label mapping (only if Section B ran)
 - [domain.md](../../zen/references/tracker/domain.md): domain doc consumer rules + layout
 
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the owner's description.
 
 ### 5. Done
 
-Tell the user the setup is complete and which skills and playbooks will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this step is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the owner the setup is complete and which skills and playbooks will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this step is only necessary if they want to switch issue trackers or restart from scratch.
 
 ## When to reach for it
 

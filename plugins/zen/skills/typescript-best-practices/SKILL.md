@@ -32,5 +32,5 @@ Examples: `references/patterns.md`.
 
 Opt-in setups, run only when the owner asks:
 
-- [Deep modules](references/deep-modules.md): make each package under `src/packages/` a deep module whose entry-point files are the only way in, enforced by [dependency-cruiser rules](references/dependency-cruiser.config.cjs) that the setup proves bite.
+- [Deep modules](references/deep-modules.md): make each package under `src/packages/` a deep module whose entry-point files are the only way in, enforced by [dependency-cruiser rules](references/dependency-cruiser.config.cjs) that the setup verifies bite.
 - [Shoehorn](references/shoehorn.md): migrate test files from `as` assertions to `@total-typescript/shoehorn`, and exactly where that is allowed.

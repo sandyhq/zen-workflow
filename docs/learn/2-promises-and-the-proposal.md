@@ -1,7 +1,7 @@
 ---
 title: "2. Promises and the proposal"
 introduces: [promise, owner, proposal, yes, receipt]
-uses: [task, check]
+uses: [request, check]
 previews: [/zen]
 ---
 
@@ -11,14 +11,20 @@ Some [tasks](./1-tasks-and-checks.md) leave a decision open that you would want 
 
 ## Promises
 
-A **promise** is a numbered result in the goal's "Done when" list. It ends in its [check](./1-tasks-and-checks.md), or in `owner:` when only you can judge it. Say you ask for a `--json` flag in tally:
+A **promise** is an acceptance criterion of a story in the goal's "Stories" section, written Given/When/Then. It ends in its [check](./1-tasks-and-checks.md), or in `owner:` when only you can judge it. Say you ask for a `--json` flag in tally:
 
 ```markdown
-## Done when
+## Stories
 
-1. node tally.mjs --json <file> prints the same counts as JSON — check: `node --test`
-2. The JSON shape is easy to read in a script — owner: reads one output
+### S1 JSON output
+
+As a script author, I want tally to print JSON, so that I can read its counts in a script.
+
+1. Given a file, when I run node tally.mjs --json <file>, then it prints the same counts as JSON — check: `node --test`
+2. Given one output, when you read it, then the JSON shape is easy to use in a script — owner: reads one output
 ```
+
+A story fails when one of its criteria fails.
 
 The rules that make promises useful:
 
@@ -28,7 +34,7 @@ The rules that make promises useful:
 
 ## The owner
 
-The **owner** is you: the person who states the intent, answers the proposal and the result, and merges. The agent never merges.
+The **owner** is you: the one who states the intent, answers the proposal and the result, and says yes to each merge. The agent merges only on that yes.
 
 ## The proposal
 
@@ -41,7 +47,7 @@ The **proposal** is one message, sent before any edit. It holds:
 5. The plan.
 6. What the agent is unsure of, asked in the same message, with its recommendation.
 
-It ends with a question and stops. Before it writes the proposal, the agent reads the code, the log and the docs, and asks only what they leave open. When many decisions are open, [`grill`](/reference/skills/grill) asks them in rounds first.
+It ends with a question and stops. Before it writes the proposal, the agent reads the code, the log and the docs, and asks only what they leave open. When many decisions are open, [`grill`](../reference/skills/grill.md) asks them in rounds first.
 
 ## Yes
 

@@ -39,7 +39,7 @@ Make it executable with `chmod +x`.
 
 ### 3. Add hook to settings
 
-Add to the appropriate settings file:
+Add to the settings file for the scope you chose:
 
 **Project** (`.claude/settings.json`):
 

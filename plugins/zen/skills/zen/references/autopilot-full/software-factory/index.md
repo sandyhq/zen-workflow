@@ -1,4 +1,4 @@
-This page belongs to the [Autopilot-full playbook](../../../playbooks/autopilot-full.md): its owners, verifiers and the operator's merge click are the factory's runs and brakes when a program runs as a standing system.
+This page belongs to the [Autopilot-full playbook](../../../playbooks/autopilot-full.md): its owners, verifiers and the owner's merge click are the factory's runs and brakes when a program runs as a standing system.
 
 A **software factory** is a system of agents that turns tickets, PRs and schedules into merged code, deployed on remote infrastructure the owner chooses. This page is the language for designing one. Use these terms, and only these, when discussing or whiteboarding a factory; when the owner reaches for a word under _Avoid_, name the canonical term.
 
@@ -12,7 +12,7 @@ _Avoid_: job, workflow, action, as names for the task. A CI vendor's workflow fi
 The event that starts a run: a change in the ticket tracker or git host, a clock in the orchestrator, or another run.
 
 **Run**:
-One execution of a task on one runner, from its trigger to its finish, treated as a black box. A run triggers further runs either directly, through logic in the orchestrator, or by changing the ticket tracker or git host. A run never waits for a human: it ends, and the human's later change to the ticket tracker or git host triggers a new run.
+One execution of a task on one runner, from its trigger to its finish, treated as a black box. A run triggers further runs either directly, through logic in the orchestrator, or by changing the ticket tracker or git host. A run never waits for a human: it ends, and that human's later change to the ticket tracker or git host triggers a new run.
 _Avoid_: session
 
 **Runner**:
@@ -45,7 +45,7 @@ _Avoid_: observability, logs, monitoring, dashboard
 
 A design has two halves: the **services**, each a slot filled with a product, and the **tasks** whose runs move work through them.
 
-Start from the user's problem, not the factory: untriaged tickets, PRs waiting for automated review, a stricter automated check to migrate to, bugs nobody reads. When the user names a problem or doesn't know what to build, read [EXAMPLE-TASKS.md](EXAMPLE-TASKS.md) for the tasks that solve common ones.
+Start from the owner's problem, not the factory: untriaged tickets, PRs waiting for automated review, a stricter automated check to migrate to, bugs nobody reads. When the owner names a problem or doesn't know what to build, read [EXAMPLE-TASKS.md](EXAMPLE-TASKS.md) for the tasks that solve common ones.
 
 ### Start slow
 
@@ -70,14 +70,14 @@ Each service is a slot. One product can fill several slots, and one server can h
 | Runner                 | Actions runner                  | Actions, E2B, Daytona or a VPS | own app, or sandboxes    |
 | Observability platform | none: Actions run pages suffice | an LLM tracing platform        | own app                  |
 
-When the user is choosing a product for a slot, read that slot's survey to get oriented, then research the current options yourself; each survey groups the options by type and lists the questions that decide the slot:
+When the owner is choosing a product for a slot, read that slot's survey to get oriented, then research the current options yourself; each survey groups the options by type and lists the questions that decide the slot:
 
 - [TICKET-TRACKERS.md](TICKET-TRACKERS.md)
 - [GIT-HOSTS.md](GIT-HOSTS.md)
 - [RUNNERS.md](RUNNERS.md)
 - [OBSERVABILITY-PLATFORMS.md](OBSERVABILITY-PLATFORMS.md)
 
-Buy the services and build the tasks: the tasks carry the user's design, the services are generic. Favour an off-the-shelf ticket tracker: it is robust, people already know it, and outside users are easy to let in.
+Buy the services and build the tasks: the tasks carry the owner's design, the services are generic. Favour an off-the-shelf ticket tracker: it is robust, people already know it, and outside users are easy to let in.
 
 ### Question every task
 

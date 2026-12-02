@@ -8,7 +8,7 @@
 
 The git host bundled with a ticket tracker, a CI system that serves as orchestrator, and hosted runners, all sharing one event stream and one permission model. One product fills git host, ticket tracker, orchestrator and runner, and its CI run pages often cover the observability platform too. Every PR, review, label and check event is both a webhook and a native trigger, so this type has the richest trigger catalogue.
 
-**Pick it when** the factory starts small, the code already lives there, or the user wants one bill and one login. This is the "All on GitHub" design in [SKILL.md](index.md). The vendors also ship their own agents, which either compete with the user's runs or slot in as one of them.
+**Pick it when** the factory starts small, the code already lives there, or the owner wants one bill and one login. This is the "All on GitHub" design in [SKILL.md](index.md). The vendors also ship their own agents, which either compete with the owner's runs or slot in as one of them.
 
 - [GitHub](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api): the default; Issues, Actions, Apps and the largest integration ecosystem.
 - [GitLab](https://about.gitlab.com/pricing/): issues, merge requests, CI/CD and runners in one product, SaaS or self-managed.
@@ -25,19 +25,19 @@ A git host sold as one module of a wider suite, where the ticket tracker is a si
 
 ### Self-hosted git hosts
 
-A git host the user runs on their own infrastructure, often beside the orchestrator and runners on the same network. The operator sets the rate limits, so the ceiling is the hardware. The user owns upgrades, backups and uptime for every slot it fills.
+A git host the owner runs on his own infrastructure, often beside the orchestrator and runners on the same network. The owner sets the rate limits, so the ceiling is the hardware. The owner handles upgrades, backups and uptime for every slot it fills.
 
-**Pick it when** code must stay on-premises or air-gapped, the user wants zero per-seat cost, or a SaaS API budget throttles a busy factory. Forgejo and Gitea suit small teams and bundle issues plus GitHub-Actions-compatible CI; GitLab self-managed and GitHub Enterprise Server suit organisations and keep their Apps and service accounts.
+**Pick it when** code must stay on-premises or air-gapped, the owner wants zero per-seat cost, or a SaaS API budget throttles a busy factory. Forgejo and Gitea suit small teams and bundle issues plus GitHub-Actions-compatible CI; GitLab self-managed and GitHub Enterprise Server suit organisations and keep their Apps and service accounts.
 
 - [Forgejo](https://forgejo.org/2026-10-release-v17-0/): community-governed, lightweight, with Forgejo Actions.
 - [Gitea](https://about.gitea.com/): lightweight with Gitea Actions; also sold managed.
-- [GitLab self-managed](https://about.gitlab.com/install/) and [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@latest): the full platforms on the user's own infrastructure.
+- [GitLab self-managed](https://about.gitlab.com/install/) and [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@latest): the full platforms on the owner's own infrastructure.
 
 ### Review-first and decentralised git hosts
 
 Git hosts whose review model departs from the branch-and-PR shape: per-commit patchsets with voted labels, or repositories federated across user-run nodes. Most factory tooling assumes PRs, so expect to build more of the glue. In Gerrit, an automated check run votes `Verified` from a bot account and a human votes `Code-Review`.
 
-**Pick it when** the user's team already reviews this way, or values federation over ecosystem.
+**Pick it when** the owner's team already reviews this way, or values federation over ecosystem.
 
 - [Gerrit](https://www.gerritcodereview.com/): patchset review with label votes; the Android and Chromium model.
 - [Tangled](https://blog.tangled.org/ci/): git hosting on the AT Protocol with stacked PRs and its own CI runner.
@@ -66,7 +66,7 @@ Check each candidate against these questions:
 
 1. **Triggers**: which events (PR opened, push, review submitted, label added, check finished) reach the orchestrator as webhooks, and are deliveries signed?
 2. **Identity**: can a run act as a dedicated bot or app identity? That keeps runs attributable, lets an automated review run approve a PR another identity authored, and decides whether a run's own pushes trigger the next run.
-3. **Gates**: are required checks, required approvals and branch protection available on the user's plan and repository visibility, and can a bot sit on a bypass list?
+3. **Gates**: are required checks, required approvals and branch protection available on the owner's plan and repository visibility, and can a bot sit on a bypass list?
 4. **Rate limits**: what API budget does every run on every runner share, per what unit (installation, token, user, workspace), and how does it scale?
 5. **Slots filled**: which of ticket tracker, orchestrator, runner and observability platform does the same product cover?
 

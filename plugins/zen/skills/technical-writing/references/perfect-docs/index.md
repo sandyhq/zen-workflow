@@ -1,6 +1,6 @@
 # Perfect Docs
 
-This is the target state for a library's documentation site. [`technical-writing`](../../SKILL.md) links here when the task is to write, restructure or audit a docs site, to decide where a piece of documentation belongs, or to add a check that keeps docs true to the code. The one-home rule is zen's **principle-one-home-per-fact**, and where the pages live in the repository is [layout](../../../zen/references/layout.md)'s call.
+This is the target state for a library's documentation site. [`technical-writing`](../../SKILL.md) links here when the request is to write, restructure or audit a docs site, to decide where a piece of documentation belongs, or to add a check that keeps docs true to the code. The one-home rule is zen's **principle-one-home-per-fact**, and where the pages live in the repository is [layout](../../../zen/references/layout.md)'s call.
 
 Measure a docs site against this target: every gap is a finding, and every change moves the site toward it. The target holds for any language and any docs tool. Each **automated check** below says what it must guarantee; the project picks the tool.
 

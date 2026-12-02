@@ -4,13 +4,13 @@ title: "L2 A bug fixed test-first"
 
 # L2 A bug fixed test-first
 
-**Needs:** [Learn 1](/learn/1-tasks-and-checks) to [Learn 3](/learn/3-the-generation), and [Learn 8](/learn/8-the-layers) for playbooks.
+**Needs:** [Learn 1](../learn/1-tasks-and-checks.md) to [Learn 3](../learn/3-the-generation.md), and [Learn 8](../learn/8-the-layers.md) for playbooks.
 
 ## What you learn
 
-- A bug fix is not [planned work](/learn/3-the-generation): it has no proposal. The agent reproduces the bug, then fixes it.
-- The [Bug fix playbook](/reference/playbooks) puts the failing test in git before the fix. The [`tdd`](/reference/skills/tdd) skill holds the rules for a test worth keeping.
-- A test that never failed proves nothing. You watch this one fail first.
+- A bug fix is not [planned work](../learn/3-the-generation.md): it has no proposal. The agent reproduces the bug, then fixes it.
+- The [Bug fix playbook](../reference/playbooks.md) puts the failing test in git before the fix. The [`tdd`](../reference/skills/tdd.md) skill holds the rules for a test worth keeping.
+- A test that never failed shows nothing. You watch this one fail first.
 
 ## Setup
 
@@ -66,4 +66,4 @@ bash "$ZEN"/docs/sample/exercises/l2/check.sh
 
 It passes when `a well-known fact` counts `well-known` once with a total of 3, `a - b -- c` has a total of 3, `tally.test.mjs` mentions `well-known`, and `node --test` passes. On the sample as handed out it fails, because `well-known` is two words.
 
-Next: [L3 A full generation](/ladder/l3-a-full-generation).
+Next: [L3 A full generation](./l3-a-full-generation.md).

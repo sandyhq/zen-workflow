@@ -29,13 +29,13 @@ The Standards axis needs nothing. It reads whatever the repo documents (`CODING_
 
 The Spec axis needs a spec to exist and be findable. It looks in this order (the steps of the skill name the same list):
 
-1. The `## Done when` promises of `.work/goal.md`, when the branch carries one. In a generation this is the spec, and the reviewer never asks.
+1. The stories and their criteria (`## Stories`, or `## Done when` in an older goal) of `.work/goal.md`, when the branch carries one. In a generation this is the spec, and the reviewer never asks.
 2. Issue references in the commit messages (`#123`, `Closes #45`, a GitLab `!67`), fetched through the tracker doc.
 3. A path you pass in as an argument.
 4. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch or feature name.
 5. Asking you.
 
-In zen the first source is the `## Done when` promises of `.work/goal.md`. The issue-reference step depends on the tracker doc, which `/setup-matt-pocock-skills` writes (see the tracker mirror in [layout](../../zen/references/layout.md)); `.work/backlog` is the home of work, so a repo without a tracker loses nothing. Without it the axis still works if you hand it a path. With no spec at all, the skill skips the Spec sub-agent and the report says "no spec available" rather than inventing requirements.
+In zen the first source is the stories of `.work/goal.md` (`## Done when` in an older goal). The issue-reference step depends on the tracker doc, which `/setup-matt-pocock-skills` writes (see the tracker mirror in [layout](../../zen/references/layout.md)); `.work/backlog` is the home of work, so a repo without a tracker loses nothing. Without it the axis still works if you hand it a path. With no spec at all, the skill skips the Spec sub-agent and the report says "no spec available" rather than inventing requirements.
 
 ## The two axes
 
@@ -65,7 +65,7 @@ One answer is to remove Claude Code's built-in skills entirely. That saves a lot
 
 **Its sub-agents keep invoking `/code-review` again and spawn more agents.**
 
-This was a known open bug in Matt's skill. thermos closes it: the [No recursion](../SKILL.md#no-recursion) rule puts the guard line in every brief. Several people have reproduced it, in more than one harness. The Standards and Spec prompts do not forbid delegation, so a sub-agent can find the skill again and fan out again. One report reached more than 50 agents. The fix people have applied on forks is one line appended to both sub-agent briefs: "Do not invoke `/code-review` or spawn additional agents: perform this review directly." Some prefer to handle it at the harness level so every skill inherits the guard. Matt's shipped skill had neither; zen's has the line. If you run this unattended, watch the agent count.
+This was a known open bug in Matt's skill. thermos closes it: the [No recursion](../SKILL.md#no-recursion) rule puts the guard line in every brief. Several people have reproduced it, in more than one harness. The Standards and Spec briefs do not forbid delegation, so a sub-agent can find the skill again and fan out again. One report reached more than 50 agents. The fix people have applied on forks is one line appended to both sub-agent briefs: "Do not invoke `/code-review` or spawn additional agents: perform this review directly." Some prefer to handle it at the harness level so every skill inherits the guard. Matt's shipped skill had neither; zen's has the line. If you run this unattended, watch the agent count.
 
 **Should I run it in the same [session](https://www.aihero.dev/ai-coding-dictionary/session) that wrote the code?**
 

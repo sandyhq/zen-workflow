@@ -10,7 +10,7 @@ As fragments emerge from either side of the conversation, append them to a singl
 
 If the owner did not pass a path, ask once where to save the document, then remember it for the rest of the session.
 
-Capture fragments from the very first thing the owner says, including the initial prompt.
+Capture fragments from the very first thing the owner says, including the initial request.
 
 On first write, put a single H1 at the top with a working title (it can change later) and nothing else: no metadata, no TOC, no date.
 
@@ -29,7 +29,7 @@ Fragments are deliberately heterogeneous. Examples of what could be a fragment:
 - A vignette: a thing that happened, a code snippet, a scenario, an analogy.
 - A half-thought: "something about how X feels like Y, work this out later."
 - A quote, a piece of dialogue, an overheard line.
-- A list of related observations that hang together by feel.
+- A list of observations that hang together by feel.
 - A complaint, a confession, a punchline.
 - A **leading word**: a compact metaphor or coinage the whole piece can hang on (one term that names the idea, the way _tracer bullets_ or _fog of war_ names a whole pattern).
 

@@ -4,7 +4,7 @@ title: "Claude Code"
 
 # Quick start: Claude Code
 
-You install zen as a Claude Code plugin, confirm it loaded, and finish one small task with a [check](/learn/1-tasks-and-checks). It takes about 15 minutes.
+You install zen as a Claude Code plugin, confirm it loaded, and finish one small task with a [check](../learn/1-tasks-and-checks.md). It takes about 15 minutes.
 
 ## What you need
 
@@ -31,11 +31,11 @@ claude plugin details zen@zen
 
 The output lists `Skills (79)`, `Agents (4)` and `Hooks (0)`.
 
-Then start `claude` in any folder and type `/zen:`. The menu lists the zen skills. Claude Code puts the plugin name in front of each skill, so the entry point [`zen`](/reference/skills/zen) is `/zen:zen`. The agents show up as `zen:zen-agent` and so on.
+Then start `claude` in any folder and type `/zen:`. The menu lists the zen skills. Claude Code puts the plugin name in front of each skill, so the entry point [`zen`](../reference/skills/zen.md) is `/zen:zen`. The agents show up as `zen:zen-agent` and so on.
 
 ## Your first task
 
-The task: a small Node program, **tally**, prints a stack trace when you give it a file that does not exist. You make it fail politely. You decide what it prints, and a check proves it does.
+The task: a small Node program, **tally**, prints a stack trace when you give it a file that does not exist. You make it fail politely. You decide what it prints, and a check verifies it does.
 
 Copy tally out of a zen clone into a new, empty folder of its own. Each step runs only if the one before it worked:
 
@@ -75,10 +75,10 @@ The agent commits the change on a branch and shows you the result. Run the check
 bash ~/zen/docs/sample/exercises/l1/check.sh
 ```
 
-It prints `ok: a missing file gives one line and exit 1; tests pass` and exits 0. The task is done because that check passed, not because the code looks right.
+It prints `ok: a missing file gives one line and exit 1; tests pass` and exits 0. The request is done because that check passed, not because the code looks right.
 
-[L1 A small task with a check](/ladder/l1-a-small-task-with-a-check) explains each step of this run.
+[L1 A small task with a check](../ladder/l1-a-small-task-with-a-check.md) explains each step of this run.
 
 ## Next
 
-Read [Learn 1: Tasks and checks](/learn/1-tasks-and-checks). It starts with what you just did.
+Read [Learn 1: Requests and checks](../learn/1-tasks-and-checks.md). It starts with what you just did.

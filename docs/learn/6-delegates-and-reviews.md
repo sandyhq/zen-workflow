@@ -1,16 +1,16 @@
 ---
-title: "6. Delegates and reviews"
-introduces: [delegate, worktree, model family, review, cold trial]
-uses: [task, check, promise, owner, proposal, yes, generation, lead, goal file, backlog note, plan step, frontier, AFK]
+title: "6. Workers and reviews"
+introduces: [worker, worktree, model family, review, cold trial]
+uses: [request, check, promise, owner, proposal, yes, generation, lead, goal file, backlog note, plan step, frontier, AFK]
 ---
 
-# 6. Delegates and reviews
+# 6. Workers and reviews
 
 The lead does not build every [plan step](./5-the-plan-as-a-task-graph.md) itself. It hands steps to fresh agents, merges what they commit, and has a model from another vendor read the whole change.
 
-## Delegates and worktrees
+## Workers and worktrees
 
-A **delegate** is a fresh agent that builds one plan step in its own worktree, commits, and reports back to the [lead](./3-the-generation.md). A **worktree** is a second checkout of the same repository on its own branch, so parallel delegates don't touch each other's files.
+A **worker** is a fresh agent that builds one plan step in its own worktree, commits, and reports back to the [lead](./3-the-generation.md). A **worktree** is a second checkout of the same repository on its own branch, so parallel workers don't touch each other's files.
 
 ```mermaid
 flowchart TD
@@ -23,26 +23,26 @@ flowchart TD
   recheck --> tick["tick the step, remove<br/>the worktree and its branch"]
 ```
 
-Each [AFK](./5-the-plan-as-a-task-graph.md) step on the [frontier](./5-the-plan-as-a-task-graph.md) whose doer is a delegate gets its own. What each side may write:
+Each [AFK](./5-the-plan-as-a-task-graph.md) step on the [frontier](./5-the-plan-as-a-task-graph.md) whose doer is a worker gets its own. What each side may write:
 
 | | Writes | Never writes |
 |---|---|---|
 | lead | the [goal file](./4-where-state-lives.md), ticks, receipts; pushes its branch, opens the pull request | the merge |
-| delegate | the files its step names, local commits, a report as its last reply | the goal file, any push |
+| worker | the files its step names, local commits, a report as its last reply | the goal file, any push |
 
-A delegate that needs a change outside its files puts it in its report for the lead. Delegates start from the lead's last commit, so the lead commits before it hands out work.
+A worker that needs a change outside its files puts it in its report for the lead. Workers start from the lead's last commit, so the lead commits before it hands out work.
 
-On Claude Code: the lead starts each delegate as a background `zen:zen-agent` subagent, from the zen plugin.
+On Claude Code: the lead starts each worker as a background `zen:zen-agent` subagent, from the zen plugin.
 
 On Pi: zen ships skills only. The lead delegates through the harness's own delegation tool, if it has one, and otherwise builds the steps one after another. A required independent review does not degrade that way: with no delegation tool it stays blocked.
 
-When a step's check still fails after the first try, the lead climbs a ladder: first a check the delegate runs on its own work, then more reasoning effort, then a model of another family (below).
+When a step's check still fails after the first try, the lead climbs a ladder: first a check the worker runs on its own work, then more reasoning effort, then a model of another family (below).
 
 ## Model families and review
 
 A **model family** is the vendor line a model comes from, such as Claude or GPT. A **review** is a read of the whole change by a model of another family than the author's. A reviewer of the same family tends to share the author's blind spots.
 
-[`thermos`](/reference/skills/thermos) runs the review on two axes, reported side by side and never merged:
+[`thermos`](../reference/skills/thermos.md) runs the review on two axes, reported side by side and never merged:
 
 - **Standards:** bugs, breakage, security, and the repository's own rules.
 - **Spec:** the change against the [promises](./2-promises-and-the-proposal.md). Missing work, work nobody asked for, and work done wrong.

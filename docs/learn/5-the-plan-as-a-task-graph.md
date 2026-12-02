@@ -1,8 +1,8 @@
 ---
 title: "5. The plan as a task graph"
 introduces: [plan step, blocking edge, frontier, AFK, HITL]
-uses: [task, check, promise, owner, proposal, yes, generation, lead, goal file, evidence]
-previews: [delegate, playbook]
+uses: [request, check, promise, owner, proposal, yes, generation, lead, goal file, evidence]
+previews: [worker, playbook]
 ---
 
 # 5. The plan as a task graph
@@ -20,7 +20,7 @@ A **plan step** is one line of the plan. It names its doer, its [playbook](./8-t
 - [ ] 4. Try both flags on your own notes and say if the output reads well — you — blocked by: 3 — HITL
 ```
 
-The doer is who builds it: the [lead](./3-the-generation.md), a [delegate](./6-delegates-and-reviews.md) with its model, or you. You approved each doer with the plan, so the build needs no new decision from you.
+The doer is who builds it: the [lead](./3-the-generation.md), a [worker](./6-delegates-and-reviews.md) with its model, or you. You approved each doer with the plan, so the build needs no new decision from you.
 
 ## Blocking edges and the frontier
 
@@ -39,8 +39,8 @@ The goal that built this site had ten steps. With steps 2 and 3 ticked, its fron
 
 ## AFK and HITL
 
-- **AFK** (away from keyboard): a step an agent builds with no person involved. Only a delegate's AFK step fans out to another agent; a step whose doer is the lead runs in the lead.
-- **HITL** (human in the loop): a step only a person can do, such as a login, a console or a purchase. It stays open and visible while the other steps go on. [`wizard`](/reference/skills/wizard) writes a guided script for it.
+- **AFK** (away from keyboard): a step an agent builds with no person involved. Only a worker's AFK step fans out to another agent; a step whose doer is the lead runs in the lead.
+- **HITL** (human in the loop): a step only a person can do, such as a login, a console or a purchase. It stays open and visible while the other steps go on. [`wizard`](../reference/skills/wizard.md) writes a guided script for it.
 
 A HITL step never waits on you for a decision. Decisions belong in the [proposal](./2-promises-and-the-proposal.md).
 

@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Test-driven development: red → green slices at agreed seams, and the regression test written before a bug fix. Use only when the user explicitly asks for TDD, test-first work, red-green-refactor, a failing test, a regression test, or integration tests, OR when a plan step names the loop, OR when the bug has an obvious cheap local test target. Skip casual mentions of tests, and skip when the test path is unclear, expensive, integration-heavy, or not requested."
+description: "Test-driven development: red → green slices at agreed seams, and the regression test written before a bug fix. Use only when the owner explicitly asks for TDD, test-first work, red-green-refactor, a failing test, a regression test, or integration tests, OR when a plan step names the loop, OR when the bug has a cheap local test target. Skip casual mentions of tests, and skip when the test path is unclear, expensive, integration-heavy, or not requested."
 ---
 
 # Test-Driven Development
@@ -40,7 +40,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 
-Nothing waits on the owner mid-build, so zen settles the seams before the build, not during it. In a generation, the question goes into the proposal ([Generation](../zen/playbooks/generation.md) step 3) and the agreed seams are written into the plan step that builds the behavior; a delegate tests only at the seams its step names, and a seam it needs that the plan lacks goes in its last reply as text, with no test written there. Outside planned work there is no proposal: name the seams, each with its one-line note, in your first message and proceed on them; the owner's correction changes the next cycle, not the finished one.
+Nothing waits on the owner mid-build, so zen settles the seams before the build, not during it. In a generation, the question goes into the proposal ([Generation](../zen/playbooks/generation.md) step 3) and the agreed seams are written into the plan step that builds the behavior; a worker tests only at the seams its step names, and a seam it needs that the plan lacks goes in its last reply as text, with no test written there. Outside planned work there is no proposal: name the seams, each with its one-line note, in your first message and proceed on them; the owner's correction changes the next cycle, not the finished one.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), read the **architect** skill by path (`../architect/SKILL.md`) for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
@@ -65,17 +65,17 @@ Do not force a test when it would be impractical. If the available test would re
 ### Workflow
 
 1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
+2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If you find no practical test path, do not create one from scratch just to satisfy the workflow.
 3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
-4. **Run the new test before fixing.** Confirm it fails for the intended reason. Quote the failure content, not the assertion line: an exception, an empty result against a literal, and the predicted mismatch all print red, and only the last one proves the test measures the bug. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
-5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
+4. **Run the new test before fixing.** Confirm it fails for the intended reason. Quote the failure content, not the assertion line: an exception, an empty result against a literal, and the predicted mismatch all print red, and only the last one shows the test measures the bug. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
+5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving the contracts callers of the changed code rely on.
 6. **Rerun the regression test.** Confirm the test now passes.
 
 ### If a Failing Test Is Impractical
 
 Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
 
-Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
+Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after verifying the fix.
 
 ### Guardrails
 
@@ -90,5 +90,5 @@ Prefer no new test over a bad test. A bad test is one that mostly tests mocks, e
 Report the evidence, not just the outcome:
 
 - Name the failing-before test or executable check and quote the failure it produced, trimmed to the diff.
-- Name the passing-after test run and any nearby validation performed.
+- Name the passing-after test run and any other validation performed.
 - If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.

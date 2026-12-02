@@ -74,7 +74,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the owner before doing anything else. The rule of exactly one state role per item keeps the queries simple. In a backlog note the roles are one line under the title, `Triage: <category>, <state>`.
 
-These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/zen-setup` (Matt's `/setup-matt-pocock-skills`), zen's tracker-mirror setup.
+These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the owner to run `/zen-setup` (Matt's `/setup-matt-pocock-skills`), zen's tracker-mirror setup.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The owner can override at any time; flag transitions that look unusual and ask before proceeding.
 
@@ -109,9 +109,9 @@ In zen the prescriptive home of a no is the vision's non-goals (`docs/vision.md`
 
    Show counts and a one-line summary per item. Let the owner pick.
 2. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse any prior triage notes so you don't re-ask resolved questions. Explore the codebase using the project's domain glossary (where [layout](../references/layout.md) says), respecting ADRs in the area. Run two checks against the codebase: (a) **redundancy**: search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, it's an already-implemented `wontfix` (step 6). (b) **prior rejection**: read the vision's non-goals and `docs/decisions/` first, then `.out-of-scope/*.md`, and surface any that resembles this request, with its link. Both checks are cheap, and a hit on either produces a `wontfix`.
-3. **Recommend.** Tell the owner your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction. Triage is not a build, so this wait does not conflict with the rule that nothing waits on the owner mid-build.
-4. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, confirm the diff does what it claims: check it out, run the relevant tests or commands. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
-5. **Grill (if needed).** If the request needs fleshing out, read the [grill](../../grill/SKILL.md) and [domain-modeling](../../domain-modeling/SKILL.md) skills by path, and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md` (the glossary stays where layout.md says) and the ADRs inline as decisions land. A decision record is superseded, never edited.
+3. **Recommend.** Tell the owner your category and state recommendation with reasoning, plus a brief summary of the code the request touches (including whether it's already implemented). Wait for direction. Triage is not a build, so this wait does not conflict with the rule that nothing waits on the owner mid-build.
+4. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, confirm the diff does what it claims: check it out, run the tests or commands that cover the diff. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
+5. **Grill.** If the request needs fleshing out, read the [grill](../../grill/SKILL.md) and [domain-modeling](../../domain-modeling/SKILL.md) skills by path, and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md` (the glossary stays where layout.md says) and the ADRs inline as decisions land. A decision record is superseded, never edited.
 6. **Apply the outcome:**
    - `ready-for-agent`: write the agent brief into the backlog note ([AGENT-BRIEF.md](../references/triage/AGENT-BRIEF.md)), then post the same brief as a comment through [Mirror](#mirror-to-the-tracker).
    - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
@@ -137,7 +137,7 @@ When the issue and the note differ, the note rules: correct the issue.
 
 #### Verify before you brief
 
-Before any [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) (the [grill](../../grill/SKILL.md) skill), `triage` checks that the claim holds. For a bug, it reproduces it from the reporter's steps. For a PR, it checks out the branch and runs the relevant tests. Then it reports one of three results:
+Before any [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) (the [grill](../../grill/SKILL.md) skill), `triage` checks that the claim holds. For a bug, it reproduces it from the reporter's steps. For a PR, it checks out the branch and runs the tests that cover the diff. Then it reports one of three results:
 
 - Confirmed, with the code path.
 - Failed to reproduce.

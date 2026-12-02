@@ -6,7 +6,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 It never changes the code. The whole run produces a conversation and one HTML file in your OS temp directory. You do the refactor later, in a separate [session](https://www.aihero.dev/ai-coding-dictionary/session), through the normal build flow: the chosen candidate becomes a goal for the [Generation](../../playbooks/generation.md) playbook, whose build runs the Refactoring steps. This makes it a survey, not a refactoring tool, so you can run it on a codebase you are not ready to touch yet.
 
-Two filters stop the report from becoming generic cleanup advice. First, every candidate must pass the **deletion test**: if you removed this module, would its complexity move behind a smaller interface, or spread across the callers? Only the first case gets a card. Second, unless you point it at a specific area, it reads recent commit history first and focuses the scan on paths that change often. A deepening in code that nobody touches is a refactor that never pays back.
+Two filters stop the report from becoming generic advice. First, every candidate must pass the **deletion test**: if you removed this module, would its complexity move behind a smaller interface, or spread across the callers? Only the first case gets a card. Second, unless you point it at a specific area, it reads recent commit history first and focuses the scan on paths that change often. A deepening in code that nobody touches is a refactor that never pays back.
 
 This survey is _informed_ by the project's domain model and built on a shared design vocabulary:
 
@@ -20,7 +20,7 @@ It is not a step in the main build loop. You run it periodically to queue up mor
 | Situation | How it is used |
 | --- | --- |
 | Routine upkeep | Run it every few days, or when you have a spare moment, so the structure does not decay between features. |
-| Before a big build | Point it at the spec (the goal of the coming generation) and ask "how can we make this change easy?" This is the most effective prompt for it. |
+| Before a big build | Point it at the spec (the goal of the coming generation) and ask "how can we make this change easy?" This is the most effective request for it. |
 | Brownfield audit | Run it on a large, unstructured or [vibe-coded](https://www.aihero.dev/ai-coding-dictionary/vibe-coding) repo to find out what shape it is in. |
 | Legacy test work | Use it to find the missing seams before you write tests against untestable code. |
 
@@ -57,7 +57,7 @@ For each one, it proposes the deepening that fixes it. Each candidate is a card 
 
 Read the project's domain glossary and any decision records in the area you're touching first.
 
-Then spawn a sub-agent with a fresh context window to walk the codebase: a read-only `zen:zen-agent` per zen's [Subagents](../../SKILL.md#subagents) section (on Pi, the harness's delegation tool if it has one, otherwise do the walk yourself, per [pi-tools](../pi-tools.md)). Don't follow rigid heuristics; explore organically and note where you experience friction:
+Then spawn a sub-agent with a fresh context window to walk the codebase: a read-only `zen:zen-agent` per zen's [Subagents](../subagents.md) section (on Pi, the harness's delegation tool if it has one, otherwise do the walk yourself, per [pi-tools](../pi-tools.md)). Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, with an interface nearly as complex as the implementation?
@@ -129,13 +129,13 @@ The report loads Tailwind and Mermaid from CDNs, so it needs network access when
 
 Use one candidate per session. If you work through several in one conversation, the context window fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and take the decision into a generation's goal. Turn the rest into backlog notes (Matt's [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)) that you can pick up separately later. Put the chosen improvement into a goal instead of going straight to implementation. People ask this often, and Matt's skill itself documents no workflow for it; [What happens after you pick one](#4-what-happens-after-you-pick-one) is zen's.
 
-**How should I prompt it?**
+**What should I ask it?**
 
-Prompt it with the next thing you are building. If a big build is coming up, point it at the goal and ask "how can we make this change easy?" A run with no prompt looks for hot spots on its own. That is fine for routine upkeep, but a direction makes the report actionable.
+Ask it about the next thing you are building. If a big build is coming up, point it at the goal and ask "how can we make this change easy?" A run with no request looks for hot spots on its own. That is fine for routine upkeep, but a direction makes the report actionable.
 
 **Does it work on a large legacy codebase?**
 
-Partly. It works well on big existing codebases that lack consistent structure, and it is the recommended upkeep tool after any one-time structural setup. But users with out-of-control projects report it "helped a little but still doesn't seem to cut it." One developer with an eight-year-old legacy codebase reported that the model went in circles, though the same skill produces a clean graph on a tidy repo. There is no dedicated `/refactor` skill for that case yet; large or cross-cutting structural work belongs to the **figure-it-out** skill. If the codebase has no shared vocabulary, run [grill](../../../grill/SKILL.md) with docs (Matt's [grill-with-docs](https://aihero.dev/skills-grill-with-docs)) first to create one. That usually makes this survey's output much better.
+Partly. It works well on big existing codebases that lack consistent structure, and it is the recommended upkeep tool after any one-time structural setup. But users with out-of-control projects report it "helped a little but still doesn't seem to cut it." One developer with an eight-year-old legacy codebase reported that the model went in circles, though the same skill produces a clean graph on a well-structured repo. There is no dedicated `/refactor` skill for that case yet; large or cross-cutting structural work belongs to the **figure-it-out** skill. If the codebase has no shared vocabulary, run [grill](../../../grill/SKILL.md) with docs (Matt's [grill-with-docs](https://aihero.dev/skills-grill-with-docs)) first to create one. That usually makes this survey's output much better.
 
 **How is this different from architect?**
 

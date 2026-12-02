@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "bun test watch-pr",
+    "test": "bun test watch-pr generation",
     "typecheck": "tsc --project tsconfig.json"
   },
   "dependencies": {

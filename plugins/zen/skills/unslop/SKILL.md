@@ -5,9 +5,27 @@ description: Cut AI tells from any writing.
 
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Edit text to remove AI patterns, and hand back the rewritten text.
+
+## Before you start
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
+
+## Inputs
+
+- `Text`: the writing to edit, and its intended tone.
+
+## Procedure
+
+Follow [procedure](references/procedure.md) step by step.
+
+Gates: none, since the edit keeps the meaning.
+
+## Output
+
+The rewritten text, with its meaning preserved and the intended tone matched.
+
+## Rules
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 5. No vague attributions ("experts believe"). Name the source or delete.

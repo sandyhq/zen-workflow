@@ -31,7 +31,7 @@ Read the code, the brief and the goal first. What they leave open is the questio
 
 ### 2. Generate designs (parallel sub-agents)
 
-Spawn 3+ sub-agents simultaneously, per zen's [Subagents](../zen/SKILL.md#subagents) section (`zen:zen-agent`, `run_in_background: true`, all in one message, each kickoff opening with the `worker.md` line). Each must produce a **radically different** approach.
+Spawn 3+ sub-agents simultaneously, per zen's [Subagents](../zen/references/subagents.md) section (`zen:zen-agent`, `run_in_background: true`, all in one message, each brief opening with the `worker.md` line). Each must produce a **radically different** approach.
 
 ```
 Prompt template for each sub-agent:

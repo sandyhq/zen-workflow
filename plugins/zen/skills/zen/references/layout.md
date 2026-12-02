@@ -17,17 +17,17 @@ A generation is one goal on one branch, from the owner's yes to the merge. Its s
 
 `.work/` may hold other tools' files. Touch only the names above, and decide that a file is a generation's by its name and content, never by whether git ignores it.
 
-One worktree has one branch checked out, so it holds at most one generation. A delegate's branch made from the generation's branch carries `goal.md` read-only: its `Branch:` line names the owner of the file.
+One worktree has one branch checked out, so it holds at most one generation. A worker's branch made from the generation's branch carries `goal.md` read-only: its `Branch:` line names the owner of the file.
 
 ## Roles
 
 | Role | Works in | Writes | Never writes |
 |---|---|---|---|
 | lead | the generation's branch | `goal.md`, step ticks, receipts, lessons, the lineage file; pushes its branch and opens the PR | the merge |
-| delegate | its own worktree and branch | the code and docs its step names, local commits, its report as its last reply | `goal.md`, any push |
+| worker | its own worktree and branch | the code and docs its step names, local commits, its report as its last reply | `goal.md`, any push |
 | owner | the chat | the intent, the answers to the proposal and the result, the merge | anything else |
 
-A delegate that needs a change outside its files reports it as text in its last reply for the lead, and does not make it. A delegate without a shared `.git`, on another device or in the cloud, does only read-only or text steps, and its result goes in its last reply. Code steps go only to a delegate that shares the clone.
+A worker that needs a change outside its files reports it as text in its last reply for the lead, and does not make it. A worker without a shared `.git`, on another device or in the cloud, does only read-only or text steps, and its result goes in its last reply. Code steps go only to a worker that shares the clone.
 
 ## A project's knowledge: prescriptive and descriptive
 
@@ -44,6 +44,20 @@ A repository that already has its own homes for these keeps them; `docs/README.m
 **Descriptive pages.** A descriptive page says what is now. When a generation changes one, delete the sentences the change made false in the same edit, instead of appending a changelog line; what changed in a generation belongs in its lineage file. Update a page when an agent in the next session that does not know the change would work wrongly without it. When no page says what a part is for, write the page or leave none. An empty page stops the reader, while a missing one sends the reader to the code. When a page you load misses a fact or states one that no longer holds, say so in the result. When a page names a path that no longer exists, fix the reference in the branch or file a backlog note, and never fail a check on it. A test failure that depends on the environment, such as the OS or a runtime version, goes into the descriptive page for that environment. A fact worth its own topic gets a design page; a smaller one goes to the memory tier that fits it. A page past the size the repository sets for it gets a warning in the result, never an automatic edit. Split a prescriptive page that became a rulebook, and clean bloat in memory at the next close.
 
 **Records.** A decision record is never edited; a new decision supersedes it and links to it. Decision records live in `docs/decisions/`, or in a repository's own `docs/adr/` where it already keeps them; they are superseded, never deleted. Unless the repository defines its own sizes, size a decision by what it costs to undo. An easy-to-reverse, local decision is a line in the log. One that is expensive to change or affects others is an ADR. One that is hard to reverse or touches customers, contracts or money is an RFC and then an ADR. A record above the smallest size names the owner as its approver. When `lineage/` grows too long to read, fold old records into one page per epoch that keeps each goal, its result and its lessons; the originals stay in git. Copies of third-party sources stay outside the repository, in a cache folder; the repository holds the link and why it matters.
+
+## Work hierarchy
+
+| Level | In git |
+| --- | --- |
+| Project | the repository, with `docs/vision.md` when it has one |
+| Initiative | one goal in the vision, named by the `Initiative:` line of `goal.md`; optional |
+| Epic | one generation: one `goal.md`, one branch |
+| Story | `### S<n>` under `## Stories` in `goal.md`, with its Given/When/Then criteria |
+| Task | a plan step, with `— story: S<n>` and `— files:` |
+| Subtask | a checklist line under a plan step |
+| Not planned yet | `.work/backlog/<slug>.md`, with a `Type:` line for the level it would take |
+
+`generation.mjs tree` prints the levels as one tree. A tracker gets a one-way copy of the epic, its stories and its tasks (`generation.mjs publish`, the seed templates below); `generation.mjs drift` reports an issue edited there, and git is never written from the tracker.
 
 ## Issue tracker and domain docs
 

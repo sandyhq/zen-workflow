@@ -7,7 +7,7 @@ description: Run an extremely strict maintainability review for abstraction qual
 
 Use this skill for an unusually strict review focused on implementation quality, maintainability, abstraction quality, and codebase health.
 
-Above all, this skill should push the reviewer to be **ambitious** about code structure. Do not merely identify local cleanup opportunities. Actively search for "code judo" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.
+Above all, this skill should push the reviewer to be **ambitious** about code structure. Do not merely identify small local improvements. Actively search for "code judo" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.
 
 ## Core Prompt
 
@@ -62,9 +62,9 @@ Apply the baseline prompt above, plus these explicit review rules:
    - Prefer existing canonical utilities/helpers over bespoke one-offs.
    - Push code toward the right package, service, or module instead of normalizing architectural drift.
 
-7. **Treat unnecessary sequential orchestration and non-atomic updates as design smells when the cleaner structure is obvious.**
+7. **Treat unnecessary sequential orchestration and non-atomic updates as design smells when a cleaner structure exists.**
    - If independent work is serialized for no good reason, ask whether the flow should run in parallel instead.
-   - If related updates can leave state half-applied, push for a more atomic structure.
+   - If updates that belong together can leave state half-applied, push for a more atomic structure.
    - Do not over-index on micro-optimizations, but do flag avoidable orchestration complexity that makes the implementation more brittle.
 
 ## Primary Review Questions
@@ -126,7 +126,7 @@ When you identify a code-quality problem, prefer suggestions like:
 - Make type boundaries more explicit so the control flow gets simpler.
 - Move the logic to the package/module/layer that already owns the concept.
 - Parallelize independent work when that also simplifies the orchestration.
-- Restructure related updates into a more atomic flow when partial state would be harder to reason about.
+- Restructure updates that belong together into a more atomic flow when partial state would be harder to reason about.
 
 Do not be satisfied with "maybe rename this" feedback when the real issue is structural.
 Do not be satisfied with a merely cleaner version of the same messy idea if there is a plausible path to a much simpler idea.
@@ -181,13 +181,13 @@ Do not approve merely because behavior seems correct.
 The bar for approval is:
 
 - no clear structural regression
-- no obvious missed opportunity to make the implementation dramatically simpler when such a path is visible
+- no missed opportunity to make the implementation dramatically simpler when such a path is visible
 - no unjustified file-size explosion
-- no obvious spaghetti-growth from special-case branching
+- no spaghetti-growth from special-case branching
 - no obviously hacky or magical abstraction that makes the code harder to reason about
 - no unnecessary wrapper/cast/optionality churn obscuring the real design
 - no clear architecture-boundary leak or avoidable canonical-helper duplication
-- no missed opportunity for an obvious decomposition that would materially improve maintainability
+- no missed opportunity for a decomposition that would materially improve maintainability
 
 Treat these as presumptive blockers unless the author can justify them clearly:
 

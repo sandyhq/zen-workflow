@@ -1,7 +1,7 @@
 ---
 title: "7. Result and close"
 introduces: [result, close, lesson]
-uses: [task, check, promise, owner, proposal, yes, receipt, generation, lead, goal file, backlog note, memory, evidence, lineage file, plan step, review, model family]
+uses: [request, check, promise, owner, proposal, yes, receipt, generation, lead, goal file, backlog note, memory, evidence, lineage file, plan step, review, model family]
 previews: [/zen]
 ---
 
@@ -40,7 +40,7 @@ don't show that imported instructions obey zen's rules. Have a reviewer of anoth
 family read the fold ...
 ```
 
-A lesson ends in `— check: <command>`, or in `— no check:` with the reason. A lesson that repeats one already there goes through [`correct`](/reference/skills/correct), which turns a repeated mistake into a lint, a test or a structure.
+A lesson ends in `— check: <command>`, or in `— no check:` with the reason. A lesson that repeats one already there goes through [`correct`](../reference/skills/correct.md), which turns a repeated mistake into a lint, a test or a structure.
 
 ## The close
 
@@ -56,7 +56,7 @@ flowchart TD
   commit --> merge(["you merge"])
 ```
 
-After the close, the goal file is gone from the branch and the [lineage file](./4-where-state-lives.md) holds the record. The merge is yours.
+After the close, the goal file is gone from the branch and the [lineage file](./4-where-state-lives.md) holds the record. The merge waits for your yes.
 
 ## Stopping early
 

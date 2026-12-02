@@ -9,13 +9,13 @@ Investigation requests are read-only. They produce a cited explanation or a reco
 3. Produce the output (Overview / Key Concepts / How It Works / Where Things Live / Gotchas), or a recommendation with a tradeoffs table if the request is a decision between alternatives.
 4. Apply the **unslop** skill to the reply.
 
-No PR, no babysit, no `architect` unless the investigation precedes a code change. If it does, hand back to the user and re-route to Bug fix or Feature.
+No PR, no babysit, no `architect` unless the investigation precedes a code change. If it does, hand back to the owner and re-route to Bug fix or Feature.
 
 #### Research
 
-When the question's answer lies outside the working directory (a third-party API, a spec, a version claim), run this step in place of tracing the code. Investigation stays read-only: research writes no code, and the one file it writes is the cited note below. The kickoff brief of the research agent opens with the first line `Read <path>/worker.md before anything else.` (per zen's Non-negotiables), and says that the agent is already the subagent: it does the reading itself and starts no other agent.
+When the question's answer lies outside the working directory (a third-party API, a spec, a version claim), run this step in place of tracing the code. Investigation stays read-only: research writes no code, and the one file it writes is the cited note below. The brief of the research agent opens with the first line `Read <path>/worker.md before anything else.` (per zen's Non-negotiables), and says that the agent is already the subagent: it does the reading itself and starts no other agent.
 
-Spin up a **background agent** (per [Subagents](../SKILL.md#subagents); on Pi, the harness's delegation tool if it has one, per [pi-tools](../references/pi-tools.md)) to do the research, so you keep working while it reads. Start it with a fresh context window. Without a delegation tool, do the research yourself in sequence.
+Spin up a **background agent** (per [Subagents](../references/subagents.md); on Pi, the harness's delegation tool if it has one, per [pi-tools](../references/pi-tools.md)) to do the research, so you keep working while it reads. Start it with a fresh context window. Without a delegation tool, do the research yourself in sequence.
 
 Its job:
 
@@ -49,9 +49,9 @@ The line between `research` and `grill-with-docs` is the **shelf life of what co
 
 The reading runs as a **background agent**. You keep working while it follows each claim to its primary source, writes one Markdown file, and reports back. Research is legwork you delegate, not thinking you outsource. You get a document to grill, plan, or design against, and you still make the decision.
 
-Nothing stops the background agent from spawning another background agent of its own. This is the skill's best-documented problem. In zen the brief closes it: the kickoff says the research agent is already the subagent and does the reading itself, and delegation is one level deep, so a child cannot start chats of its own.
+Nothing stops the background agent from spawning another background agent of its own. This is the skill's best-documented problem. In zen the brief closes it: the brief says the research agent is already the subagent and does the reading itself, and delegation is one level deep, so a worker cannot start chats of its own.
 
-The repo decides where the file goes, not the skill. It follows whatever convention already exists for notes. If there is none, it picks a sensible place and tells you where. It writes one file per run. The delegate writes it in its own worktree and branch and reports the path in its last reply, and the lead brings it over ([layout](../references/layout.md#roles)).
+The repo decides where the file goes, not the skill. It follows whatever convention already exists for notes. If there is none, it picks a sensible place and tells you where. It writes one file per run. The worker writes it in its own worktree and branch and reports the path in its last reply, and the lead brings it over ([layout](../references/layout.md#roles)).
 
 ##### Common questions
 
@@ -83,7 +83,7 @@ The skill has no stopping criterion. This shows up as two complaints that look o
 
 **`/wayfinder` created research tickets. Do I resolve those myself?**
 
-No, it now fires them for you. In the unreleased changes since v1.1, a charting session spawns one `/research` subagent per research ticket and runs them in parallel. Each one records its findings on a throwaway `research/<name>` branch (local, since a delegate never pushes), with a [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer) from the ticket. Research tickets are the one exception to wayfinder's one-ticket-per-session rule, because they are [AFK](https://www.aihero.dev/ai-coding-dictionary/afk): nothing waits on you. One known problem: deleting the branch later breaks the context pointers in the tickets.
+No, it now fires them for you. In the unreleased changes since v1.1, a charting session spawns one `/research` subagent per research ticket and runs them in parallel. Each one records its findings on a throwaway `research/<name>` branch (local, since a worker never pushes), with a [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer) from the ticket. Research tickets are the one exception to wayfinder's one-ticket-per-session rule, because they are [AFK](https://www.aihero.dev/ai-coding-dictionary/afk): nothing waits on you. One known problem: deleting the branch later breaks the context pointers in the tickets.
 
 ##### It's working if
 

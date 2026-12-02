@@ -54,7 +54,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 - Keep words like "only" and "not" next to the word they change.
 - Break up long noun strings.
-- Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
+- Make every "it", "they", and "this" point at one thing. Never use "this" or "which" to point at a whole clause.
 - Don't drop verbs, or the small words that show structure, such as "that".
 - Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
 - Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.

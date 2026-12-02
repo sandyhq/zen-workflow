@@ -3,7 +3,7 @@
 
 An opt-in setup of the **typescript-best-practices** skill, from Matt Pocock's `setup-ts-deep-modules`. Run it only when the owner asks for it ("set up deep modules", "enforce package boundaries", `/setup-ts-deep-modules`): it adds a devDependency and a lint rule, so as planned work it goes through the [Generation](../../zen/playbooks/generation.md) playbook's proposal first.
 
-Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points** (the files at the package root), and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then proves the rules bite.
+Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points** (the files at the package root), and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then verifies the rules bite.
 
 For the vocabulary (deep module, interface, seam, depth), read the [architect](../../architect/SKILL.md#vocabulary) skill and use its language throughout.
 
@@ -36,7 +36,7 @@ Layering (which packages may depend on which) is a *different* concern and is le
 ### 1. Detect the environment
 
 - **Package manager**: `pnpm-lock.yaml` → pnpm, `yarn.lock` → yarn, `bun.lockb` → bun, else npm. Use it for every command below (`pnpm`/`yarn`/`npm run`/`bunx`).
-- **Packages root**: if `src/` exists use `src/packages`, else `packages`. If the repo already has a different obvious convention, settle the choice with the owner in the proposal, not mid-build.
+- **Packages root**: if `src/` exists use `src/packages`, else `packages`. If the repo already has a different convention, settle the choice with the owner in the proposal, not mid-build.
 - **Existing config**: check for a `.dependency-cruiser.*` file. If one exists, do **not** overwrite it: merge the four rules and the options in, and tell the owner in the result what you added.
 
 **Done when:** package manager, packages root, and existing-config status are all known.
@@ -73,7 +73,7 @@ Tell the owner this is a starter template to copy or delete.
 
 **Done when:** the example package exists, exposes its behaviour through a root entry point, and hides `impl` in a subfolder.
 
-### 6. Prove the rules bite
+### 6. Verify the rules bite
 
 This is the completion criterion for the whole skill: a config that doesn't fail on a violation is worthless (the **principle-prove-it-works** skill).
 

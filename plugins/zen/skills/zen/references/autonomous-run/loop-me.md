@@ -16,8 +16,8 @@ A shared language, reached for only when a workflow calls for it: never a checkl
 
 - **Trigger**: what fires each run, an **event** (a new email, a new issue) or a **schedule** (every morning). Event-triggering is usually the more efficient.
 - **Checkpoint**: a human-in-the-loop point where the owner is asked to verify or decide. Some workflows have none and run autonomously; some use no AI at all.
-- **Push right**: defer the checkpoint as far as it will go. Do maximal work before involving the human, so they are asked once, late, with everything prepared.
-- **Brief**: what a checkpoint presents, a tight, decision-ready summary (what was produced, why, and a link down to the asset itself), never the raw output. The owner reads a brief, not a draft. Speed of review is imperative.
+- **Push right**: defer the checkpoint as far as it will go. Do maximal work before involving the owner, so he is asked once, late, with everything prepared.
+- **Summary**: what a checkpoint presents, tight and decision-ready (what was produced, why, and a link down to the asset itself), never the raw output. The owner reads a summary, not a draft. Speed of review is imperative.
 
 ## Definition of done
 

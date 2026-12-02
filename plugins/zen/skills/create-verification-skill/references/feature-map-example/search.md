@@ -42,4 +42,4 @@ Preconditions:
 - Results update after a short debounce. Wait for the results list or empty status, not a fixed sleep.
 - Archived notes are excluded unless the user enables `Include archived`.
 - The CLI defaults to human-readable output. Use `--format json` for stable assertions.
-- Opening a result changes browser state. Reopen search before proving another query.
+- Opening a result changes browser state. Reopen search before verifying another query.

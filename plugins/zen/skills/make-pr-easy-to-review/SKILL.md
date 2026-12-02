@@ -1,6 +1,6 @@
 ---
 name: make-pr-easy-to-review
-description: Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
+description: Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "clean up commits", or "annotate the diff".
 ---
 
 # Make PR Easy to Review
@@ -9,15 +9,15 @@ Prepare a PR so a reviewer can quickly understand the intent, important files, a
 
 ## Workflow
 
-1. Resolve the target PR from the user-provided URL or current branch.
+1. Resolve the target PR from the owner-provided URL or current branch.
 2. Inspect commits, diff size, changed paths, generated files, and PR description.
 3. Identify reviewability issues: noisy commits, stale description, unrelated changes, mixed mechanical and logic changes, missing tests, or unclear reviewer entry points.
 4. Propose a plan before rewriting history or force-pushing.
 5. Apply safe improvements, then verify the tree or diff still matches the intended code.
 
-## History Cleanup
+## History Rewrite
 
-Only rewrite history when the user asks for it or agrees to the plan. Before rewriting:
+Only rewrite history when the owner asks for it or agrees to the plan. Before rewriting:
 
 ```bash
 gh pr view <PR> --json title,headRefName,baseRefName,state,commits
@@ -54,6 +54,6 @@ When code behavior should stay untouched, prefer PR description and review notes
 
 ## Guardrails
 
-- Never hide meaningful behavior changes inside "cleanup".
-- Do not bypass hooks unless the user explicitly asks.
+- Never hide meaningful behavior changes inside "mechanical" commits.
+- Do not bypass hooks unless the owner explicitly asks.
 - If the PR is too large to make reviewable with notes, recommend splitting instead of polishing around the problem.

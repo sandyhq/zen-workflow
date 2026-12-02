@@ -12,7 +12,7 @@ Wayfinder is **planning** by default: each ticket resolves a decision, and the m
 
 #### Refer by name
 
-Every map and ticket is an issue (a backlog note, or the tracker issue that mirrors it), so it has a **name**: its title. In everything the human reads (narration, the map's Decisions-so-far), refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don't vanish; a name wraps its link, but they ride _inside_ the name, never stand in for it.
+Every map and ticket is an issue (a backlog note, or the tracker issue that mirrors it), so it has a **name**: its title. In everything the owner reads (narration, the map's Decisions-so-far), refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don't vanish; a name wraps its link, but they ride _inside_ the name, never stand in for it.
 
 #### The Map
 
@@ -20,7 +20,7 @@ The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
-**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific** in Matt's skill. In zen they live in the committed notes under `.work/backlog/`, and a tracker only mirrors them ([layout](../references/layout.md#issue-tracker-and-domain-docs)). The issue tracker should have been provided to you. If not and the owner wants a mirror, tell the user to run `/zen-setup` (Matt's `/setup-matt-pocock-skills`), zen's tracker-mirror setup. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker: in zen that is `.work/backlog/`.
+**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific** in Matt's skill. In zen they live in the committed notes under `.work/backlog/`, and a tracker only mirrors them ([layout](../references/layout.md#issue-tracker-and-domain-docs)). The issue tracker should have been provided to you. If not and the owner wants a mirror, tell the owner to run `/zen-setup` (Matt's `/setup-matt-pocock-skills`), zen's tracker-mirror setup. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker: in zen that is `.work/backlog/`.
 
 ##### The map body
 
@@ -64,18 +64,18 @@ Each ticket carries a `wayfinder:<type>` label, one of `research`, `prototype`, 
 
 A session **claims** a ticket by committing the `Claimed by:` line in its child note, naming the dev driving the map, **first**, before any work, so concurrent sessions skip it. Then the mirror assigns the issue to that dev. In Matt's skill that assignee _is_ the claim; in zen the committed line is: an open note with no `Claimed by:` line is unclaimed, whatever the tracker shows.
 
-Blocking is the child note's `Blocked by:` line, and the frontier is computed from the committed notes, never from tracker state. On the mirror, blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
+Blocking is the child note's `Blocked by:` line, and the frontier is computed from the committed notes, never from tracker state. On the mirror, blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the owner sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
 
 The answer isn't part of the body; it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the note (and its mirror issue), not pasted in.
 
 #### Ticket Types
 
-Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
+Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for that human's side of it (a grilling agent that answers its own questions has broken this).
 
 - **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that calls the Skill tool with "research" (in zen, it runs the research step of the [Investigation](investigation.md) playbook). Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to (an outline, a rough take, a stub, or UI/logic code) by running the [Prototype](prototype.md) playbook. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
 - **Grilling** (HITL): Conversation. The default case. Always call the Skill tool twice (in zen, read the [grill](../../grill/SKILL.md) and [domain-modeling](../../domain-modeling/SKILL.md) skills by path), for "grilling" and "domain-modeling".
-- **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
+- **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the owner a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
 
 #### Fog of war
 
@@ -104,22 +104,22 @@ Two modes. Either way, **never resolve more than one ticket per session**, with 
 
 ##### Chart the map
 
-User invokes with a loose idea.
+The owner invokes with a loose idea.
 
 1. **Name the destination.** Read the [grill](../../grill/SKILL.md) and [domain-modeling](../../domain-modeling/SKILL.md) skills by path, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
+2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the owner how they'd like to proceed.
 3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the tickets you can specify now** as child notes of the map and commit them; a note has its slug from the start, so its `Blocked by:` lines can name it at once. On a mirror, create the child issues, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent (zen delegation, per [Subagents](../SKILL.md#subagents), in its own worktree) with a fresh context window that runs the research step of [Investigation](investigation.md) to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Open no PR: it is never merged. A delegate never pushes ([layout](../references/layout.md#roles)), so the branch stays local unless the owner says to push it, and the context pointer names the branch and its commit.
+5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent (zen delegation, per [Subagents](../references/subagents.md), in its own worktree) with a fresh context window that runs the research step of [Investigation](investigation.md) to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Open no PR: it is never merged. A worker never pushes ([layout](../references/layout.md#roles)), so the branch stays local unless the owner says to push it, and the context pointer names the branch and its commit.
 6. Stop: charting is one session's work; it hand-resolves nothing.
 
 ##### Work through the map
 
-User invokes with a map (URL, number, or backlog slug); a URL or number resolves to the backlog note it mirrors. A ticket is **optional**: without one, you pick the next decision, not the user.
+The owner invokes with a map (URL, number, or backlog slug); a URL or number resolves to the backlog note it mirrors. A ticket is **optional**: without one, you pick the next decision, not the owner.
 
 1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: commit your `Claimed by:` line in its note before any work, then assign it to yourself on the mirror.
-3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)); in zen that is the note's `Type:` line, which the label mirrors. Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; read whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice (read the [grill](../../grill/SKILL.md) and [domain-modeling](../../domain-modeling/SKILL.md) skills), for "grilling" and "domain-modeling".
+2. Choose the ticket. If the owner named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: commit your `Claimed by:` line in its note before any work, then assign it to yourself on the mirror.
+3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)); in zen that is the note's `Type:` line, which the label mirrors. Read the label, not just the body: the body never states the type. **Zoom**: fetch the full body of any linked or closed ticket on demand; read whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice (read the [grill](../../grill/SKILL.md) and [domain-modeling](../../domain-modeling/SKILL.md) skills), for "grilling" and "domain-modeling".
 4. Record the resolution in git first: write the answer under `## Answer` in the child note, **close** the note there with a `Closed: <YYYY-MM-DD>` line under its title, and **append a context pointer** to the map's Decisions-so-far that links the note. Commit. Then mirror it: post the answer as a **resolution comment** and **close** the issue.
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 

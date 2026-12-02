@@ -86,4 +86,4 @@ This will run through the new pre-commit hooks: a good smoke test that everythin
 - Husky v9+ doesn't need shebangs in hook files
 - `prettier --ignore-unknown` skips files Prettier can't parse (images, etc.)
 - The pre-commit runs lint-staged first (fast, staged-only), then full typecheck and tests
-- The same checks run in CI, so a hook skipped locally still fails there (the **Fix and prove** rule of [correct](../SKILL.md)).
+- The same checks run in CI, so a hook skipped locally still fails there (the **Fix and verify** rule of [correct](../SKILL.md)).

@@ -16,7 +16,7 @@
   },
   {
     "section": "Learn",
-    "title": "1. Tasks and checks",
+    "title": "1. Requests and checks",
     "path": "/learn/1-tasks-and-checks"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
     "section": "Learn",
-    "title": "6. Delegates and reviews",
+    "title": "6. Workers and reviews",
     "path": "/learn/6-delegates-and-reviews"
   },
   {
@@ -93,6 +93,11 @@
     "section": "Guides",
     "title": "Choose the right skill",
     "path": "/guides/choose-the-right-skill"
+  },
+  {
+    "section": "Guides",
+    "title": "Choose scope and assurance",
+    "path": "/guides/choose-scope-and-assurance"
   },
   {
     "section": "Guides",

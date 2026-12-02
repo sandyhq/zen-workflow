@@ -8,7 +8,7 @@ zen is a set of agent skills for [Claude Code](./quickstart/claude-code.md) and 
 
 ## Three claims
 
-1. **Done means a check passed on a clean checkout, not that it builds.** Every goal lists promises, and each promise names the command that proves it. A run that cannot show the command's output is not finished.
+1. **Done means a check passed on a clean checkout, not that it builds.** Every goal lists promises, and each promise names the command that verifies it. A run that cannot show the command's output is not finished.
 2. **You say yes twice per goal: to the proposal, and to the result.** Everything between the two yeses runs without you. The state lives in git, so any session, on any machine, picks the work up where it stopped.
 3. **Another model family reviews the work, and instructions get a cold trial against an answer key.** A reviewer from a different family finds what the author's family cannot see. A fresh agent that reads only the instructions must answer a key of questions before they ship.
 

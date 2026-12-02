@@ -1,25 +1,25 @@
 ### Multi-phase or multi-PR plan
 
-Resolve the driver skill through [zen's Non-negotiables](../SKILL.md#non-negotiables).
+Resolve the driver skill through [zen's Non-negotiables](../references/procedure.md#non-negotiables).
 
-**You own the plan, not the code. The plan is a checklist an owner runs box by box and the operator audits from the evidence.** The plan is the deliverable. Do not implement.
+**You own the plan, not the code. The plan is a checklist a worker runs box by box and the owner audits from the evidence.** The plan is the deliverable. Do not implement.
 
-1. When the change is one or two files with an obvious approach, skip the plan. Say so and stop.
-2. Settle open questions by prototype before you write, per `playbooks/prototype.md`. Ask the operator only about a product or preference call that no run can settle. Gather context first: work from whatever is already in the conversation context, the spec in `goal.md` ([the spec](../references/goal-template.md#the-spec)) or a PRD. If the operator passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. If you have not already explored the codebase, do so to understand the current state of the code, its architecture, existing patterns, and integration layers. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching. Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
+1. When the change is one or two files with no open choice of approach, skip the plan. Say so and stop.
+2. Settle open questions by prototype before you write, per `playbooks/prototype.md`. Ask the owner only about a product or preference call that no run can settle. Gather context first: work from whatever is already in the conversation context, the spec in `goal.md` ([the spec](../references/goal-template.md#the-spec)) or a PRD. If the owner passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. If you have not already explored the codebase, do so to understand the current state of the code, its architecture, existing patterns, and integration layers. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching. Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
 3. Write the plan file. Open with what changes, the PR ids in landing order, and the dependency graph, which says which PRs are independent and branch from trunk, which wait for which, and the files each may touch. Then one section per PR. One PR is one change with its own evidence (the **sequence-verifiable-units** principle skill). Slice the PRs as [tracer bullets](#vertical-slices), and give each its [blocking edges](#blocking-edges). Put the [durable decisions](#durable-decisions) in the plan header. Each section has checkboxes for what it depends on, the files it edits, the one change it builds, the result you see, and its verification.
-4. Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Each live box drives the real surface through the driver skill, in its own worktree, with a concrete scenario and a pass predicate. The perf box names the metric, the probe, the trunk baseline measured first, and the number that fails. A PR that changes an interaction waits for the operator's review before merge.
-5. Hand back the plan path and stop. Execution starts on the operator's explicit go. The hand-back is the quiz: present the proposed breakdown as a numbered list. For each ticket, show:
+4. Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Each live box drives the real surface through the driver skill, in its own worktree, with a concrete scenario and a pass predicate. The perf box names the metric, the probe, the trunk baseline measured first, and the number that fails. A PR that changes an interaction waits for the owner's review before merge.
+5. Hand back the plan path and stop. Execution starts on the owner's explicit go. The hand-back is the quiz: present the proposed breakdown as a numbered list. For each ticket, show:
    - **Title**: short descriptive name
    - **Blocked by**: which other tickets (if any) must complete first
    - **What it delivers**: the end-to-end behaviour this ticket makes work
    - **User stories covered**: which user stories this addresses (if the source material has them)
 
-   Ask the operator, in the same message:
+   Ask the owner, in the same message:
    - Does the granularity feel right? (too coarse / too fine)
    - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
    - Should any tickets be merged or split further?
 
-   Iterate until the operator approves the breakdown; nothing reaches the tracker until then. Inside a generation this is the proposal, sent once ([Generation step 3](generation.md)). Then [publish](#publishing) the approved tickets.
+   Iterate until the owner approves the breakdown; nothing reaches the tracker until then. Inside a generation this is the proposal, sent once ([Generation step 3](generation.md)). Then [publish](#publishing) the approved tickets.
 
 #### Vertical slices
 
@@ -32,14 +32,14 @@ Break the plan into **tracer bullet** issues (tickets), following the **Vertical
 - Each slice is sized to fit in a single fresh context window
 - Prefer many thin slices over few thick ones
 - Any prefactoring should be done first
-- Do NOT include specific file names, function names, or implementation details that are likely to change as later phases are built in what a ticket delivers; the files each PR may touch stay in the dependency graph (step 3), so delegates do not collide
+- Do NOT include specific file names, function names, or implementation details that are likely to change as later phases are built in what a ticket delivers; the files each PR may touch stay in the dependency graph (step 3), so workers do not collide
 - DO include durable decisions: route paths, schema shapes, data model names
 
-This is what makes the playbook different from the obvious way to split work, which is to cut one layer at a time and integrate at the end. A **horizontal** slice ships one layer of the change. Nothing works until every layer has landed, and each ticket's acceptance criteria have to reach into work that another ticket owns. A **vertical** slice (the tracer bullet) ships one thin path through all the layers at once, so it is verifiable alone and owns everything it grades. It sizes each ticket to fit in a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), because a [session](https://www.aihero.dev/ai-coding-dictionary/session) that has never seen your spec will pick the ticket up.
+This is what makes the playbook different from the common way to split work, which is to cut one layer at a time and integrate at the end. A **horizontal** slice ships one layer of the change. Nothing works until every layer has landed, and each ticket's acceptance criteria have to reach into work that another ticket owns. A **vertical** slice (the tracer bullet) ships one thin path through all the layers at once, so it is verifiable alone and owns everything it grades. It sizes each ticket to fit in a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), because a [session](https://www.aihero.dev/ai-coding-dictionary/session) that has never seen your spec will pick the ticket up.
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-Two things happen before anything is published. Look for prefactoring (the principle "make the change easy, then make the easy change") and order that work first. Then present the breakdown as a numbered list and quiz the operator on it (step 5): is the granularity right, are the blocking edges real, should anything merge or split. Nothing reaches the tracker until you approve, and that quiz is the place to push back.
+Two things happen before anything is published. Look for prefactoring (the principle "make the change easy, then make the easy change") and order that work first. Then present the breakdown as a numbered list and quiz the owner on it (step 5): is the granularity right, are the blocking edges real, should anything merge or split. Nothing reaches the tracker until you approve, and that quiz is the place to push back.
 
 #### Blocking edges
 
@@ -74,7 +74,7 @@ Identify durable architectural decisions. Before slicing, identify high-level de
 - Authentication / authorization approach
 - Third-party service boundaries
 
-These go in the plan header so every phase can reference them. In a generation they are the spec's Implementation Decisions. When the source is a PRD, the PRD should already be in the conversation. If it isn't, ask the operator to paste it or point you to the file.
+These go in the plan header so every phase can reference them. In a generation they are the spec's Implementation Decisions. When the source is a PRD, the PRD should already be in the conversation. If it isn't, ask the owner to paste it or point you to the file.
 
 #### Parallel or sequential
 
@@ -89,6 +89,8 @@ Publish the approved tickets. In zen the tickets are plan steps in `goal.md` or 
 
 - **Local files** → the plan file, or one file per ticket under `.work/backlog/` (`.scratch/<feature-slug>/issues/<NN>-<slug>.md` where the repo uses Matt's layout), numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file. A sequential plan instead goes in one plan file: write one sequential `plan.md` in the repo root, all phases in order, using the plan-file template below. Or write the plan as a Markdown file named after the feature (e.g. `./plans/user-onboarding.md`): output is a Markdown file in `./plans/`; create `./plans/` if it doesn't exist. A repository with a home of its own for plans keeps it.
 - **A real issue tracker (GitHub, Linear, …)** → for each approved slice, publish a new issue to the issue tracker using the **Issue body template** (the tracker issue below): one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation): where the tracker supports it, link each slice to its parent as a native **sub-issue** and wire each blocker as a native **blocking edge** (mechanics in the issue-tracker doc); the `## Parent` and `## Blocked by` body sections are the fallback otherwise. Label each ticket by the one rule above (Matt's skill applies the `ready-for-agent` triage label unless instructed otherwise). For a sequential plan, create **one parent issue** for the whole plan, then **one sub-issue per phase, in order**. Use the platform's native sub-issue / child-issue relationship if it supports one; otherwise create sequential issues and set each phase's "Blocked by" to the previous phase. Use the issue template below for the parent and each phase.
+
+In a generation, `generation.mjs publish <github|gitlab> --repo <owner/name>` builds this mirror from `goal.md`, after `--dry-run` shows the owner its script and target and the owner says yes to publishing ([GitHub](../references/tracker/issue-tracker-github.md#mirror-a-generation), [GitLab](../references/tracker/issue-tracker-gitlab.md#mirror-a-generation)).
 
 Do NOT close or modify any parent issue.
 
@@ -194,7 +196,7 @@ This was reported across a dozen runs and several models, [most fully in issue #
 This is the same kind of problem, [reported in issue #513](https://github.com/mattpocock/skills/issues/513), where the agent even stated that GitHub has no native blocking relationship at all. It does: `gh issue create --blocked-by 12,15`. Because tickets publish blockers first, their numbers are always available at creation time. The body text is meant to be the fallback for trackers with no native edge, not the default. The ticket template now omits `## Blocked by` when the edges are native.
 
 **Where do the local tickets go? Matt's v1.1 notes said a root-level `tickets.md`.**
-They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket, in dependency order, matching the layout the local tracker template already described. The `NN` prefix is a real ticket ID, so a delegate's brief can say "ticket 03" instead of retyping a long title. Inside a generation, the plan steps of `goal.md` are written only by the lead (see [Layout](../references/layout.md#roles)), so no two agents share that file.
+They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket, in dependency order, matching the layout the local tracker template already described. The `NN` prefix is a real ticket ID, so a worker's brief can say "ticket 03" instead of retyping a long title. Inside a generation, the plan steps of `goal.md` are written only by the lead (see [Layout](../references/layout.md#roles)), so no two agents share that file.
 
 **It kept truncating when it tried to read my spec.**
 A very large spec can outgrow what a tracker issue serves back cleanly. In zen the spec is `goal.md` in git, so read it there. Without a local copy to fall back on, the agent spends [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) fetching chunks again and never reaches the end. Don't [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) or [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) between writing the spec and slicing it. Run them in the same context window and the agent never has to fetch the spec back.
@@ -203,12 +205,12 @@ A very large spec can outgrow what a tracker issue serves back cleanly. In zen t
 The template asks for criteria and says nothing about whether they can fail, so this happens. Three shapes recur: a criterion already true at the base commit, a criterion that only work in another ticket can satisfy, and one that restates the request rather than deriving from the artifact. Vertical slicing prevents most of it, because a slice that delivers new behaviour fails at the base commit by construction. The check is still worth doing by hand, as Generation step 2 does for each promise. For each criterion, name the observation that would show it false, and confirm it fails at the commit the implementer starts from.
 
 **The tickets are published. How do I actually run them?**
-The skill stops at the artifact, and there is no auto-dispatch mode outside a generation. Inside a generation, the lead runs the frontier: [Generation step 4](generation.md) gives each unblocked step to a fresh delegate per the [Feature playbook](feature.md#the-frontier). Outside one, dispatch is manual: look at the board, count the tickets with no open blockers, and open that many agent sessions. Give each ticket a fresh context, and clear between them. An implementer ([implement](https://aihero.dev/skills-implement)) does not reliably close or check off the ticket when it finishes, on GitHub or in local markdown, so you, the lead, update the ticket's state yourself: it ticks the plan step after its verification ran, and closes the mirrored issue.
+The skill stops at the artifact, and there is no auto-dispatch mode outside a generation. Inside a generation, the lead runs the frontier: [Generation step 4](generation.md) gives each unblocked step to a fresh worker per the [Feature playbook](feature.md#the-frontier). Outside one, dispatch is manual: look at the board, count the tickets with no open blockers, and open that many agent sessions. Give each ticket a fresh context, and clear between them. An implementer ([implement](https://aihero.dev/skills-implement)) does not reliably close or check off the ticket when it finishes, on GitHub or in local markdown, so you, the lead, update the ticket's state yourself: it ticks the plan step after its verification ran, and closes the mirrored issue.
 
 #### It's working if
 
 - Every ticket has an answer to "what can I demo when this is done?", and the answer is behaviour, not a layer.
-- The list comes back to the operator numbered, with a "Blocked by" line on each, before anything is published.
+- The list comes back to the owner numbered, with a "Blocked by" line on each, before anything is published.
 - The ticket at the top has no blockers and can be started immediately.
 - Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
 - Each ticket reads like something a fresh session could finish without you in the room.
@@ -222,6 +224,6 @@ Slicing is a step in the main build chain:
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Upstream is [the spec](../references/goal-template.md#the-spec) ([to-spec](https://aihero.dev/skills-to-spec)), which hands it a settled spec to slice against. Keep both in one context window, with no clear between them. Downstream is the [Feature](feature.md) playbook ([implement](https://aihero.dev/skills-implement)), which builds one ticket per fresh session (a delegate), driving **tdd** ([tdd](https://aihero.dev/skills-tdd)) for the tests and closing with review (**thermos**, [code-review](https://aihero.dev/skills-code-review)). [Running the frontier](feature.md#the-frontier) ([implement-spec](https://aihero.dev/skills-implement-spec)) is the other way down. It reads the same blocking edges as a task graph and builds every ready ticket in parallel on one integration branch. When you're unsure which skill or flow fits, **zen-help** routes you.
+Upstream is [the spec](../references/goal-template.md#the-spec) ([to-spec](https://aihero.dev/skills-to-spec)), which hands it a settled spec to slice against. Keep both in one context window, with no clear between them. Downstream is the [Feature](feature.md) playbook ([implement](https://aihero.dev/skills-implement)), which builds one ticket per fresh session (a worker), driving **tdd** ([tdd](https://aihero.dev/skills-tdd)) for the tests and closing with review (**thermos**, [code-review](https://aihero.dev/skills-code-review)). [Running the frontier](feature.md#the-frontier) ([implement-spec](https://aihero.dev/skills-implement-spec)) is the other way down. It reads the same blocking edges as a task graph and builds every ready ticket in parallel on one integration branch. When you're unsure which skill or flow fits, **zen-help** routes you.
 
 **Reply:** the plan path, the PR ids with their dependencies and the review-gated set, and what stays unproven.

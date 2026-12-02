@@ -63,7 +63,7 @@ An issue can only move along these transitions. The owner can override any state
 
 ## Invocation
 
-The owner invokes `/github-triage` then describes what they want in natural language. The skill interprets the request and takes the appropriate action.
+The owner invokes `/github-triage` then describes what he wants in natural language. The skill interprets the request and takes that action.
 
 Example requests:
 
@@ -95,7 +95,7 @@ Before presenting anything to the owner:
 
 - Read the full issue: body, all comments, all labels, who reported it, when
 - If there are prior triage notes comments (from previous sessions), parse them to understand what has already been established
-- Explore the codebase to build context — understand the domain, relevant interfaces, and existing behavior related to the issue. Before exploring, follow the domain-awareness reading of the [domain-modeling](../../../domain-modeling/SKILL.md) skill (the successor of ../grill-with-docs (the [grill](../../../grill/SKILL.md) skill with domain-modeling)/DOMAIN-AWARENESS.md).
+- Explore the codebase to build context — understand the domain, the interfaces and existing behavior the issue touches. Before exploring, follow the domain-awareness reading of the [domain-modeling](../../../domain-modeling/SKILL.md) skill (the successor of ../grill-with-docs (the [grill](../../../grill/SKILL.md) skill with domain-modeling)/DOMAIN-AWARENESS.md).
 - Read `.out-of-scope/*.md` files and check if this issue matches or is similar to a previously rejected concept
 
 ### Step 2: Present a recommendation
@@ -105,7 +105,7 @@ Tell the owner:
 - **Category recommendation:** bug or enhancement, with reasoning
 - **State recommendation:** where this issue should go, with reasoning
 - If it matches a prior out-of-scope rejection, surface that: "This is similar to `.out-of-scope/concept-name.md` — we rejected this before because X. Do you still feel the same way?"
-- A brief summary of what you found in the codebase that's relevant
+- A brief summary of what you found in the codebase that bears on the issue
 
 Then wait for the owner's direction. They may:
 
@@ -119,7 +119,7 @@ Then wait for the owner's direction. They may:
 If the issue is categorized as a bug, attempt to reproduce it before starting a `/grill docs` (Matt's /grill-with-docs) session. This will vary by codebase, but do your best:
 
 - Read the reporter's reproduction steps (if provided)
-- Explore the codebase to understand the relevant code paths
+- Explore the codebase to understand the code paths the bug runs through
 - Try to reproduce the bug: run tests, execute commands, or trace the logic to confirm the reported behavior
 - If reproduction succeeds, report what you found to the owner — include the specific behavior you observed and where in the code it originates
 - If reproduction fails, report that too — the bug may be environment-specific, already fixed, or the report may be inaccurate
@@ -127,7 +127,7 @@ If the issue is categorized as a bug, attempt to reproduce it before starting a 
 
 The reproduction attempt informs the `/grill docs` (Matt's /grill-with-docs) session and the agent brief. A confirmed reproduction with a known code path makes for a much stronger brief.
 
-### Step 4: `/grill docs` (Matt's /grill-with-docs) session (if needed)
+### Step 4: `/grill docs` (Matt's /grill-with-docs) session (if the issue is not ready for an agent)
 
 If the issue needs to be fleshed out before it's ready for an agent, interview the owner to build a complete specification. Use the `/grill docs` (Matt's /grill-with-docs) skill.
 

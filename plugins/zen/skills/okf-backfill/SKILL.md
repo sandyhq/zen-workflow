@@ -25,7 +25,7 @@ It runs on any agent harness. Three things are resolved by the agent that runs i
 
 - **`SKILL_DIR`**: the directory that holds this `SKILL.md` (the path you loaded it from).
   Set it once: `SKILL_DIR=/absolute/path/to/this/skill`.
-- **Workers**: the two roles of the replay are briefs in `${SKILL_DIR}/agents/`
+- The replay's two [workers](../zen/references/glossary.md#people) have their briefs in `${SKILL_DIR}/agents/`
   (`event-analyzer.md`, `bundle-weaver.md`). Run them with whatever your harness offers for
   delegation; see "Running the workers" in §2. No named agent type or plugin is required.
 - **Python**: commands are written with `uv run`; `python3` works the same when PyYAML is
@@ -108,7 +108,7 @@ Launch event-analyzer workers (brief: `${SKILL_DIR}/agents/event-analyzer.md`) f
 events (those without `skip` field), in waves of 4 to 10 (see the cost note in §5). Each analyzer
 receives its event ids, the `events.jsonl` path, the repo path, the output directory and the
 emitter path, and:
-- Fetches its own event JSON with `jq` (the orchestrator dispatches ids, never content)
+- Fetches its own event JSON with `jq` (the lead dispatches ids, never content)
 - Reads git evidence only through the capped diff emitter (§6); session events need no other call
 - Writes `analyses/<event-id>.md` (event id with `:` sanitized to `-`) to scratchpad, with a
   `truncated` flag copied from the emitter's last line
@@ -148,11 +148,11 @@ Phase 2 restarts from `last_id` in the cursor.
 A worker is a fresh agent context that gets one brief as its instructions and a short task
 message with its inputs. Pick the first option your harness has:
 
-1. **Subagents.** Any delegation tool that starts a child agent with a prompt (a
+1. **Subagents.** Any delegation tool that starts a worker with a task message (a
    subagent, task or child-chat tool, or a headless run of the harness's own CLI). The
-   prompt is: "Read `<SKILL_DIR>/agents/<role>.md` and follow it exactly", followed by the
+   task message is: "Read `<SKILL_DIR>/agents/<role>.md` and follow it exactly", followed by the
    inputs the brief lists (event ids, `events`, `repo`, `out`, `emitter`, live-id list). Send
-   the path, not the brief's text, so the brief never enters the orchestrator's context.
+   the path, not the brief's text, so the brief never enters the lead's context.
    Workers need a shell and file read/write in the repository and the scratchpad.
 2. **No delegation at all.** Do the roles yourself, in order: read the analyzer brief, write
    every analysis to `analyses/`, then read the weaver brief and fold. The context-hygiene
@@ -175,10 +175,10 @@ a candidate taxonomy of concepts (skills, integrations, decisions, etc.). This p
 no events are lost comes from the deterministic coverage check in Finalize (§5), not from
 priming; analyses without candidate names still flow to the weaver.
 
-### Context hygiene (orchestrator)
+### Context hygiene (lead)
 
-The orchestrator handles ids and counts, never content. Events, analyses and diffs are read by
-the agents; the orchestrator reads:
+The lead handles ids and counts, never content. Events, analyses and diffs are read by
+the agents; the lead reads:
 
 ```bash
 wc -l events.jsonl                                   # total events
@@ -186,7 +186,7 @@ jq -r 'select(.skip==null) | .id' events.jsonl       # live ids to dispatch
 ls analyses | wc -l                                  # analyses written
 ```
 
-Never `cat events.jsonl` or open an analysis from the orchestrator: whatever enters its context
+Never `cat events.jsonl` or open an analysis from the lead: whatever enters its context
 is billed at the frontier rate on every following turn, and the routing exists to prevent that.
 
 ### Finalize: validate and clean up

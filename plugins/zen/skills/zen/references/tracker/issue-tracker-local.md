@@ -2,6 +2,8 @@
 
 Issues and specs for this repo live as markdown files in `.scratch/`.
 
+In zen the tickets are `.work/goal.md` (the epic, its stories and tasks) and `.work/backlog/` (not planned yet); `generation.mjs tree` prints them as one tree ([Layout](../layout.md#work-hierarchy)).
+
 ## Conventions
 
 - One feature per directory: `.scratch/<feature-slug>/`

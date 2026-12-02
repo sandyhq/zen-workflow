@@ -1,4 +1,4 @@
-# Prompts worth copying
+# Requests worth copying
 
 Swap in the real paths, skills, and done checks. Informal wording works.
 

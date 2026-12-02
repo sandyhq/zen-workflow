@@ -1,7 +1,7 @@
 ---
 title: "8. The layers"
 introduces: [/zen, playbook, principle, reference, script]
-uses: [task, check, promise, owner, proposal, yes, receipt, generation, lead, goal file, backlog note, memory, evidence, lineage file, plan step, review, model family, planned work, light path, result, close, lesson, skill]
+uses: [request, check, promise, owner, proposal, yes, receipt, generation, lead, goal file, backlog note, memory, evidence, lineage file, plan step, review, model family, planned work, light path, result, close, lesson, skill]
 ---
 
 # 8. The layers
@@ -14,12 +14,12 @@ flowchart TD
   zen --> pb["playbook: Generation<br/>steps 1 to 8 into the todo list"]
   pb --> sk["skills: grill in Frame,<br/>thermos in Review, note for findings"]
   sk --> pr["principles: Prove It Works<br/>(break each check once)"]
-  pr --> rs["references: goal-template.md, layout.md<br/>scripts: generation.mjs status, check, lineage"]
+  pr --> rs["references: goal-template.md, layout.md<br/>scripts: generation.mjs status, check, fence, lineage"]
 ```
 
 ## /zen
 
-**/zen** is the entry point that routes a request to a playbook or a skill. It restates your goal and the smallest change that meets it. For [planned work](./3-the-generation.md) it runs the Generation playbook; for anything else it picks the playbook that fits, such as Bug fix, and says so. A request no playbook fits goes to [`figure-it-out`](/reference/skills/figure-it-out).
+**/zen** is the entry point that routes a request to a playbook or a skill. It restates your goal and the smallest change that meets it. For [planned work](./3-the-generation.md) it runs the Generation playbook; for anything else it picks the playbook that fits, such as Bug fix, and says so. A request no playbook fits goes to [`figure-it-out`](../reference/skills/figure-it-out.md).
 
 On Claude Code: type `/zen:zen` with the request.
 
@@ -36,7 +36,7 @@ A **playbook** is the steps for one kind of work, such as Generation, Bug fix or
 | "pause safely" | Pause safely |
 | "triage these issues" | Triage |
 
-A repository can add its own under `.agents/playbooks/`, each extending a bundled one. The full list is in [Playbooks](/reference/playbooks).
+A repository can add its own under `.agents/playbooks/`, each extending a bundled one. The full list is in [Playbooks](../reference/playbooks.md).
 
 ## Principles
 
@@ -56,7 +56,7 @@ A **script** is a tool a skill runs. `generation.mjs` reports a generation's sta
 
 ## The same request, another path
 
-`/zen tally counts well-known as two words, fix it` leaves no decision open, so `/zen` sends it down a shorter stack: the Bug fix playbook, [`tdd`](/reference/skills/tdd) for the failing test first, the Fix Root Causes principle, and no proposal.
+`/zen tally counts well-known as two words, fix it` leaves no decision open, so `/zen` sends it down a shorter stack: the Bug fix playbook, [`tdd`](../reference/skills/tdd.md) for the failing test first, the Fix Root Causes principle, and no proposal.
 
 ## Try it
 

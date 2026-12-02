@@ -1,8 +1,8 @@
 ---
 title: "3. The generation, top to bottom"
-introduces: [planned work, light path, generation, lead]
-uses: [task, check, promise, owner, proposal, yes, receipt]
-previews: [delegate, /zen]
+introduces: [planned work, light path, generation, lead, scope level, assurance level, ideas not built]
+uses: [request, check, promise, owner, proposal, yes, receipt]
+previews: [worker, /zen]
 ---
 
 # 3. The generation, top to bottom
@@ -26,9 +26,17 @@ Size does not decide it. A request that settles every such decision is not plann
 | "Add `--top N`." Ties left open. | Yes, small: one commit, every promise has a check | light path |
 | "Add `--json`." Output shape left to you. | Yes: the shape is an `owner:` promise | generation |
 
+## Scope and assurance
+
+Two levels set how much a task changes and how sure you want to be. The **scope level** says how much the diff may hold: `minimal` is only the asked change, `sensible` adds what the change breaks (its callers, the test that guards it, the docs it makes false), and `broad` also leaves the touched area better. The **assurance level** sets how heavy the path is: `quick` runs the change's own check once, `standard` is the light path below, and `certain` is the full generation, always reviewed. Any scope goes with any assurance: `/skill:zen minimal certain: rename --foo to --bar` changes one flag and still gets the full generation. With no levels, the agent asks once per session and recommends `minimal standard`.
+
+At every level the agent also states the files it will change before the first edit and runs the fence before the result; a red fence is advisory below `certain`.
+
+What a level leaves out is not dropped. The reply ends with **ideas not built**, one line each, and none of it is in the diff. [Choose scope and assurance](../guides/choose-scope-and-assurance.md) has all nine pairs and the defaults.
+
 ## The light path
 
-The **light path** is for small planned work that fits one commit and has no promise only you can judge. It keeps the proposal and the result and drops the rest: no files for the goal, no review round, no record at the close. The proposal and the result happen in the chat, and the commit message quotes your [yes](./2-promises-and-the-proposal.md). If the work outgrows one commit, the agent tells you and switches to the full path.
+The **light path** is for small planned work that fits one commit and has no promise only you can judge. It keeps the proposal and the result and drops the rest: no files for the goal, no review round, no record at the close. The proposal and the result happen in the chat, and the commit message quotes your [yes](./2-promises-and-the-proposal.md). If the work outgrows one commit, the agent tells you and switches to the full path. The light path is assurance `standard`. On it the agent also runs `generation.mjs fence` against the files the proposal named.
 
 ## The generation
 
@@ -54,11 +62,11 @@ flowchart LR
 5. **Check.** Rerun every promise's check on a clean checkout. A failure goes back to Build.
 6. **Review.** A model of another vendor reads the whole change ([page 6](./6-delegates-and-reviews.md)).
 7. **Result.** Show what you can now see, each promise with its evidence. You say yes again ([page 7](./7-result-and-close.md)).
-8. **Close.** Record what happened and what was learned. The merge is yours.
+8. **Close.** Record what happened and what was learned. The merge waits for your yes.
 
 ## Who decides what
 
-The **lead** is the agent that owns a generation. It writes the goal, ticks steps, records receipts and opens the pull request. It never merges. It can hand pieces of the plan to [delegates](./6-delegates-and-reviews.md), fresh agents that each build one piece and report back.
+The **lead** is the agent that owns a generation. It writes the goal, ticks steps, records receipts and opens the pull request. It merges only on your yes to that merge. It can hand pieces of the plan to [workers](./6-delegates-and-reviews.md), fresh agents that each build one piece and report back.
 
 ```mermaid
 sequenceDiagram

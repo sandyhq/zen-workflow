@@ -1,6 +1,6 @@
 ---
 name: babysit
-description: Watch an open PR — fix failing CI, handle the straightforward review comments, and drive it to a mergeable state. Use after opening a PR when the user wants the agent to shepherd it without re-prompting.
+description: Watch an open PR — fix failing CI, handle the straightforward review comments, and drive it to a mergeable state. Use after opening a PR when the owner wants the agent to shepherd it without re-prompting.
 ---
 
 # Babysit a PR
@@ -11,9 +11,9 @@ Inside zen, the **Babysit** playbook ([`../zen/playbooks/babysit.md`](../zen/pla
 
 ## When to use
 
-- There's an open PR and the user explicitly wants it kept green, and you are not already inside a zen run (the playbook owns that case).
-- The user invokes `/babysit` directly.
-- A subagent that opens a PR does NOT babysit — return to the parent and let the parent decide.
+- There's an open PR and the owner explicitly wants it kept green, and you are not already inside a zen run (the playbook owns that case).
+- The owner invokes `/babysit` directly.
+- A subagent that opens a PR does NOT babysit — return to the lead and let the lead decide.
 
 ## Steps
 
@@ -39,7 +39,7 @@ Inside zen, the **Babysit** playbook ([`../zen/playbooks/babysit.md`](../zen/pla
 4. **When to stop.**
    - Build is green, every comment resolved, branch merges cleanly → call it ready.
    - You've run three rounds of fix → push → recheck and it still isn't fully green → stop, summarise what's still broken, and hand control back.
-   - The next fix would force a design choice → pause and put it to the user with `AskUserQuestion`. Run as a spawned worker, put the choice in your last reply instead and stop.
+   - The next fix would force a design choice → pause and put it to the owner with `AskUserQuestion`. Run as a spawned worker, put the choice in your last reply instead and stop.
 
 5. **Report.** Summarize fixes applied, comments addressed, comments deferred (with reason), current PR status. Cite each commit by SHA.
 

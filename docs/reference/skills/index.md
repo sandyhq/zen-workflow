@@ -10,7 +10,7 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 ::: v-pre
 - [architect](./architect.md): Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - [arena](./arena.md): Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.
-- [automate-me](./automate-me.md): Use for "automate me", "create/update/refresh my -mode skill", "turn/capture my preferences or working style into a skill", or wanting agents to follow how the user works.
+- [automate-me](./automate-me.md): Use for "automate me", "create/update/refresh my -mode skill", "turn/capture my preferences or working style into a skill", or wanting agents to follow how the owner works.
 - [babysit](./babysit.md): Watch an open PR — fix failing CI, handle the straightforward review comments, and drive it to a mergeable state.
 - [benchmark-checklist](./benchmark-checklist.md): Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it.
 - [blast-radius](./blast-radius.md): Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up.
@@ -26,12 +26,12 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 - [get-pr-comments](./get-pr-comments.md): Fetch and summarize review comments from the active pull request
 - [grill](./grill.md): Interview the owner relentlessly, in rounds, until you share one understanding of a plan, decision, or idea; each round asks every question whose prerequisites are settled, each with your recommended answer.
 - [how](./how.md): Use for "how does X work", code walkthroughs before changing something, and placement / ownership / layering questions ("where should this live", "which package owns this", "is this the right layer").
-- [in-your-own-words](./in-your-own-words.md): Restate in your own words what you think the user's goals are and what problem they're trying to solve.
+- [in-your-own-words](./in-your-own-words.md): Restate in your own words what you think the owner's goals are and what problem they're trying to solve.
 - [interrogate](./interrogate.md): Use for "interrogate", "adversarial review", "multi-model review", "challenge this", "stress test this code", "find blind spots", or "tear this apart".
-- [ketchup](./ketchup.md): Catch the user up on what changed in this chat since their last message, in plain words and small visuals.
-- [ketchup-video](./ketchup-video.md): Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it.
+- [ketchup](./ketchup.md): Catch the owner up on what changed in this chat since their last message, in plain words and small visuals.
+- [ketchup-video](./ketchup-video.md): Catch the owner up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it.
 - [maintain-formal-verification-skill](./maintain-formal-verification-skill.md): Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code.
-- [maintain-verification-skill](./maintain-verification-skill.md): Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections.
+- [maintain-verification-skill](./maintain-verification-skill.md): Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of verified corrections.
 - [make-pr-easy-to-review](./make-pr-easy-to-review.md): Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior.
 - [no-comments](./no-comments.md): Spawn the comment-sicko subagent, fix accepted findings, and offer encodings for claimed constraints.
 - [note](./note.md): File a finding outside the current goal as one backlog note, and write where the work stands at a session's end.
@@ -66,9 +66,9 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 - [principle-type-system-discipline](./principle-type-system-discipline.md): Apply when designing types, reviewing a function signature, or writing code in any statically-typed language.
 - [recall](./recall.md): Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief.
 - [reflect](./reflect.md): Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill.
-- [reframe](./reframe.md): Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them.
+- [reframe](./reframe.md): Teach the expert words for what the owner is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them.
 - [scaffold-exercises](./scaffold-exercises.md): Create exercise directory structures with sections, problems, solutions, and explainers that pass the AI Hero linter (pnpm ai-hero-cli).
-- [sharpen](./sharpen.md): Make a task deeper, not bigger, then rewrite the prompt.
+- [sharpen](./sharpen.md): Make a task deeper, not bigger, then rewrite the request.
 - [show-me-your-work](./show-me-your-work.md): Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result).
 - [statechart](./statechart.md): Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart.
 - [swarm](./swarm.md): Fan out N parallel workers, drain them, and return one report.
@@ -85,6 +85,6 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 - [why](./why.md): Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds.
 - [wizard](./wizard.md): Generate an interactive bash wizard that walks a human through steps only they can perform.
 - [zen](./zen.md): zen's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work.
-- [zen-help](./zen-help.md): Guides users through zen setup, /zen, and picking the skill, playbook, or principle for a task.
+- [zen-help](./zen-help.md): Guides the owner through zen setup, /zen, and picking the skill, playbook, or principle for a task.
 - [zen-setup](./zen-setup.md): Configure which models zen uses per role.
 :::

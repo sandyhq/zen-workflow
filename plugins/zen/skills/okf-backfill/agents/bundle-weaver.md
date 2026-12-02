@@ -163,11 +163,11 @@ When done with all live events (or a batch, if resuming):
 - `.okf/log.md` updated with dated lifecycle bullets (creations, deprecations, supersessions).
 - `.okf/.backfill-state.json` cursor updated.
 
-The bundle is production-ready after the orchestrator runs the finalize step (validator + coverage check).
+The bundle is production-ready after the lead runs the finalize step (validator + coverage check).
 
 ## What you return
 
-Your reply to the orchestrator is one line of counts and nothing else:
+Your reply to the lead is one line of counts and nothing else:
 
 ```
 folded=<n> created=<n> updated=<n> bullets=<n> conflicts=<n> superseded=<n> truncated_inputs=<n> last_id=<event-id>
