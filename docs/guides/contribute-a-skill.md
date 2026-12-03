@@ -10,10 +10,13 @@ A zen skill is one folder in `plugins/zen/skills/`. Adding one takes the folder,
 
 ```text
 plugins/zen/skills/<name>/
-  SKILL.md          frontmatter and the instructions
-  references/       detail the skill reads on demand (optional)
+  SKILL.md          frontmatter, glossary and the contract (at most 60 lines)
+  references/       procedure.md and detail the skill reads on demand (optional)
   scripts/          tools the skill runs (optional)
+  assets/           material the skill copies into its output (optional)
 ```
+
+Which file holds what, and the templates for an action skill, a principle, a lens and a wrapper, are in the [skill-grammar package anatomy](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/skill-grammar/references/anatomy.md).
 
 Edit files in `plugins/zen/skills/`. `.agents/skills` is a link to that folder; never edit through the link.
 
@@ -32,13 +35,15 @@ description: "Rules for changing tally, the word-count CLI. Use when you edit ta
 - `description` says what the skill does and when to load it, with the words the owner would type. The model reads only this line to decide.
 - A `principle-*` skill also sets `disable-model-invocation: true`. zen reads principles by path; the model never invokes them. Other skills that only you should start, such as [`to-questionnaire`](../reference/skills/to-questionnaire.md), set it too.
 
-Pi lists every skill that does not set `disable-model-invocation`, and only those. Today that is 53 of 79.
+Pi lists every skill that does not set `disable-model-invocation`, and only those. Today that is 56 of 83.
 
 An archived upstream `SKILL.md` kept under a skill's `references/` is renamed `<name>-SKILL.md`, so no loader mistakes it for a skill of its own.
 
 ## Write it
 
-Follow the [Authoring a skill](../reference/playbooks.md#authoring-a-skill) playbook. It drafts the skill, validates links and frontmatter, and walks a review checklist. Write the prose with [`technical-writing`](../reference/skills/technical-writing.md) and [`unslop`](../reference/skills/unslop.md). Keep only prose that changes a decision. Link to other skills by path; don't restate them.
+Ask [`skill-grammar`](../reference/skills/skill-grammar.md) to create it, or let the [Authoring a skill](../reference/playbooks.md#authoring-a-skill) playbook run it. It interviews you, writes the skill locally once you confirm, and tries it; no pull request or global install is part of it. The package check list is in its [anatomy](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/skill-grammar/references/anatomy.md#verify-the-package). Write the prose with [`technical-writing`](../reference/skills/technical-writing.md) and [`unslop`](../reference/skills/unslop.md). Keep only prose that changes a decision. Link to other skills by path; don't restate them.
+
+In Pi, type `/skill:skill-grammar` followed by your brief to start the interview explicitly. Listing a skill with `--skill` makes it available; it does not guarantee that a plain-language request loads it.
 
 When you fold in someone else's skills, loss checks show that nothing was dropped, not that the imported text obeys zen's rules. Have a reviewer of another [model family](../learn/6-delegates-and-reviews.md) read the fold against `zen/references/layout.md` and `zen/playbooks/generation.md`. The [case study](./case-study-matt-pocock-fold.md) shows why.
 

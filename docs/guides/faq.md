@@ -9,8 +9,8 @@ Short answers, each with a link to the page that has the detail.
 ## Install and setup
 
 **What does zen install?**
-On Claude Code: a plugin with 79 skills and 4 agent types (`zen:zen-agent`, `zen:comment-sicko`, `zen:thermo-nuclear-review-subagent`, `zen:thermo-nuclear-code-quality-review-subagent`). It ships no hooks.
-On Pi: a package of the same skills and nothing else. Pi lists the 53 that the model may load. The 25 [principles](../learn/8-the-layers.md) and the opt-in [`to-questionnaire`](../reference/skills/to-questionnaire.md) stay off the list.
+On Claude Code: a plugin with 83 skills and 4 agent types (`zen:zen-agent`, `zen:comment-sicko`, `zen:thermo-nuclear-review-subagent`, `zen:thermo-nuclear-code-quality-review-subagent`). It ships no hooks.
+On Pi: a package of the same skills and nothing else. Pi lists the 56 that the model may load. The 25 [principles](../learn/8-the-layers.md) and the opt-in skills stay off the list.
 
 **Do I need both runtimes?**
 No. Pick one quick start: [Pi](../quickstart/pi.md) or [Claude Code](../quickstart/claude-code.md). A [generation](../learn/3-the-generation.md) started in one can continue in the other, because its state is in git.
@@ -34,6 +34,9 @@ No. Only [planned work](../learn/3-the-generation.md) does: work that leaves ope
 
 **Why did the agent stop after its proposal?**
 Planned work asks once before the build. The agent ends its turn and waits for your [yes](../learn/2-promises-and-the-proposal.md), even in a headless run. Say "don't stop" or "run until done" at the start if you want it to keep going.
+
+**Can I ask for a plan without starting the build?**
+Yes. Ask `zen` for a plan only. It returns the plan in chat unless you ask for a file. It does not change product files or open issues. If you later ask it to build the feature, the plan supplies context, not approval of the [proposal](../learn/2-promises-and-the-proposal.md).
 
 **What counts as done?**
 A [check](../learn/1-tasks-and-checks.md) that passed on a clean checkout of `HEAD`, run by `generation.mjs check`. "It builds" is not done.

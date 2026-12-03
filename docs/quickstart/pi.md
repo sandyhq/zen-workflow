@@ -30,7 +30,7 @@ pi list
 
 The output lists `git:github.com/sandyhq/zen-workflow` under `User packages`.
 
-Then start `pi` in any folder and type `/skill:`. The menu lists the zen skills, for example `/skill:zen` and `/skill:how`. Pi puts 53 of the skills in the model's own list. The 25 `principle-` skills are hidden from the model, and zen reads them by path.
+Then start `pi` in any folder and type `/skill:`. The menu lists the zen skills, for example `/skill:zen` and `/skill:how`. Pi puts 56 of the skills in the model's own list. The 25 `principle-` skills are hidden from the model, and zen reads them by path.
 
 ## Your first task
 

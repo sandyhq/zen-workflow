@@ -8,7 +8,7 @@ zen picks a model per role, not per session. Each role has a default; your model
 
 ## Roles and their defaults
 
-Each default lives in the Models section of the skill that uses it. [`zen-setup`](../reference/skills/zen-setup.md) writes a sheet, `zen-models.md`, whose lines override these.
+For zen's workflow roles, see [zen's model defaults](https://github.com/sandyhq/zen/blob/main/plugins/zen/skills/zen/references/models.md). Other skills list their defaults in their Models section. Use [`zen-setup`](../reference/skills/zen-setup.md) to write `zen-models.md`. Each role you set in that sheet overrides its default.
 
 | Role | Default | Used by |
 |---|---|---|

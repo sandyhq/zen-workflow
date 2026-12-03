@@ -10,6 +10,7 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 ::: v-pre
 - [architect](./architect.md): Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - [arena](./arena.md): Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.
+- [atlas](./atlas.md): Browse stored reference maps to discover what a subject contains before you know what to search for.
 - [automate-me](./automate-me.md): Use for "automate me", "create/update/refresh my -mode skill", "turn/capture my preferences or working style into a skill", or wanting agents to follow how the owner works.
 - [babysit](./babysit.md): Watch an open PR — fix failing CI, handle the straightforward review comments, and drive it to a mergeable state.
 - [benchmark-checklist](./benchmark-checklist.md): Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it.
@@ -39,6 +40,7 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 - [okf-backfill](./okf-backfill.md): Reconstruct an OKF bundle by event-sourcing a repository's history (git log and, where available, Claude Code session transcripts).
 - [okf-validate](./okf-validate.md): Check that an Open Knowledge Format (OKF) bundle is conformant with the v0.2 spec (§11).
 - [okf-visualize](./okf-visualize.md): Render an Open Knowledge Format (OKF) bundle as a single self-contained, interactive HTML graph (viz.html) — concepts as nodes coloured by type and sized by body length, markdown links and bundle-internal `sources` as edges, a wiki-style detail panel with rendered markdown, v0.2 trust/lifecycle/provenance metadata, and "Links to" / "Cited by" backlinks, layout switching, per-type filter and search.
+- [outline](./outline.md): Show the parts of something, a process, or alternative paths as a numbered tree.
 - [principle-attack-the-premise](./principle-attack-the-premise.md): Apply when two or more fixes that share one premise have failed the same gate.
 - [principle-boundary-discipline](./principle-boundary-discipline.md): Apply when wiring validation, error handling, or framework adapters.
 - [principle-build-the-lever](./principle-build-the-lever.md): Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks.
@@ -70,6 +72,7 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 - [scaffold-exercises](./scaffold-exercises.md): Create exercise directory structures with sections, problems, solutions, and explainers that pass the AI Hero linter (pnpm ai-hero-cli).
 - [sharpen](./sharpen.md): Make a task deeper, not bigger, then rewrite the request.
 - [show-me-your-work](./show-me-your-work.md): Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result).
+- [skill-grammar](./skill-grammar.md): Creates agent skills and revises existing skills in place.
 - [statechart](./statechart.md): Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart.
 - [swarm](./swarm.md): Fan out N parallel workers, drain them, and return one report.
 - [tdd](./tdd.md): Test-driven development: red → green slices at agreed seams, and the regression test written before a bug fix.
@@ -82,6 +85,7 @@ One page per skill, generated from its SKILL.md frontmatter by `node docs/tools/
 - [typescript-best-practices](./typescript-best-practices.md): TypeScript best practices.
 - [unslop](./unslop.md): Cut AI tells from any writing.
 - [what-did-i-get-done](./what-did-i-get-done.md): Summarize authored commits over a user-specified time period into a concise update
+- [what-if](./what-if.md): Find an overlooked possibility in a project, workflow, or observation, and suggest how to tell whether it matters.
 - [why](./why.md): Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds.
 - [wizard](./wizard.md): Generate an interactive bash wizard that walks a human through steps only they can perform.
 - [zen](./zen.md): zen's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work.

@@ -29,7 +29,7 @@ The plugin has no hooks. It adds skills and four agents.
 claude plugin details zen@zen
 ```
 
-The output lists `Skills (79)`, `Agents (4)` and `Hooks (0)`.
+The output lists `Skills (83)`, `Agents (4)` and `Hooks (0)`.
 
 Then start `claude` in any folder and type `/zen:`. The menu lists the zen skills. Claude Code puts the plugin name in front of each skill, so the entry point [`zen`](../reference/skills/zen.md) is `/zen:zen`. The agents show up as `zen:zen-agent` and so on.
 

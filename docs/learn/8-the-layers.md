@@ -6,7 +6,7 @@ uses: [request, check, promise, owner, proposal, yes, receipt, generation, lead,
 
 # 8. The layers
 
-zen is 79 [skills](./1-tasks-and-checks.md) and 26 playbooks, stacked in layers. You type one command at the top; each layer reads the one below when it needs it.
+zen is 83 [skills](./1-tasks-and-checks.md) and 26 playbooks, stacked in layers. You type one command at the top; each layer reads the one below when it needs it.
 
 ```mermaid
 flowchart TD
@@ -19,7 +19,7 @@ flowchart TD
 
 ## /zen
 
-**/zen** is the entry point that routes a request to a playbook or a skill. It restates your goal and the smallest change that meets it. For [planned work](./3-the-generation.md) it runs the Generation playbook; for anything else it picks the playbook that fits, such as Bug fix, and says so. A request no playbook fits goes to [`figure-it-out`](../reference/skills/figure-it-out.md).
+**/zen** is the entry point that routes a request to a playbook or a skill. It opens with your goal restated and an outline of the route, then names the smallest change that meets it. For [planned work](./3-the-generation.md) it runs the Generation playbook; for anything else it picks the playbook that fits, such as Bug fix, and says so. A request no playbook fits goes to [`figure-it-out`](../reference/skills/figure-it-out.md).
 
 On Claude Code: type `/zen:zen` with the request.
 
@@ -40,7 +40,7 @@ A repository can add its own under `.agents/playbooks/`, each extending a bundle
 
 ## Principles
 
-A **principle** is a short rule that skills and playbooks cite by path. The model never invokes a principle on its own: each `principle-*` skill sets `disable-model-invocation: true`. 25 of the 79 skills are principles, such as Prove It Works, Fix Root Causes and One Home per Fact.
+A **principle** is a short rule that skills and playbooks cite by path. The model never invokes a principle on its own: each `principle-*` skill sets `disable-model-invocation: true`. 25 of the 83 skills are principles, such as Prove It Works, Fix Root Causes and One Home per Fact.
 
 On Claude Code: the setting only stops the model from loading a principle on its own. The slash menu still lists each one as `/zen:principle-…`, and `/zen` reads them by path.
 

@@ -24,7 +24,7 @@ Playbooks have no command of their own. You reach one through `/zen`, which matc
 | build a feature whose design isn't settled | [`grill`](../reference/skills/grill.md) first, then `/zen` | `grill` settles the open questions with you. `/zen` then runs the [Generation](../reference/playbooks.md#generation) playbook and sends one [proposal](../learn/2-promises-and-the-proposal.md). Work too big and unclear for one session goes to [Wayfinding](../reference/playbooks.md#wayfinding) first. |
 | review a branch you built by hand | [`thermos`](../reference/skills/thermos.md) (review) | It runs the Standards and Spec axes on a model of another [model family](../learn/6-delegates-and-reviews.md) than the author's. |
 
-When none of these fit and the map leaves you unsure, ask `zen-help`. It names the skill or playbook, one request to send, and the file its answer came from. It starts no work.
+Ask `zen-help` for advice when you want to choose the next step. For example, “Which playbook handles a failing import?” returns a recommendation and its source without starting the fix. “Fix the failing import” asks for work. `zen-help` passes that request to `zen` without a second opening. The handoff does not grant permission to edit or publish.
 
 ## Try it
 
@@ -44,6 +44,7 @@ Every skill that is not a principle, in the phase where you reach for it. The as
 
 | Phase | Skill | Job |
 |---|---|---|
+| understand | [`atlas`](../reference/skills/atlas.md) | Browse stored maps or look up a topic by title |
 | understand | [`bro`](../reference/skills/bro.md) | Restate the last reply in plain words |
 | understand | [`how`](../reference/skills/how.md) | Explain how code works now, or where new code should live |
 | understand | [`in-your-own-words`](../reference/skills/in-your-own-words.md) | Check that the agent understood your goal |
@@ -52,6 +53,7 @@ Every skill that is not a principle, in the phase where you reach for it. The as
 | understand | [`okf`](../reference/skills/okf.md) | Write or read an Open Knowledge Format bundle |
 | understand | [`okf-backfill`](../reference/skills/okf-backfill.md) | Rebuild an OKF bundle from repository history |
 | understand | [`okf-visualize`](../reference/skills/okf-visualize.md) | Render an OKF bundle as an interactive graph |
+| understand | [`outline`](../reference/skills/outline.md) | Show parts, a process or alternatives as a numbered tree |
 | understand | [`recall`](../reference/skills/recall.md) | Rebuild your recent context from your chat history |
 | understand | [`reframe`](../reference/skills/reframe.md) | Learn the expert words for what you are building |
 | understand | [`teach`](../reference/skills/teach.md) | Explain a change or subsystem plainly, or run a course |
@@ -64,10 +66,12 @@ Every skill that is not a principle, in the phase where you reach for it. The as
 | design | [`figure-it-out`](../reference/skills/figure-it-out.md) | Design an auditable run for a large or cross-cutting change |
 | design | [`grill`](../reference/skills/grill.md) | Be interviewed until the idea is sharp |
 | design | [`sharpen`](../reference/skills/sharpen.md) | Rewrite a prompt deeper, not bigger |
+| design | [`what-if`](../reference/skills/what-if.md) | Find an overlooked possibility and a way to test it |
 | build | [`deslop`](../reference/skills/deslop.md) | Remove AI slop from code |
 | build | [`note`](../reference/skills/note.md) | File a finding outside the goal as a backlog note |
 | build | [`scaffold-exercises`](../reference/skills/scaffold-exercises.md) | Scaffold course exercise directories |
 | build | [`show-me-your-work`](../reference/skills/show-me-your-work.md) | Keep a decision log during a long or unattended run |
+| build | [`skill-grammar`](../reference/skills/skill-grammar.md) | Interview the author, create a skill, and try its checks |
 | build | [`tdd`](../reference/skills/tdd.md) | Build or fix in red-green slices, test first |
 | build | [`technical-writing`](../reference/skills/technical-writing.md) | Write docs, RFCs and commit messages to a standard |
 | build | [`typescript-best-practices`](../reference/skills/typescript-best-practices.md) | Apply TypeScript rules while editing .ts and .tsx |

@@ -7,6 +7,10 @@
     "phase": "design",
     "job": "Get several attempts at one brief, merged into the best"
   },
+  "atlas": {
+    "phase": "understand",
+    "job": "Browse stored maps or look up a topic by title"
+  },
   "automate-me": {
     "phase": "ship",
     "job": "Turn your working habits into a personal mode skill"
@@ -123,6 +127,10 @@
     "phase": "understand",
     "job": "Render an OKF bundle as an interactive graph"
   },
+  "outline": {
+    "phase": "understand",
+    "job": "Show parts, a process or alternatives as a numbered tree"
+  },
   "recall": {
     "phase": "understand",
     "job": "Rebuild your recent context from your chat history"
@@ -142,6 +150,10 @@
   "sharpen": {
     "phase": "design",
     "job": "Rewrite a prompt deeper, not bigger"
+  },
+  "skill-grammar": {
+    "phase": "build",
+    "job": "Interview the author, create a skill, and try its checks"
   },
   "show-me-your-work": {
     "phase": "build",
@@ -194,6 +206,10 @@
   "what-did-i-get-done": {
     "phase": "ship",
     "job": "Summarize your commits over a period"
+  },
+  "what-if": {
+    "phase": "design",
+    "job": "Find an overlooked possibility and a way to test it"
   },
   "why": {
     "phase": "understand",
